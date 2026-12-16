@@ -4,38 +4,37 @@ title: "Integral and Antiderivative"
 date: 2026-12-16
 slug: integral-and-antiderivative
 tags:
-  - analysis, calculus
+  - analysis
 ---
-Let $f:[a,b]\to\mathbb{R}$ be a continuous function where $a,b\in\mathbb{R}$ define the interval on which it is guaranteed to be continuous.
-
-{% assign related_post = site.posts | where: "slug", "first-order-ode" | first %}
-
-This is the introduction to my article. It will appear in the homepage listing. Here is a sample [link]({{ related_post.url | relative_url }})
-
-Write the rest of the article here. LaTeX should render using the MathJax setup.
-
-Inline equation: $f(x)=x^2$.
-
-Display equation:
+Let $f\in C([a,b],R)$ be our integrand. Antiderivative of $f$ is a function $F$ such that 
 
 $$
-\nabla f(x)=2x.
+F^\prime(x)=f(x)
 $$
 
-Another test
+We want to
+
+- establish that $f$ has an antiderivative
+- find the general form for its antiderivative
+- understand that the form in the first part is NOT interchangeable with that of its indefinite integral.
+
+### Part I: Existence of an Antiderivative
+We consider the definite integral with a constant lower limit at $a$ and a variable upper limit of $x\in[a,b]$ and argue that this is an antiderivative of $f$.
 
 $$
-f''(x) \qquad f^{\prime\prime}(x)
+V(x)=\int\limits_a^x f(t)\mathrm{d}t
 $$
 
-Inline test $f''(x) \qquad f^{\prime\prime}(x)$
+Differentiating via the first principle we get
 
-This is **bold**.
+$$
+\begin{align*}
+V^\prime(x)&=\lim\limits_{h\to 0}\frac{V(x+h)-V(x)}{h}\\
+&=\lim\limits_{h\to 0}\frac{\int\limits_a^{x+h} f(t)\mathrm{d}t-\int\limits_a^x f(t)\mathrm{d}t}{h}\\
+&=\lim\limits_{h\to 0}\frac{\cancel{\int\limits_a^x f(t)\mathrm{d}t}+\int\limits_x^{x+h} f(t)\mathrm{d}t-\cancel{\int\limits_a^x f(t)\mathrm{d}t}}{h}\\
+&=\lim\limits_{h\to 0}\frac{\int\limits_x^{x+h} f(t)\mathrm{d}t}{h}\\
+\end{align*}
+$$
 
-This is *italic*.
-
-This is a [link](https://example.com).
-
-This is a footnote.[^1]
-
-[^1]: Footnote text.
+### Part II: General form of an Antiderivative
+### Part III: Indefinite Integrals
