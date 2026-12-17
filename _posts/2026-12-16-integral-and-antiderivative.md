@@ -18,7 +18,7 @@ $$
 \int\limits^x f(x)\mathrm{d}x
 $$
 
-I've tried to convince myself that this must be equivalent to what we know to be an indefinite integral as we can think of the value of the lower limit taking the role of the constant of integration
+I've tried to convince myself that this must be equivalent to what we know to be an indefinite integral as we can think of the value of the lower limit taking the role of the constant of integration. So, in my head what I had was something along these lines:
 
 $$
 \begin{align*}
@@ -34,7 +34,10 @@ $$
 F^\prime(x)=f(x)
 $$
 
-But then, here is a counterexample: say, $f(x)=\cos x$ and therefore $F(x)=\sin x$. Let's consider a generic interval of integration $[a,b]$, so that we have, for $x\in[a,b]$
+But then, here are couple of observations:
+
+#### Observation I
+Say, $f(x)=\cos x$ and therefore $F(x)=\sin x$. Let's consider a generic interval of integration $[a,b]$, so that we have, for $x\in[a,b]$
 
 $$
 \begin{align*}
@@ -44,6 +47,18 @@ $$
 $$
 
 However, $\forall a, \sin a\in[-1,1]$, therefore, even though $\sin x-\sin a$ is "an" antiderivative, it's not in the most general form as it does not capture the fact that we can have any arbitrary constant, e.g., $\sin x+42$, and still differentiate it to obtain $f(x)$.
+
+#### Observation II
+With $f(x)=e^x$, we get
+
+$$
+\begin{align*}
+\int\limits_a^xe^x\;\mathrm{d}x&=\left[e^x\right]_a^x\\
+&=e^x-e^a
+\end{align*}
+$$
+
+But $e^a>0$ which means this only captures the family of antiderivatives where the constant is negative.
 
 So, here, I am trying to understand these two objects from the first principle. To make things unambiguous, I'll be using $t$ as the variable of integration instead of $x$ since $x$ appears already in the limit of integration.
 
@@ -63,12 +78,7 @@ $$
 Differentiating via the first principle we get
 
 $$
-\begin{align*}
-V^\prime(x)&=\lim\limits_{h\to 0}\frac{V(x+h)-V(x)}{h}\\
-&=\lim\limits_{h\to 0}\frac{1}{h}\left(\int\limits_a^{x+h} f(t)\mathrm{d}t-\int\limits_a^x f(t)\mathrm{d}t\right)\\
-&=\lim\limits_{h\to 0}\frac{1}{h}\left(\cancel{\int\limits_a^x f(t)\mathrm{d}t}+\int\limits_x^{x+h} f(t)\mathrm{d}t-\cancel{\int\limits_a^x f(t)\mathrm{d}t}\right)\\
-&=\lim\limits_{h\to 0}\frac{1}{h}\int\limits_x^{x+h} f(t)\mathrm{d}t\\
-\end{align*}
+
 $$
 
 It's tempting seeing its $\frac{0}{0}$ form to invoke L'Hopital, but that relies on being able to differentiate the numerator, which in this case is the very thing we're trying to prove exists. It seems that we're stuck as we cannot evaluate this limit directly.
@@ -85,7 +95,7 @@ Since $t-x\leq h$, this works out if we choose $\delta=h$. Now,
 
 [TODO]
 
-We can use Leibniz rule to convince ourselves (although, this might not work as a "proof" as the reasoning can be circular, need to confirm).
+We can convince ourselves with the Leibniz rule. Although, this does not work as a "proof" as the reasoning is circular.
 
 $$
 \begin{align*}
