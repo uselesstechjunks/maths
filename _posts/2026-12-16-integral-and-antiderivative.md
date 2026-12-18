@@ -59,10 +59,10 @@ So, here, I am trying to understand these two objects from the first principle. 
 I'll be making use of these following standard results from analysis
 
 #### Extreme Value Theorem
-If $f\in C([a,b],R)$ be our function, there must exist two points $p,q\in[a,b]$ that bounds $f(x)$:
+If $f\in C([a,b],R)$ be our function, there must exist two points $p,q\in[a,b]$ that bounds $f(x)$ \forall x\in[a,b], i.e.,
 
 $$
-\forall x\in[a,b], m=f(p)\leq f(x)\leq f(q)=M
+m=f(p)\leq f(x)\leq f(q)=M
 $$
 
 #### Intermediate Value Theorem
@@ -90,18 +90,18 @@ which can be derived as follows:
 
 $$
 \begin{align*}
-\int\limits_a^bf(p)\mathrm{d}t\leq\int\limits_a^bf(x)\mathrm{d}t\leq \int\limits_a^bf(q)\mathrm{d}t\\
-f(p)\int\limits_a^b\mathrm{d}t\leq\int\limits_a^bf(x)\mathrm{d}t\leq f(q)\int\limits_a^b\mathrm{d}t\\
-f(p)(b-a)\leq\int\limits_a^bf(x)\mathrm{d}t\leq f(q)(b-a)\\
-f(p)\leq\frac{1}{b-a}\int\limits_a^bf(x)\mathrm{d}t\leq f(q)
+\int\limits_a^bf(p)\mathrm{d}t\leq\int\limits_a^bf(t)\mathrm{d}t\leq \int\limits_a^bf(q)\mathrm{d}t\\
+f(p)\int\limits_a^b\mathrm{d}t\leq\int\limits_a^bf(t)\mathrm{d}t\leq f(q)\int\limits_a^b\mathrm{d}t\\
+f(p)(b-a)\leq\int\limits_a^bf(t)\mathrm{d}t\leq f(q)(b-a)\\
+f(p)\leq\frac{1}{b-a}\int\limits_a^bf(t)\mathrm{d}t\leq f(q)
 \end{align*}
 $$
 
-3) We can apply IVT for the intermediate value $\xi=\frac{1}{b-a}\int\limits_a^bf(x)\mathrm{d}t$ and assert that there must be an $x\in[a,b]$ such that
+3) We can apply IVT for the intermediate value $\xi=\frac{1}{b-a}\int\limits_a^bf(t)\mathrm{d}t$ and assert that there must be an $x\in[a,b]$ such that
 
 $$
 \begin{align*}
-f(x)=\xi\implies \int\limits_a^bf(x)\mathrm{d}t=f(x)(b-a)
+f(x)=\xi\implies \int\limits_a^bf(t)\mathrm{d}t=f(x)(b-a)
 \end{align*}
 $$
 
