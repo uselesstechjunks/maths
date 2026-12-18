@@ -6,19 +6,13 @@ slug: integral-and-antiderivative
 tags:
   - analysis
 ---
-Sometimes in books or lecture notes I've seen people refer to the indefinite integral and then write 
+In some books or lecture notes, particularly in the context of differential equations, I've seen people refer to the indefinite integral and then write 
 
 $$
 \int\limits_0^x f(x)\mathrm{d}x
 $$
 
-or even
-
-$$
-\int\limits^x f(x)\mathrm{d}x
-$$
-
-I've tried to convince myself that this must be equivalent to what we know to be an indefinite integral as we can think of the value of the lower limit taking the role of the constant of integration. So, in my head what I had was something along these lines:
+I initially thought these two must be interchangeable since we can assign the role of the constant of integration to the value at the lower limit. In my head what I had was something along these lines:
 
 $$
 \begin{align*}
@@ -34,10 +28,10 @@ $$
 F^\prime(x)=f(x)
 $$
 
-But then, here are couple of observations:
+It's wrong! Here are couple of observations:
 
 #### Observation I
-Say, $f(x)=\cos x$ and therefore $F(x)=\sin x$. Let's consider a generic interval of integration $[a,b]$, so that we have, for $x\in[a,b]$
+Say, $f(x)=\cos x$ so we have $F(x)=\sin x$. Consider a generic interval of integration $[a,b]$. For $x\in[a,b]$
 
 $$
 \begin{align*}
@@ -46,7 +40,7 @@ $$
 \end{align*}
 $$
 
-However, $\forall a, \sin a\in[-1,1]$, therefore, even though $\sin x-\sin a$ is "an" antiderivative, it's not in the most general form as it does not capture the fact that we can have any arbitrary constant, e.g., $\sin x+42$, and still differentiate it to obtain $f(x)$.
+But, $\forall a, \sin a\in[-1,1]$, it cannot not capture arbitrary constants, e.g., $42$. So, even though $\sin x-\sin a$ is "an" antiderivative, it's not equivalent to the general form $\sin x + C$.
 
 #### Observation II
 With $f(x)=e^x$, we get
@@ -61,6 +55,55 @@ $$
 But $e^a>0$ which means this only captures the family of antiderivatives where the constant is negative.
 
 So, here, I am trying to understand these two objects from the first principle. To make things unambiguous, I'll be using $t$ as the variable of integration instead of $x$ since $x$ appears already in the limit of integration.
+
+I'll be making use of these following standard results from analysis
+
+#### Extreme Value Theorem
+If $f\in C([a,b],R)$ be our function, there must exist two points $p,q\in[a,b]$ that bounds $f(x)$:
+
+$$
+\forall x\in[a,b], m=f(p)\leq f(x)\leq f(q)=M
+$$
+
+#### Intermediate Value Theorem
+Let $f\in C([a,b],R)$ and $\xi$ be any value between $f(a)$ and $f(b)$ (inclusive). Then there must exist a $x\in[a,b]$ taking on that intermediate value such that $f(x)=\xi$.
+
+#### Mean Value Theorem
+Let $f\in C([a,b],R)$ and $f\in C^1((a,b),R)$. There must exist a $\mu\in[a,b]$ such that 
+
+$$
+f(b)-f(a)=f^\prime(\mu)(b-a)
+$$
+
+Its integral version is also useful
+
+$$
+\begin{align*}
+\int\limits_a^bf(t)\mathrm{d}t=f(\mu)(b-a)
+\end{align*}
+$$
+
+which can be derived as follows:
+
+1) By EVT, we get $p,q\in[a,b]$ such that $f(p)\leq f(x)\leq f(q)$.
+2) Integrating and using monotonicity of integration
+
+$$
+\begin{align*}
+\int\limits_a^bf(p)\mathrm{d}t\leq\int\limits_a^bf(x)\mathrm{d}t\leq \int\limits_a^bf(q)\mathrm{d}t\\
+f(p)\int\limits_a^b\mathrm{d}t\leq\int\limits_a^bf(x)\mathrm{d}t\leq f(q)\int\limits_a^b\mathrm{d}t\\
+f(p)(b-a)\leq\int\limits_a^bf(x)\mathrm{d}t\leq f(q)(b-a)\\
+f(p)\leq\frac{1}{b-a}\int\limits_a^bf(x)\mathrm{d}t\leq f(q)
+\end{align*}
+$$
+
+3) We can apply IVT for the intermediate value $\xi=\frac{1}{b-a}\int\limits_a^bf(x)\mathrm{d}t$ and assert that there must be an $x\in[a,b]$ such that
+
+$$
+\begin{align*}
+f(x)=\xi\implies \int\limits_a^bf(x)\mathrm{d}t=f(x)(b-a)
+\end{align*}
+$$
 
 ### Antiderivative and Integrals
 Let $f\in C([a,b],R)$ be our integrand. We want to
@@ -78,7 +121,12 @@ $$
 Differentiating via the first principle we get
 
 $$
-
+\begin{align*}
+V^\prime(x)&=\lim\limits_{h\to 0}\frac{V(x+h)-V(x)}{h}\\
+&=\lim\limits_{h\to 0}\frac{1}{h}\left(\int\limits_a^{x+h}f(t)\mathrm{d}t-\int\limits_a^xf(t)\mathrm{d}t\right)\\
+&=\lim\limits_{h\to 0}\frac{1}{h}\left(\cancel{\int\limits_a^xf(t)\mathrm{d}t}+\int\limits_x^{x+h}f(t)\mathrm{d}t-\cancel{\int\limits_a^xf(t)\mathrm{d}t}\right)\\
+&=\lim\limits_{h\to 0}\frac{1}{h}\int\limits_x^{x+h}f(t)\mathrm{d}t
+\end{align*}
 $$
 
 It's tempting seeing its $\frac{0}{0}$ form to invoke L'Hopital, but that relies on being able to differentiate the numerator, which in this case is the very thing we're trying to prove exists. It seems that we're stuck as we cannot evaluate this limit directly.
