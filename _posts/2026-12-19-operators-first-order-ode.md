@@ -10,7 +10,7 @@ tags:
 ---
 {% assign related_post = site.posts | where: "slug", "comments-first-order-ode" | first %}
 
-### Linear Differential Operator
+### Part I: Linear Differential Operator
 Let's consider the differential operator
 
 $$
@@ -88,7 +88,7 @@ $$
 y_P=\phi\int\frac{R}{\phi}\mathrm{d}x
 $$
 
-### Volterra Operator
+### Part II: Volterra Operator
 First-order linear ODEs posed as an IVP problem can be written as Volterra equation as follows
 
 $$
@@ -108,7 +108,7 @@ $$
 
 with $f(x)=y(a)+\int\limits_a^xR(t)\mathrm{d}t$ and the kernel $K(x,t)=-P(t)$. We note that in this form, $y$ still appears in the right side.
 
-We compare this with the direct solution we obtain from the integrating factor method avoiding indefinite integrals by fixing the base point $a$. Let's reuse the null-function from statement 3 as 
+We compare this with the direct solution we obtain from the integrating factor method avoiding indefinite integrals by fixing the base point $a$. Let's reuse the null-function from part I as 
 
 $$
 \phi(t)=e^{\int\limits_a^t -P(s)\mathrm{d}s}
