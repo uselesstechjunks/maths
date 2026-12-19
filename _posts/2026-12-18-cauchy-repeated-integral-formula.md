@@ -12,7 +12,7 @@ $$
 f^{(-2)}(x)=\int\limits_a^x\int\limits_a^{x^\prime}f(t)\;\mathrm{d}t\;\mathrm{d}x^\prime=\int\limits_a^x(x-t)f(t)\;\mathrm{d}t=(x\ast f)(t)
 $$
 
-We note that
+where the plain integration is referred as
 
 $$
 f^{(-1)}(x)=\int\limits_a^xf(t)\;\mathrm{d}t
