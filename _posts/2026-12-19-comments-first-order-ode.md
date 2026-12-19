@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Comments on First-Order ODEs"
-date: 2026-10-26
+date: 2026-12-19
 slug: comments-first-order-ode
 tags:
   - ordinary differential equations
