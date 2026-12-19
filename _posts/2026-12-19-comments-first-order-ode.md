@@ -13,16 +13,16 @@ tags:
 I discussed first-order ODEs as a bag-of-tricks [earlier]({{ related_post.url | relative_url }}). In this post, I want to add some additional statements that I need to remember.
 
 #### Statement 1
-First-order ODEs can only be posed as an initial-value problem (IVP).
+Since first-order ODEs have only one free constant, it is typically posed as an initial-value problem (IVP). However, one can also provide a boundary value condition as a relation e.g., the periodic problem with $y(a)=y(b)$.
 
 #### Statement 2
-All linear first-order ODEs with $y\in C([a,b])$, $P,R\in C([a,b])$ (note: not just constant coefficients)
+All linear first-order ODEs with $y\in C^1([a,b])$, $P,R\in C([a,b])$ (note: not just constant coefficients) are solvable by quadrature:
 
 $$
 y^\prime(x)+P(x)y(x)=R(x)
 $$
 
-are solvable by quadrature: $y(x)$ can be expressed the following integral, even though the integral cannot be solved in terms of elementary functions. This is not the same as saying they are solvable _analytically_, which means the solution must be locally given by a convergent power-series.
+$y(x)$ can be expressed the following integral, even though the integral cannot be solved in terms of elementary functions. This is not the same as saying they are solvable _analytically_, which means the solution must be locally given by a convergent power-series.
 
 $$
 y=Ce^{-\int P(x)\mathrm{d}x}+e^{-\int P(x)\mathrm{d}x}\int Re^{\int P(x)\mathrm{d}x}\mathrm{d}x
@@ -65,7 +65,7 @@ y_C&=Ce^{-\int P\mathrm{d}x},\quad C=\pm e^{C_1}
 \end{align}
 $$
 
-where in step 2, we've assumed that $y_C$ is never $0$ in $[a,b]$ (and, therefore, lost the trivial solution of $y(x)$ being identically 0 $\forall x\in[a,b]$.
+where in step 2, we've assumed that $y_C$ is never $0$ in $[a,b]$. The lost solution of $y_C$ being identically 0 can be recovered by allowing $C=0$
 
 Now, for the particular integral for 
 
@@ -73,11 +73,13 @@ $$
 y_P^\prime(x)+P(x)y_P(x)=R(x)
 $$
 
-we enforce that the solution is not a linear extension of $y_C$, and assume (yes, I still don't know what makes it justifiable) that the solution has the form
+we enforce that $y_P$ is linearly independent of $y_C$, and assume that the solution has the form
 
 $$
 y_P(x)=y_C(x)v(x)
 $$
+
+(every $C^1([a,b])$ can be expressed in the form $y_C(x)v(x)$, although I don't have a convincing argument yet as to why that is).
 
 Differentiating, we obtain
 
@@ -110,6 +112,16 @@ y(x)&=y_C(x)+y_P(x)\\
 $$
 
 which agrees with the magic method.
+
+If $y(x)&=y_C(x)+y_P(x)$ being the general solution need convincing, we can see that
+
+$$
+\begin{align*}
+y^\prime+Py&=y_C+y_P+P(y_C+y_P)\\
+&=(y_C+Py_C)+y_P+Py_P\\
+&=0+R=R
+\end{align*}
+$$
 
 #### Statement 3
 Let's consider the differential operator
