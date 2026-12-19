@@ -58,3 +58,9 @@ are real and the eigenfunctions are orthogonal, i.e.,
 $$
 \langle\psi_n,\psi_m\rangle=\int\limits_a^b\psi_n(t)\psi_m(t)\mathrm{d}t=0\quad[m\neq n]
 $$
+
+### Part III: Explicit Solution With Eigenvalues
+[TODO]
+
+### Part IV: Fredholm Equation
+[TODO]
