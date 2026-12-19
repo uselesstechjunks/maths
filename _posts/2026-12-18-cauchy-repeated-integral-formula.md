@@ -60,13 +60,19 @@ F^\prime(x)&=\frac{\mathrm{d}}{\mathrm{d}x}\int\limits_a^x(x-t)f(t)\;\mathrm{d}t
 \end{align*}
 $$
 
-Therefore
+We note
+
+$$
+\frac{\mathrm{d}}{\mathrm{d}x}f^{(-2)}(x)=f^{(-1)}(x)
+$$
+
+Renaming the variable of $F$
 
 $$
 F^\prime(x^\prime)=\int\limits_a^{x^\prime}f(t)\;\mathrm{d}t
 $$
 
-By integrating w.r.t. $x^\prime$ from $a$ to $x$ we get
+and integrating w.r.t. $x^\prime$ from $a$ to $x$ we get
 
 $$
 \begin{align*}
