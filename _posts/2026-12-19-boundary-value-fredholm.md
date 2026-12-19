@@ -10,35 +10,51 @@ tags:
 ---
 {% assign related_post = site.posts | where: "slug", "operators-first-order-ode" | first %}
 
-### Self-Adjoint Operator
-Let's consider 
-
-This is the introduction to my article. It will appear in the homepage listing. Here is a sample [link]({{ related_post.url | relative_url }})
-
-Write the rest of the article here. LaTeX should render using the MathJax setup.
-
-Inline equation: $f(x)=x^2$.
-
-Display equation:
+### Part I: Norm and Adjoint
+For $u,v\in C[a,b]$, the norm is defined as 
 
 $$
-\nabla f(x)=2x.
+\langle v,u\rangle = \int\limits_a^b v(t)u(t)\mathrm{d}t
 $$
 
-Another test
+For any operator $L$, an adjoint operator $L^\dagger$ is defined implicitly as the operator satisfying the following
 
 $$
-f''(x) \qquad f^{\prime\prime}(x)
+\langle v,Lu\rangle=\langle L^\dagger v,u\rangle
 $$
 
-Inline test $f''(x) \qquad f^{\prime\prime}(x)$
+### Part II: Self-Adjoint Operator
+Let's consider the operator $L=-D^2$. We can derive its adjoint using integration-by-parts twice as follows:
 
-This is **bold**.
+$$
+\begin{align*}
+\langle v,Lu\rangle&=\int\limits_a^bv(-u^{\prime\prime})\;\mathrm{d}t\\
+&=\left[-vu^\prime\right]_a^x+\int\limits_a^b v^\prime u^\prime\;\mathrm{d}t\\
+&=\left[-vu^\prime+v^\prime u\right]_a^b-\int\limits_a^bv^{\prime\prime}u\;\mathrm{d}t\\
+&=\left[-vu^\prime+v^\prime u\right]_a^b+\int\limits_a^bLv\;u\;\mathrm{d}t\\
+\end{align*}
+$$
 
-This is *italic*.
+which gives us
 
-This is a [link](https://example.com).
+$$
+\langle v,Lu\rangle-\langle L^\dagger v,u\rangle=W(u,v)(b-a)
+$$
 
-This is a footnote.[^1]
+where $W(u,v)=uv^\prime-u^\prime v$ is the Wronskian. Therefore, with the suitable boundary condition
 
-[^1]: Footnote text.
+$$
+u(b)v^\prime(b)-u(b)^\prime v(b)=u(a)v^\prime(a)-u(a)^\prime v(a)
+$$
+
+$L$ is a self-adjoint operator. Therefore, the eigenvalues of the equation
+
+$$
+Ly_n=\lambda_n y_n
+$$
+
+are real and the eigenfunctions are orthogonal, i.e.,
+
+$$
+\langle\psi_n,\psi_m\rangle=\int\limits_a^b\psi_n(t)\psi_m(t)\mathrm{d}t=0\quad[m\neq n]
+$$
