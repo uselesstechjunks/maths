@@ -87,7 +87,7 @@ F(x)-F(a)&=\int\limits_a^x(x-t)f(t)\;\mathrm{d}t\\
 \end{align*}
 $$
 
-### More than Once
+### The nth repeated integral
 The formula above is generalised (can be proven via induction, will try later) which I keep here for future reference. The nth repeated integral of $f$ with base-point $a$ is given by 
 
 $$
