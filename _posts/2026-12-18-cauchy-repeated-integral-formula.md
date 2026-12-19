@@ -6,7 +6,7 @@ slug: cauchy-repeated-integral-formula
 tags:
   - calculus
 ---
-Let $f\in C([a,b],\mathbb{R})$ be an Riemann integrable function. The repeated (successive) integral of $f$ with base-point $a$ is given by 
+Let $f\in C([a,b],\mathbb{R})$ be an integrable function. The repeated integral of $f$ with base-point $a$ is given by 
 
 $$
 f^{(-2)}(x)=\int\limits_a^x\int\limits_a^{x^\prime}f(t)\;\mathrm{d}t\;\mathrm{d}x^\prime=\int\limits_a^x(x-t)f(t)\;\mathrm{d}t=(x\ast f)(t)
