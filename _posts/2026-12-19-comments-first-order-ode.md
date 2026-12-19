@@ -22,10 +22,10 @@ $$
 y^\prime(x)+P(x)y(x)=R(x)
 $$
 
-are solvable by quadrature: $y(x)$ can be expressed the following integral, even though the integral cannot be solved in terms of elementary functions. 
+are solvable by quadrature: $y(x)$ can be expressed the following integral, even though the integral cannot be solved in terms of elementary functions. This is not the same as saying they are solvable _analytically_, which means the solution must be locally given by a convergent power-series.
 
 $$
-y(x)=e^{-\int P(x)\mathrm{d}x}\int e^{\int P(x)\mathrm{d}x}\mathrm{d}x
+y=Ce^{-\int P(x)\mathrm{d}x}+e^{-\int P(x)\mathrm{d}x}\int Re^{\int P(x)\mathrm{d}x}\mathrm{d}x
 $$
 
 Related idea to explore for later: "Liouvillian solution".
@@ -40,7 +40,7 @@ y^\prime e^{\int P(x)\mathrm{d}x}+Pye^{\int P(x)\mathrm{d}x}&=Re^{\int P(x)\math
 (ye^{\int P(x)\mathrm{d}x})^\prime&=Re^{\int P(x)\mathrm{d}x}\\
 \int(ye^{\int P(x)\mathrm{d}x})^\prime\mathrm{d}x&=\int Re^{\int P(x)\mathrm{d}x}\mathrm{d}x\\
 ye^{\int P(x)\mathrm{d}x}-C&=\int Re^{\int P(x)\mathrm{d}x}\mathrm{d}x\\
-y&=Ce^{-\int P(x)\mathrm{d}x}+e^{-\int P(x)\mathrm{d}x}\left(\int Re^{\int P(x)\mathrm{d}x}\mathrm{d}x\right)
+y&=Ce^{-\int P(x)\mathrm{d}x}+e^{-\int P(x)\mathrm{d}x}\int Re^{\int P(x)\mathrm{d}x}\mathrm{d}x
 \end{align*}
 $$
 
@@ -112,9 +112,63 @@ $$
 which agrees with the magic method.
 
 #### Statement 3
-Statement 2 is not the same as saying they are solvable _analytically_, which means the solution must be locally given by a convergent power-series.
+Let's consider the differential operator
+
+$$
+D=\frac{\mathrm{d}}{\mathrm{d}x}
+$$
+
+with its inverse as
+
+$$
+\begin{align*}
+Dy(x)&=R(x)\\
+\implies y(x)&=D^{-1}R(x)\\
+&=\int R(x)\mathrm{d}x+C
+\end{align*}
+$$
+
+The result in statement 2 helps us formulate the the operator inverse $(D+P)^{-1}$ as follows:
+
+$$
+\begin{align*}
+(D+P)[y](x)&=R(x)\\
+\implies y(x)&=(D+P)^{-1}R(x)\\
+&=e^{-\int P\mathrm{d}x}\left(\int Re^{\int P\mathrm{d}x}\mathrm{d}x+C\right)
+\end{align*}
+$$
+
+where the expression 
+
+$$
+e^{\int P\mathrm{d}x}
+$$ 
+
+accounting for the "shift" $P$. We also note that when $P$ and $R$ are constants, $p$ and $r$, the expression simplifies to
+
+$$
+\begin{align*}
+(D+p)(y)(x)&=r\\
+\implies y(x)&=(D+p)^{-1}r\\
+&=e^{-px}\left(r\int e^{px}\mathrm{d}x+C\right)\\
+&=e^{-px}\left(\frac{r}{p}e^{px}+C\right)\\
+&=\frac{r}{p}+Ce^{-px}
+\end{align*}
+$$
 
 #### Statement 4
+
+First-order linear ODEs posed as an IVP problem with $y(a)=y_a$ can be written with Volterra operator as follows
+
+$$
+\begin{align*}
+y^\prime(x)+P(x)y(x)&=R(x)\\
+\int\limits_a^xy^\prime(t)\mathrm{d}t+\int\limits_a^xP(t)y(t)\mathrm{d}t&=\int\limits_a^xR(t)\mathrm{d}t\\
+y(x)&=y(a)+\int\limits_a^xR(t)\mathrm{d}t+\int\limits_a^x-P(t)y(t)\mathrm{d}t
+\end{align*}
+$$
+
+#### Statement 5
 Some non-linear first-order ODEs are solvable by quadrature. Below are some examples that I know about:
 
 Example 1: Separable
