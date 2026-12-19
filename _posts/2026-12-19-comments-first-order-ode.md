@@ -65,7 +65,48 @@ y_C&=Ce^{-\int P\mathrm{d}x},\quad C=\pm e^{C_1}
 \end{align}
 $$
 
-where in step 2, we've assumed that $y_C$ is never $0$ in $[a,b]$.
+where in step 2, we've assumed that $y_C$ is never $0$ in $[a,b]$ (and, therefore, lost the trivial solution of $y(x)$ being identically 0 $\forall x\in[a,b]$.
+
+Now, for the particular integral for 
+
+$$
+y_P^\prime(x)+P(x)y_P(x)=R(x)
+$$
+
+we enforce that the solution is not a linear extension of $y_C$, and assume (yes, I still don't know what makes it justifiable) that the solution has the form
+
+$$
+y_P(x)=y_C(x)v(x)
+$$
+
+Differentiating, we obtain
+
+$$
+y^\prime_P(x)=y^\prime_C(x)v(x)+y_C(x)v^\prime(x)
+$$
+
+Using these in the equation it must satisfy, we obtain
+
+$$
+\begin{align}
+y_P^\prime+Py_P&=R\\
+(y^\prime_Cv+y_Cv^\prime)+Py_Cv&=R\\
+(\cancelto{0}{y^\prime_C+Py_C})v+y_Cv^\prime&=R\\
+v^\prime&=\frac{R}{y_C}\\
+v&=\int\frac{R}{y_C}\mathrm{d}x\\
+\implies y_P&=y_C\int\frac{R}{y_C}\mathrm{d}x\\
+&=\cancel{C}e^{-\int P\mathrm{d}x}\int\frac{R}{\cancel{C}e^{-\int P\mathrm{d}x}}\mathrm{d}x\\
+&=e^{-\int P\mathrm{d}x}\int Re^{\int P\mathrm{d}x}\mathrm{d}x
+\end{align}
+$$
+
+Therefore, the general solution is
+
+$$
+y(x)=y_C(x)+y_P(x)=Ce^{-\int P\mathrm{d}x}+e^{-\int P\mathrm{d}x}\int Re^{\int P\mathrm{d}x}\mathrm{d}x
+$$
+
+which agrees with the magic method.
 
 #### Statement 3
 Statement 2 is not the same as saying they are solvable _analytically_, which means the solution must be locally given by a convergent power-series.
