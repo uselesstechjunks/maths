@@ -91,5 +91,5 @@ $$
 The formula above is generalised (can be proven via induction, will try later) which I keep here for future reference. The nth repeated integral of $f$ with base-point $a$ is given by 
 
 $$
-f^{(-n)}(x)=\int\limits_a^x\int\limits_a^{x_1}\int\limits_a^{x_2}\cdots \int\limits_a^{x_{n-1}}f(t)\;\mathrm{d}t\;\mathrm{d}x_{n-1}\;\mathrm{d}x_{n-2}\cdots\mathrm{d}x_1=\frac{1}{(n-1)!}\int\limits_a^x(x-t)^{n-1}f(t)\mathrm{d}t
+f^{(-n)}(x)=\int\limits_a^x\int\limits_a^{x_1}\int\limits_a^{x_2}\cdots \int\limits_a^{x_{n-1}}f(t)\;\mathrm{d}t\;\mathrm{d}x_{n-1}\;\mathrm{d}x_{n-2}\cdots\mathrm{d}x_1=\frac{1}{(n-1)!}\int\limits_a^x(x-t)^{n-1}f(t)\mathrm{d}t=\frac{1}{(n-1)!}(x^{n-1}\ast f)(t)
 $$
