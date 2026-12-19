@@ -187,13 +187,19 @@ $$
 and
 
 $$
+(Vy)(x)=\int_a^xK(x,t)y(t)\mathrm{d}t
+$$
+
+with
+
+$$
 K(x,t)=-P(t)
 $$
 
-We note that for the reduced homogeneous problem, if the initial value ensures $y(a)=0$, then this equals to the eigenvalue equation of the Volterra operator
+We note that for the reduced homogeneous problem, if in addition, the initial value is $y(a)=0$, then this equals to the homogeneous Volterra equation
 
 $$
-y=Vy
+y(x)=\int_a^xK(x,t)y(t)\mathrm{d}t
 $$
 
 #### Statement 5
