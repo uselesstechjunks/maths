@@ -44,6 +44,29 @@ y&=Ce^{-\int P(x)\mathrm{d}x}+e^{-\int P(x)\mathrm{d}x}\left(\int Re^{\int P(x)\
 \end{align*}
 $$
 
+In my earlier [post]({{ related_post.url | relative_url }}), I've derived the integrating factor from the more general form without leveraging the linear nature of the problem. Here, I'll derive it using the principle of reduction of order that is typically introduced in the context of second order linear ODEs.
+
+First, we note that the reduced homogeneous form with the complementary function is
+
+$$
+y_C^\prime(x)+P(x)y_C(x)=0
+$$
+
+This is a separable first-order ODE that we can solve directly as
+
+$$
+\begin{align}
+y_C^\prime&=-Py_C\\
+\frac{y_C^\prime}{y_C}&=-P\\
+\int\frac{y_C^\prime}{y_C}\mathrm{d}x&=\int-P\mathrm{d}x\\
+\ln\lvert y_C\rvert-C_1&=-\int P\mathrm{d}x\\
+\lvert y_C\rvert&=e^{C_1-\int P\mathrm{d}x}\\
+y_C&=Ce^{-\int P\mathrm{d}x},\quad C=\pm e^{C_1}
+\end{align}
+$$
+
+where in step 2, we've assumed that $y_C$ is never $0$ in $[a,b]$.
+
 #### Statement 3
 Statement 2 is not the same as saying they are solvable _analytically_, which means the solution must be locally given by a convergent power-series.
 
