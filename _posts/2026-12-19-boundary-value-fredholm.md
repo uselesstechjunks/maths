@@ -10,14 +10,14 @@ tags:
 ---
 {% assign related_post = site.posts | where: "slug", "operators-first-order-ode" | first %}
 
-### Part I: Norm and Adjoint
-For $u,v\in C[a,b]$, the norm is defined as 
+### Part I: Inner-Product and Adjoint
+For $u,v\in C^2[a,b]$, the inner-product is defined as 
 
 $$
 \langle v,u\rangle = \int\limits_a^b v(t)u(t)\mathrm{d}t
 $$
 
-For any operator $L$, an adjoint operator $L^\dagger$ is defined implicitly as the operator satisfying the following
+For any operator $L$, the formal adjoint operator $L^\dagger$ is defined implicitly as the operator satisfying the following
 
 $$
 \langle v,Lu\rangle=\langle L^\dagger v,u\rangle
@@ -29,7 +29,7 @@ Let's consider the operator $L=-D^2$. We can derive its adjoint using integratio
 $$
 \begin{align*}
 \langle v,Lu\rangle&=\int\limits_a^bv(-u^{\prime\prime})\;\mathrm{d}t\\
-&=\left[-vu^\prime\right]_a^x+\int\limits_a^b v^\prime u^\prime\;\mathrm{d}t\\
+&=\left[-vu^\prime\right]_a^b+\int\limits_a^b v^\prime u^\prime\;\mathrm{d}t\\
 &=\left[-vu^\prime+v^\prime u\right]_a^b-\int\limits_a^bv^{\prime\prime}u\;\mathrm{d}t\\
 &=\left[-vu^\prime+v^\prime u\right]_a^b+\int\limits_a^bLv\;u\;\mathrm{d}t\\
 \end{align*}
@@ -38,7 +38,7 @@ $$
 which gives us
 
 $$
-\langle v,Lu\rangle-\langle L^\dagger v,u\rangle=W(u,v)(b-a)
+\langle v,Lu\rangle-\langle L^\dagger v,u\rangle=W(u,v)(b)-W(u,v)(a)
 $$
 
 where $W(u,v)=uv^\prime-u^\prime v$ is the Wronskian. Therefore, with the suitable boundary condition
