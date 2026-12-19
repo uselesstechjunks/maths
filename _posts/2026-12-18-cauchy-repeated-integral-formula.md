@@ -32,7 +32,7 @@ f(t)&\quad a\leq t\leq x^\prime\leq x\\
 \end{cases}
 $$
 
-Now, computing the integral it follows the same geometric intuition as the method above
+Now, computing the integral
 
 $$
 \begin{align*}
