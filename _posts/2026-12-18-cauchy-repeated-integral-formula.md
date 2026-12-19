@@ -60,12 +60,6 @@ F^\prime(x)&=\frac{\mathrm{d}}{\mathrm{d}x}\int\limits_a^x(x-t)f(t)\;\mathrm{d}t
 \end{align*}
 $$
 
-We note
-
-$$
-\frac{\mathrm{d}}{\mathrm{d}x}f^{(-2)}(x)=f^{(-1)}(x)
-$$
-
 Renaming the variable of $F$
 
 $$
@@ -80,6 +74,13 @@ $$
 F(x)-F(a)&=\int\limits_a^x(x-t)f(t)\;\mathrm{d}t\\
 \int\limits_a^x\int\limits_a^{x^\prime}f(t)\;\mathrm{d}t\;\mathrm{d}x^\prime&=\int\limits_a^x(x-t)f(t)\;\mathrm{d}t
 \end{align*}
+$$
+
+#### Aside
+We note
+
+$$
+\frac{\mathrm{d}}{\mathrm{d}x}f^{(-2)}(x)=f^{(-1)}(x)
 $$
 
 ### The nth repeated integral
