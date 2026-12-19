@@ -113,7 +113,7 @@ $$
 
 which agrees with the magic method.
 
-If $y(x)&=y_C(x)+y_P(x)$ being the general solution need convincing, we can see that
+If $y_C(x)+y_P(x)$ being the general solution need convincing, we can see that
 
 $$
 \begin{align*}
