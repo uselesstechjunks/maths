@@ -6,10 +6,16 @@ slug: cauchy-repeated-integral-formula
 tags:
   - calculus
 ---
-Let $f\in C([a,b],\mathbb{R})$ be an Riemann integrable function. The repeated (successive) integration formula is given by
+Let $f\in C([a,b],\mathbb{R})$ be an Riemann integrable function. The repeated (successive) integral of $f$ with base-point $a$ is given by 
 
 $$
-\int\limits_a^x\int\limits_a^{x^\prime}f(t)\;\mathrm{d}t\;\mathrm{d}x^\prime=\int\limits_a^x(x-t)f(t)\;\mathrm{d}t=(x\ast f)(t)
+f^{(-2)}(x)=\int\limits_a^x\int\limits_a^{x^\prime}f(t)\;\mathrm{d}t\;\mathrm{d}x^\prime=\int\limits_a^x(x-t)f(t)\;\mathrm{d}t=(x\ast f)(t)
+$$
+
+We note that
+
+$$
+f^{(-1)}(x)=\int\limits_a^xf(t)\;\mathrm{d}t
 $$
 
 #### Proof: Changing Order of Integration
@@ -79,4 +85,11 @@ $$
 F(x)-F(a)&=\int\limits_a^x(x-t)f(t)\;\mathrm{d}t\\
 \int\limits_a^x\int\limits_a^{x^\prime}f(t)\;\mathrm{d}t\;\mathrm{d}x^\prime&=\int\limits_a^x(x-t)f(t)\;\mathrm{d}t
 \end{align*}
+$$
+
+### More than Once
+The formula above is generalised (can be proven via induction, will try later) which I keep here for future reference. The nth repeated integral of $f$ with base-point $a$ is given by 
+
+$$
+f^{(-n)}(x)=\int\limits_a^x\int\limits_a^{x_1}\int\limits_a^{x_2}\cdots \int\limits_a^{x_{n-1}}f(t)\;\mathrm{d}t\;\mathrm{d}x_{n-1}\;\mathrm{d}x_{n-2}\cdots\mathrm{d}x_1=\frac{1}{(n-1)!}\int\limits_a^x(x-t)^{n-1}f(t)\mathrm{d}t
 $$
