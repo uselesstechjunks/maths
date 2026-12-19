@@ -140,7 +140,7 @@ Dy(x)&=R(x)\\
 \end{align*}
 $$
 
-The first-order linear ODE can be written using operator form
+The first-order linear ODE can be written using operator equation
 
 $$
 (D+P)y=R
@@ -174,7 +174,19 @@ L\phi(x)&=(D+P)e^{\int -P\mathrm{d}x}\\
 \end{align*}
 $$
 
-and therefore $\phi(x)$ is in the null-space of the operator $L$ (and hence, every homogeneous equation $Ly=0$ just have $y=C\phi(x)$ as its solution).
+and therefore $\phi(x)$ is in the null-space of the operator $L$. In fact, it is the only function in the null-span $\{\phi(x)\}$. To see, let's push the operator through a function that is linearly independent of $phi(x)$ as we used in the reduction of order example:
+
+$$
+\begin{align*}
+L\phi(x)&=(D+P)e^{\int -P\mathrm{d}x}v\\
+&=De^{\int -P\mathrm{d}x}v+Pe^{\int -P\mathrm{d}x}v\\
+&=e^{\int -P\mathrm{d}x}\left(\frac{\mathrm{d}}{\mathrm{d}x}\int -P\mathrm{d}x\right)v+e^{\int -P\mathrm{d}x}v^\prime+Pe^{\int -P\mathrm{d}x}\\
+&=-Pe^{\int -P\mathrm{d}x}+e^{\int -P\mathrm{d}x}v^\prime+Pe^{\int -P\mathrm{d}x}\\
+&=e^{\int -P\mathrm{d}x}v^\prime
+\end{align*}
+$$
+
+Since $e^{\int -P\mathrm{d}x}>0$ and $v^\prime\neq 0$ unless $v(x)$ is a constant, it is never 0. Hence, every homogeneous equation $Ly=0$ just have $y=C\phi(x)$ as its solution.
 
 #### Statement 4
 First-order linear ODEs posed as an IVP problem with $y(a)=A$ can be written with Volterra operator as follows
