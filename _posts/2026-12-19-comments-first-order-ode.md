@@ -128,36 +128,43 @@ Dy(x)&=R(x)\\
 \end{align*}
 $$
 
-The result in statement 2 helps us formulate the the operator inverse $(D+P)^{-1}$ as follows:
+The first-order linear ODE can be written using operator form
+
+$$
+(D+P)y=R
+$$
+
+where $L=D+P$ is the linear operator defining the ODE. We note that the result in statement 2 helps us formulate the the operator inverse $L^{-1}$ as follows:
 
 $$
 \begin{align*}
-(D+P)[y](x)&=R(x)\\
-\implies y(x)&=(D+P)^{-1}R(x)\\
+(D+P)y&=R\\
+\implies y&=(D+P)^{-1}R\\
 &=e^{-\int P\mathrm{d}x}\left(\int Re^{\int P\mathrm{d}x}\mathrm{d}x+C\right)
 \end{align*}
 $$
 
-where the expression 
+where the function 
 
 $$
-e^{\int P\mathrm{d}x}
+\phi(x)=e^{\int -P\mathrm{d}x}
 $$ 
 
-accounting for the "shift" $P$. We also note that when $P$ and $R$ are constants, $p$ and $r$, the expression simplifies to
+accounting for the "shift" $P$ as op. We note that
 
 $$
 \begin{align*}
-(D+p)(y)(x)&=r\\
-\implies y(x)&=(D+p)^{-1}r\\
-&=e^{-px}\left(r\int e^{px}\mathrm{d}x+C\right)\\
-&=e^{-px}\left(\frac{r}{p}e^{px}+C\right)\\
-&=\frac{r}{p}+Ce^{-px}
+L\phi(x)&=(D+P)e^{\int -P\mathrm{d}x}\\
+&=De^{\int -P\mathrm{d}x}+Pe^{\int -P\mathrm{d}x}\\
+&=e^{\int -P\mathrm{d}x}\frac{\mathrm{d}}{\mathrm{d}x}\int -P\mathrm{d}x+Pe^{\int -P\mathrm{d}x}\\
+&=-Pe^{\int -P\mathrm{d}x}+Pe^{\int -P\mathrm{d}x}\\
+&=0
 \end{align*}
 $$
 
-#### Statement 4
+and therefore $\phi(x)$ is in the null-space of the operator $L$ (and hence, every homogeneous equation $Ly=0$ just have $y=C\phi(x)$ as its solution).
 
+#### Statement 4
 First-order linear ODEs posed as an IVP problem with $y(a)=y_a$ can be written with Volterra operator as follows
 
 $$
@@ -172,6 +179,49 @@ $$
 Some non-linear first-order ODEs are solvable by quadrature. Below are some examples that I know about:
 
 Example 1: Separable
-Example 2: Exact/Integrating Factor
-Example 3: Bernoulli
-Example 4: Riccati (not-solvable)
+
+$$
+y^\prime=xy
+$$
+
+Example 2: Exact
+
+$$
+(2xy+3)\,\mathrm{d}x + (x^2+4y)\,\mathrm{d}y = 0
+$$
+
+Example 3: Integrating Factor
+
+$$
+(3xy + y^2)\,\mathrm{d}x + (x^2 + xy)\,\mathrm{d}y = 0
+$$
+
+Example 4: Bernoulli
+
+$$
+y^\prime + \frac{y}{x} = y^2
+$$
+
+Example 5: Homogeneous
+
+$$
+y^\prime = \frac{x^2+y^2}{xy}
+$$
+
+Example 6: Linear-Fractional
+
+$$
+y\prime = \frac{x + y + 1}{x - y + 3}
+$$
+
+Example 7: Clairaut
+
+$$
+y = xy^\prime + (y^\prime)^2
+$$
+
+Example 4: Riccati (not-solvable in general)
+
+$$
+y^\prime=a(x)+b(x)y+c(x)y^2,\quad a(x)\neq 0, b(x)\neq 0
+$$
