@@ -103,7 +103,10 @@ $$
 Therefore, the general solution is
 
 $$
-y(x)=y_C(x)+y_P(x)=Ce^{-\int P\mathrm{d}x}+e^{-\int P\mathrm{d}x}\int Re^{\int P\mathrm{d}x}\mathrm{d}x
+\begin{align}
+y(x)&=y_C(x)+y_P(x)\\
+&=Ce^{-\int P\mathrm{d}x}+e^{-\int P\mathrm{d}x}\int Re^{\int P\mathrm{d}x}\mathrm{d}x
+\end{align}
 $$
 
 which agrees with the magic method.
