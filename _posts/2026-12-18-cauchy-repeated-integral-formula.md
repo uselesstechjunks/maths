@@ -19,7 +19,9 @@ f^{(-1)}(x)=\int\limits_a^xf(t)\;\mathrm{d}t
 $$
 
 #### Proof: Changing Order of Integration/Fubini's Theorem
-<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/3275dd3e-ce0b-4f2b-80b0-8e801732d55f" />
+<p align="center">
+  <img width="256" height="224" alt="image" src="https://github.com/user-attachments/assets/3275dd3e-ce0b-4f2b-80b0-8e801732d55f" />
+</p>
 
 Let's extend the function definition of $f(t)$ such that
 
