@@ -18,20 +18,9 @@ $$
 f^{(-1)}(x)=\int\limits_a^xf(t)\;\mathrm{d}t
 $$
 
-#### Proof: Changing Order of Integration
-<!-- <img width="894" height="674" alt="image" src="https://github.com/user-attachments/assets/3275dd3e-ce0b-4f2b-80b0-8e801732d55f" /> -->
+#### Proof: Changing Order of Integration/Fubini's Theorem
 <img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/3275dd3e-ce0b-4f2b-80b0-8e801732d55f" />
 
-$$
-\begin{align*}
-\int\limits_a^x\int\limits_a^{x^\prime}f(t)\;\mathrm{d}t\;\mathrm{d}x^\prime&=\int\limits_a^x\int\limits_t^xf(t)\;\mathrm{d}x^\prime\;\mathrm{d}t
-\\
-&=\int\limits_a^xf(t)\left(\int\limits_t^x\mathrm{d}x^\prime\right)\mathrm{d}t\\
-&=\int\limits_a^xf(t)(x-t)\;\mathrm{d}t
-\end{align*}
-$$
-
-#### Proof: Using Fubini's Theorem
 Let's extend the function definition of $f(t)$ such that
 
 $$
