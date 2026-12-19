@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Cauchy's Repeated Integral Formula"
-date: 2026-08-23
+date: 2026-12-18
 slug: cauchy-repeated-integral-formula
 tags:
   - calculus
