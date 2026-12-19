@@ -165,14 +165,35 @@ $$
 and therefore $\phi(x)$ is in the null-space of the operator $L$ (and hence, every homogeneous equation $Ly=0$ just have $y=C\phi(x)$ as its solution).
 
 #### Statement 4
-First-order linear ODEs posed as an IVP problem with $y(a)=y_a$ can be written with Volterra operator as follows
+First-order linear ODEs posed as an IVP problem with $y(a)=A$ can be written with Volterra operator as follows
 
 $$
 \begin{align*}
 y^\prime(x)+P(x)y(x)&=R(x)\\
 \int\limits_a^xy^\prime(t)\mathrm{d}t+\int\limits_a^xP(t)y(t)\mathrm{d}t&=\int\limits_a^xR(t)\mathrm{d}t\\
-y(x)&=y(a)+\int\limits_a^xR(t)\mathrm{d}t+\int\limits_a^x-P(t)y(t)\mathrm{d}t
+y(x)-y(a)&=\int\limits_a^xR(t)\mathrm{d}t+\int\limits_a^x-P(t)y(t)\mathrm{d}t\\
+y(x)&=A+\int\limits_a^xR(t)\mathrm{d}t+\int\limits_a^x-P(t)y(t)\mathrm{d}t\\
+&=f(x)+\int_a^xK(x,t)y(t)\mathrm{d}t\\
+&=f(x)+(Vy)(x)
 \end{align*}
+$$
+
+where 
+
+$$
+f(x)=A+\int\limits_a^xR(t)\mathrm{d}t
+$$
+
+and
+
+$$
+K(x,t)=-P(t)
+$$
+
+We note that for the reduced homogeneous problem, if the initial value ensures $y(a)=0$, then this equals to the eigenvalue equation of the Volterra operator
+
+$$
+y=Vy
 $$
 
 #### Statement 5
