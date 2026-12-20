@@ -11,13 +11,13 @@ tags:
 {% assign related_post = site.posts | where: "slug", "operators-first-order-ode" | first %}
 
 ### Part I: Complex Conjugate of a Function
-Let $f\in C([a,b],\mathbb{C})$. We can represent this using two real-valued functions $p,q\in C([a,b],\mathbb{R})$, $p(x)=\Re{f(x)}$ and $q(x)=\Im{f(x)}$ such that we can write, for all $x\in[a,b]$
+Every $f\in C([a,b],\mathbb{C})$ can be represented with two real-valued functions $p,q\in C([a,b],\mathbb{R})$, $p(x)=\Re{f(x)}$ and $q(x)=\Im{f(x)}$ such that
 
 $$
 f(x)=p(x)+iq(x)
 $$
 
-The conjugate function is defined as
+The conjugate is defined as
 
 $$
 \overline{f(x)}=p(x)-iq(x)
@@ -30,35 +30,36 @@ $$
 f(x)=\cos x + i\sin x=e^{ix}
 $$
 
-The complex conjugate is
+The conjugate is
 
 $$
 \overline{f(x)}=\cos x - i\sin x=e^{-ix}
 $$
 
+For real valued functions $f\in C([a,b],\mathbb{R})$
+
+$$
+\overline{f(x)}=f(x)
+$$
+
 ### Part II: Inner-Product and Adjoint
-For $u,v\in C^2([a,b],\mathbb{C})$, the inner-product is defined as 
+Let $u,v\in C^2([a,b],\mathbb{C})$. The inner-product is defined as 
 
 $$
 \langle v,u\rangle = \int\limits_a^b \overline{v(t)}u(t)\mathrm{d}t
 $$
 
-where $\overline{v(t)}$ is the complex conjugate as defined in section I.
+For $u,v\in C^2([a,b],\mathbb{R})$, the inner-product is
+
+$$
+\langle v,u\rangle = \int\limits_a^b v(t)u(t)\mathrm{d}t
+$$
 
 #### Example
-Let $u(x)=e^{ix}$. The inner product induces a norm which we can compute as
+Let $u(x)=e^{ix}$. The inner product induces a norm
 
 $$
 \langle u, u\rangle=\int\limits_0^{2\pi}e^{-ix}e^{ix}\mathrm{d}x=2\pi
-$$
-
-If we consider a class of functions $u_n(x)=e^{inx}$ for $n\in\mathbb{N}$, then we get
-
-$$
-\langle u_m, u_n\rangle=\int\limits_0^{2\pi}\cos (n-m)x\;\mathrm{d}x+i\int\limits_0^{2\pi}\sin (n-m)x\;\mathrm{d}x=\begin{cases}
-\left[\frac{\sin(n-m)x}{n-m}\right]_0^{2\pi}-i\left[\frac{\cos(n-m)x}{n-m}\right]_0^{2\pi}=0,\quad& n\neq m\\
-=\int\limits_0^{2\pi}1\;\mathrm{d}x+\int\limits_0^{2\pi}0\;\mathrm{d}x=1,\quad& n=m
-\end{cases}
 $$
 
 For any operator $L$, the formal adjoint operator $L^\dagger$ is defined implicitly as the operator satisfying the following
@@ -67,8 +68,8 @@ $$
 \langle v,Lu\rangle=\langle L^\dagger v,u\rangle
 $$
 
-### Part II: Self-Adjoint Operator
-Let's consider the operator $L=-D^2$. We can derive its adjoint using integration-by-parts twice as follows:
+### Part III: Self-Adjoint Operator
+Let's consider the operator $L=-D^2$. We can derive its adjoint operator using integration-by-parts twice as follows:
 
 $$
 \begin{align*}
@@ -82,19 +83,28 @@ $$
 which gives us
 
 $$
-\langle v,Lu\rangle-\langle L^\dagger v,u\rangle=W(u,v)(b)-W(u,v)(a)
+\langle v,Lu\rangle-\langle L^\dagger v,u\rangle=\left[W(u,v)\right]_a^b
 $$
 
-where $W(u,v)=uv^\prime-u^\prime v$ is the Wronskian. Therefore, with the suitable boundary condition
+where $W(u,v)=uv^\prime-u^\prime v$ is the Wronskian. Therefore, if we restrict the domain of $L$ to the set of functions satisfying
 
 $$
-u(b)v^\prime(b)-u(b)^\prime v(b)=u(a)v^\prime(a)-u(a)^\prime v(a)
+\left[W(u,v)\right]_a^b=0\implies u(b)v^\prime(b)-u^\prime(b)v(b)=u(a)v^\prime(a)-u^\prime(a)v(a)
 $$
 
-$L$ is a self-adjoint operator. Therefore, the eigenvalues of the equation
+then $L$ becomes a self-adjoint operator. This is typically achieved with boundary conditions provided in either of the following forms:
+
+- Dirichlet: $y(a)=y(b)=0$
+- Neumann: $y^\prime(a)=y^\prime(b)=0$
+- Periodic: $y(a)=y(b)$, $y^\prime(a)=y^\prime(b)$
+
+Since every $u,v$ under consideration must satisfy either of these, it achieves $\left[W(u,v)\right]_a^b=0$.
+
+### Part IV: Eigenvalues and Eigenfunctions
+Since $L$ is self-adjoint, the eigenvalues of the equation
 
 $$
-Ly_n=\lambda_n y_n
+L\psi_n=\lambda_n \psi_n
 $$
 
 are real and the eigenfunctions are orthogonal, i.e.,
@@ -103,8 +113,17 @@ $$
 \langle\psi_n,\psi_m\rangle=\int\limits_a^b\psi_n(t)\psi_m(t)\mathrm{d}t=0\quad[m\neq n]
 $$
 
-### Part III: Explicit Solution With Eigenvalues
-[TODO]
+Let's consider the following linear second-order homogeneous ODE with $y\in C^2([0,\pi],\mathbb{R})$, $\lambda\in\mathbb{R}_+$
 
-### Part IV: Fredholm Equation
+$$
+-y^{\prime\prime}=\lambda y
+$$
+
+with Dirichlet boundary conditions $y(a)=y(b)=0$. We derive the following
+
+$$
+\psi_n=\sin nx, \lambda_n=n^2
+$$
+
+### Part V: Fredholm Equation
 [TODO]
