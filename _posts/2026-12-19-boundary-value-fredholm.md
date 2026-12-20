@@ -10,11 +10,55 @@ tags:
 ---
 {% assign related_post = site.posts | where: "slug", "operators-first-order-ode" | first %}
 
-### Part I: Inner-Product and Adjoint
-For $u,v\in C^2[a,b]$, the inner-product is defined as 
+### Part I: Complex Conjugate of a Function
+Let $f\in C([a,b],\mathbb{C})$. We can represent this using two real-valued functions $p,q\in C([a,b],\mathbb{R})$, $p(x)=\Re{f(x)}$ and $q(x)=\Im{f(x)}$ such that we can write, for all $x\in[a,b]$
 
 $$
-\langle v,u\rangle = \int\limits_a^b v(t)u(t)\mathrm{d}t
+f(x)=p(x)+iq(x)
+$$
+
+The conjugate function is defined as
+
+$$
+\overline{f(x)}=p(x)-iq(x)
+$$
+
+#### Example:
+Let $f(x)\in C([0,2\pi],\mathbb{C})$ be defined as
+
+$$
+f(x)=\cos x + i\sin x=e^{ix}
+$$
+
+The complex conjugate is
+
+$$
+\overline{f(x)}=\cos x - i\sin x=e^{-ix}
+$$
+
+### Part II: Inner-Product and Adjoint
+For $u,v\in C^2([a,b],\mathbb{C})$, the inner-product is defined as 
+
+$$
+\langle v,u\rangle = \int\limits_a^b \overline{v(t)}u(t)\mathrm{d}t
+$$
+
+where $\overline{v(t)}$ is the complex conjugate as defined in section I.
+
+#### Example
+Let $u(x)=e^{ix}$. The inner product induces a norm which we can compute as
+
+$$
+\langle u, u\rangle=\int\limits_0^{2\pi}e^{-ix}e^{ix}\mathrm{d}x=2\pi
+$$
+
+If we consider a class of functions $u_n(x)=e^{inx}$ for $n\in\mathbb{N}$, then we get
+
+$$
+\langle u_m, u_n\rangle=\int\limits_0^{2\pi}\cos (n-m)x\;\mathrm{d}x+i\int\limits_0^{2\pi}\sin (n-m)x\;\mathrm{d}x=\begin{cases}
+\left[\frac{\sin(n-m)x}{n-m}\right]_0^{2\pi}-i\left[\frac{\cos(n-m)x}{n-m}\right]_0^{2\pi}=0,\quad& n\neq m\\
+=\int\limits_0^{2\pi}1\;\mathrm{d}x+\int\limits_0^{2\pi}0\;\mathrm{d}x=1,\quad& n=m
+\end{cases}
 $$
 
 For any operator $L$, the formal adjoint operator $L^\dagger$ is defined implicitly as the operator satisfying the following
