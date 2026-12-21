@@ -58,13 +58,13 @@ $$
 The inner product induces a norm
 
 $$
-\lVert u\rVert = \langle u,u\rangle
+\lVert u\rVert = \sqrt{\langle u,u\rangle}
 $$
 
 It's also common to compute inner-product (and the associated norm) with regards to a weight function $w$ as
 
 $$
-\lVert u\rVert_w = \langle u,u\rangle_w = \int\limits_a^b w(t)\overline{u(t)}u(t)\mathrm{d}t
+\lVert u\rVert_w = \sqrt{\langle u,u\rangle_w} = \sqrt{\int\limits_a^b w(t)\overline{u(t)}u(t)\mathrm{d}t}
 $$
 
 #### Example
@@ -81,7 +81,15 @@ $$
 $$
 
 ### Part III: Self-Adjoint Operator
-The trick to find the adjoint operator typically involves applying integration-by-parts (IBP) on the inner product expression above to shift the derivatives from $u$ to $v$. The following 2 examples illustrate this:
+Self-adjoint operators are those that satisfy
+
+$$
+\langle v,Lu\rangle=\langle L v,u\rangle
+$$
+
+and therefore implies "symmetry" between how an operator maps a function from its function-space to its dual-space and vice-versa. It's the equivalent of a symmetric matrix (a finite dimensional variant of a linear operator) mapping column-space to row-space and back.
+
+Linear operators with first-order differential operators are never self-adjoint. We consider 2 examples here involving linear operators of second-order differential operators. The trick to find the adjoint operators typically involves applying integration-by-parts (IBP) on the inner product expression above to shift the derivatives from $u$ to $v$. The following examples illustrate this:
 
 #### Example 1
 Let's consider the operator $L=-D^2$ operating on functions $u,v\in C^2([a,b],\mathbb{R})$. We can derive its adjoint operator using IBP twice as follows:
@@ -116,29 +124,31 @@ then $L$ becomes a self-adjoint operator. This is typically achieved with bounda
 Since every $u,v$ under consideration must satisfy either of these, it achieves $\left[W(u,v)\right]_a^b=0$.
 
 #### Example 2
-Let's consider the operator for the general second-order linear ODEs 
+Let's now consider the operator for the general second-order linear ODEs 
 
 $$
 L=p_2 D^2+p_1 D+p_0
 $$
 
-where $p_0,p_1,p_2\in C^2([a,b],\mathbb{R})$. To find out its adjoint, we apply the operator on functions $u,v\in C^2([a,b],\mathbb{R})$ and apply IBP twice:
+where $p_0,p_1,p_2\in C^2([a,b],\mathbb{R})$. We'd like to understand what conditions must be true for this general form to be a self-adjoint. 
+
+To find its adjoint, we apply the operator on functions $u,v\in C^2([a,b],\mathbb{R})$ and apply IBP twice:
 
 $$
 \begin{align*}
 \langle v,Lu\rangle&=\int\limits_a^bv(p_2 u^{\prime\prime}+p_1 u^\prime+p_0u)\;\mathrm{d}t\\
 &=\int\limits_a^b(vp_2)u^{\prime\prime}\;\mathrm{d}t+\int\limits_a^b(vp_1)u^\prime\;\mathrm{d}t+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
 &=\left(\left[vp_2u^\prime\right]_a^b-\int\limits_a^b(vp_2)^\prime u^\prime\;\mathrm{d}t\right)+\left(\left[vp_1u\right]_a^b-\int\limits_a^b(vp_1)^\prime u\;\mathrm{d}t\right)+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
-&=\left(\left[vp_2u^\prime\right]_a^b-\left(\left[vp_2u\right]_a^b-\int\limits_a^b(vp_2)^{\prime\prime}u\;\mathrm{d}t\right)\right)+\left(\left[vp_1u\right]_a^b-\int\limits_a^b(vp_1)^\prime u\;\mathrm{d}t\right)+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
-&=\left[vp_2(u^\prime-u)+vp_1u\right]_a^b+\int\limits_a^b[(vp_2)^{\prime\prime}-(vp_1)^\prime+vp_0]u\;\mathrm{d}t\\
-&=\left[p_2u^\prime v+(p_1-p_2)uv\right]_a^b+\langle L^\dagger v,u\rangle
+&=\left(\left[vp_2u^\prime\right]_a^b-\left(\left[(vp_2)^\prime u\right]_a^b-\int\limits_a^b(vp_2)^{\prime\prime}u\;\mathrm{d}t\right)\right)+\left(\left[vp_1u\right]_a^b-\int\limits_a^b(vp_1)^\prime u\;\mathrm{d}t\right)+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
+&=\left[vp_2u^\prime-(vp_2)^\prime u+vp_1u\right]_a^b+\int\limits_a^b[(vp_2)^{\prime\prime}-(vp_1)^\prime+vp_0]u\;\mathrm{d}t\\
+&=\left[p_2(u^\prime v-uv^\prime)+(p_1-p^\prime_2)uv\right]_a^b+\langle L^\dagger v,u\rangle
 \end{align*}
 $$
 
 and therefore
 
 $$
-\langle v,Lu\rangle-\langle L^\dagger v,u\rangle=\left[p_2u^\prime v+(p_1-p_2)uv\right]_a^b
+\langle v,Lu\rangle-\langle L^\dagger v,u\rangle=\left[p_2(u^\prime v-uv^\prime)+(p_1-p^\prime_2)uv\right]_a^b
 $$
 
 where
@@ -187,8 +197,21 @@ $$
 Now, the boundary condition required for $L$ to be truly self-adjoint is
 
 $$
-p_2u^\prime v+(p_1-p_2)uv=p_2u^\prime v+p^\prime_2uv-p_2uv=\left((p_2u)^\prime-p_2u\right)v
+p_2(u^\prime v-uv^\prime)+(p_1-p^\prime_2)uv=p_2(u^\prime v-uv^\prime)=p_2W(u,v)
 $$
+
+and so, it's the Wronskian again, weighted by $p_2$. This term is 0 for Dirichlet and Neumann boundary condition. For the periodic condition, it also require the additional constraint of $p_2(a)=p_2(b)$.
+
+We observe that setting $p_2=-1$ (the constant function 1) and $p_0=p_1=0$, we recover example 1.
+
+#### Note
+The form
+
+$$
+\langle v,Lu\rangle-\langle L^\dagger v,u\rangle=J(u,v)
+$$
+
+is known as Langrange identity, where the term $J(u,v)$ on the right is known as "bilinear concomitant" or "conjunct".
 
 ### Part IV: Eigenvalues and Eigenfunctions
 If $L$ is self-adjoint, the eigenvalues of the equation
@@ -203,14 +226,32 @@ $$
 \langle\psi_n,\psi_m\rangle=\int\limits_a^b\psi_n(t)\psi_m(t)\mathrm{d}t=0\quad[m\neq n]
 $$
 
-Let's consider the following linear second-order homogeneous ODE with $y\in C^2([0,\pi],\mathbb{R})$, $\lambda\in\mathbb{R}_+$
+#### Example 1
+Let's consider the following ODE with $y\in C^2([0,\pi],\mathbb{R})$
 
 $$
--y^{\prime\prime}=\lambda y
+y^{\prime\prime}+2y=-x, \quad y(0)=y(\pi)=0
 $$
 
-with Dirichlet boundary conditions $y(a)=y(b)=0$. We derive the following
+[TODO]
+
+#### Example 2
+Let's consider the problem for $y\in C^2([0,L],\mathbb{R})$ such that
 
 $$
-\psi_n=\sin nx, \lambda_n=n^2
+-(py^\prime)^\prime + qy=\lambda\rho y, \quad
+\begin{cases}
+p,\rho >0\\
+q\geq 0\\
+p,\rho,q,q^\prime\in C([0,L],\mathbb{R})
+\end{cases}
+$$
+
+with boundary conditions 
+
+$$
+\begin{align*}
+\alpha_1 u(0)+\beta_1 u^\prime(0)&=0\\
+\alpha_2 u(L)+\beta_2 u^\prime(L)&=0\\
+\end{align*}
 $$
