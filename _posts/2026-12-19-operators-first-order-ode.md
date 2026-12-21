@@ -76,13 +76,13 @@ $$
 \begin{align*}
 L\phi(x)&=(D+P)e^{\int -P\mathrm{d}x}v\\
 &=De^{\int -P\mathrm{d}x}v+Pe^{\int -P\mathrm{d}x}v\\
-&=e^{\int -P\mathrm{d}x}\left(\frac{\mathrm{d}}{\mathrm{d}x}\int -P\mathrm{d}x\right)v+e^{\int -P\mathrm{d}x}v^\prime+Pe^{\int -P\mathrm{d}x}\\
-&=-Pe^{\int -P\mathrm{d}x}+e^{\int -P\mathrm{d}x}v^\prime+Pe^{\int -P\mathrm{d}x}\\
-&=e^{\int -P\mathrm{d}x}v^\prime
+&=e^{\int -P\mathrm{d}x}\left(\frac{\mathrm{d}}{\mathrm{d}x}\int -P\mathrm{d}x\right)v+e^{\int -P\mathrm{d}x}v'+Pe^{\int -P\mathrm{d}x}\\
+&=-Pe^{\int -P\mathrm{d}x}+e^{\int -P\mathrm{d}x}v'+Pe^{\int -P\mathrm{d}x}\\
+&=e^{\int -P\mathrm{d}x}v'
 \end{align*}
 $$
 
-Since $e^{\int -P\mathrm{d}x}>0$ and $v^\prime\neq 0$ unless $v(x)$ is a constant, it is never 0. Hence, every homogeneous equation $Ly=0$ has $y_C=C\phi(x)$ as its solution. We also note that the particular integral has the form 
+Since $e^{\int -P\mathrm{d}x}>0$ and $v'\neq 0$ unless $v(x)$ is a constant, it is never 0. Hence, every homogeneous equation $Ly=0$ has $y_C=C\phi(x)$ as its solution. We also note that the particular integral has the form 
 
 $$
 y_P=\phi\int\frac{R}{\phi}\mathrm{d}x
@@ -93,8 +93,8 @@ First-order linear ODEs posed as an IVP problem can be written as Volterra equat
 
 $$
 \begin{align*}
-y^\prime(x)+P(x)y(x)&=R(x)\\
-\int\limits_a^xy^\prime(t)\mathrm{d}t+\int\limits_a^xP(t)y(t)\mathrm{d}t&=\int\limits_a^xR(t)\mathrm{d}t\\
+y'(x)+P(x)y(x)&=R(x)\\
+\int\limits_a^xy'(t)\mathrm{d}t+\int\limits_a^xP(t)y(t)\mathrm{d}t&=\int\limits_a^xR(t)\mathrm{d}t\\
 y(x)-y(a)&=\int\limits_a^xR(t)\mathrm{d}t+\int\limits_a^x-P(t)y(t)\mathrm{d}t\\
 y(x)&=y(a)+\int\limits_a^xR(t)\mathrm{d}t+\int\limits_a^x-P(t)y(t)\mathrm{d}t
 \end{align*}
@@ -118,7 +118,7 @@ therefore
 
 $$
 \begin{align*}
-\int\limits_a^x\left(\frac{y(t)}{\phi(t)}\right)^\prime\mathrm{d}t&=\int\limits_a^x\frac{R(t)}{\phi(t)}\mathrm{d}t\\
+\int\limits_a^x\left(\frac{y(t)}{\phi(t)}\right)'\mathrm{d}t&=\int\limits_a^x\frac{R(t)}{\phi(t)}\mathrm{d}t\\
 \frac{y(x)}{\phi(x)}-\frac{y(a)}{\phi(a)}&=\int\limits_a^x\frac{R(t)}{\phi(t)}\mathrm{d}t\\
 y(x)&=\frac{y(a)}{\phi(a)}\phi(x)+\phi(x)\int\limits_a^x\frac{R(t)}{\phi(t)}\mathrm{d}t
 \end{align*}
