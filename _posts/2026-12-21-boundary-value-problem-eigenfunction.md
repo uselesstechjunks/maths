@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Boundary Value Problem and Fredholm Equation"
+title: "Boundary Value Problem and Eigenfunctions"
 date: 2026-12-21
-slug: boundary-value-fredholm
+slug: boundary-value-problem-eigenfunction
 tags:
   - ordinary differential equations
   - differential equations
-  - integral equations
+  - linear operators
 ---
 {% assign related_post = site.posts | where: "slug", "operators-first-order-ode" | first %}
 
