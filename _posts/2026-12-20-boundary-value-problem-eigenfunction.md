@@ -115,7 +115,10 @@ then $L$ becomes a self-adjoint operator. This is typically achieved with bounda
 
 - Dirichlet: $y(a)=y(b)=0$
 - Neumann: $y'(a)=y'(b)=0$
-- Separated: $\alpha_1y(a)+\beta_1y'(a)=0,\;\alpha_2y(b)+\beta_2y'(b)=0$
+- Separated: Robin conditions on each end as
+
+  - $\alpha_1y(a)+\beta_1y'(a)=0$ and
+  - $\alpha_2y(b)+\beta_2y'(b)=0$
 - Periodic: $y(a)=y(b)$, $y'(a)=y'(b)$
 
 Since every $u,v$ under consideration must satisfy either of these, it achieves $\left[W(u,v)\right]_a^b=0$.
