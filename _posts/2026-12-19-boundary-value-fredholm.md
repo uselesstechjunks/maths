@@ -43,13 +43,13 @@ $$
 $$
 
 ### Part II: Inner-Product and Adjoint
-Let $u,v\in C^2([a,b],\mathbb{C})$. The inner-product is defined as 
+Let $u,v\in C([a,b],\mathbb{C})$. The inner-product is defined as 
 
 $$
 \langle v,u\rangle = \int\limits_a^b \overline{v(t)}u(t)\mathrm{d}t
 $$
 
-For $u,v\in C^2([a,b],\mathbb{R})$, the inner-product is
+For $u,v\in C([a,b],\mathbb{R})$, the inner-product is
 
 $$
 \langle v,u\rangle = \int\limits_a^b v(t)u(t)\mathrm{d}t
@@ -69,7 +69,7 @@ $$
 $$
 
 ### Part III: Self-Adjoint Operator
-Let's consider the operator $L=-D^2$. We can derive its adjoint operator using integration-by-parts twice as follows:
+Let's consider the operator $L=-D^2$ operating on functions $u,v\in C^2([a,b],\mathbb{R})$. We can derive its adjoint operator using integration-by-parts twice as follows:
 
 $$
 \begin{align*}
