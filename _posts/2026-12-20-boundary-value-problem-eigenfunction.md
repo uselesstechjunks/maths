@@ -87,9 +87,11 @@ $$
 \langle v,Lu\rangle=\langle L v,u\rangle
 $$
 
-and therefore implies "symmetry" between how an operator maps a function from its function-space to its dual-space and vice-versa. It's the equivalent of a symmetric matrix (a finite dimensional variant of a linear operator) mapping column-space to row-space and back.
+and therefore implies "symmetry", and they play a similar role to that of symmetric matrices mapping row-space to column-space and back. I'll expand on this connection in later posts.
 
-Real linear operators with first-order differential operators are never self-adjoint (why "real"? $-iD$ is self-adjoint). We consider 2 examples here involving linear operators of second-order differential operators. The trick to find the adjoint operators typically involves applying integration-by-parts (IBP) on the inner product expression above to shift the derivatives from $u$ to $v$. The following examples illustrate this:
+Real linear operators with first-order differential operators are never self-adjoint (why specify "real"? $-iD$ is self-adjoint). 
+
+We consider 2 examples here involving linear operators of second-order differential operators. The trick to find the adjoint operators typically involves applying integration-by-parts (IBP) on the inner product expression above to shift the derivatives from $u$ to $v$. The following examples illustrate this:
 
 #### Example 1
 Let's consider the operator $L=-D^2$ operating on functions $u,v\in C^2([a,b],\mathbb{R})$. We can derive its adjoint operator using IBP twice as follows:
