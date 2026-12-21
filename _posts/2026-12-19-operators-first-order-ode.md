@@ -6,7 +6,7 @@ slug: operators-first-order-ode
 tags:
   - ordinary differential equations
   - differential equations
-  - revision
+  - linear operators
 ---
 {% assign related_post = site.posts | where: "slug", "comments-first-order-ode" | first %}
 
