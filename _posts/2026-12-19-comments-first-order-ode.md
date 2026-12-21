@@ -19,7 +19,7 @@ Since first-order ODEs have only one free constant, it is typically posed as an 
 All linear first-order ODEs with $y\in C^1([a,b])$, $P,R\in C([a,b])$ (note: not just constant coefficients) are solvable by quadrature:
 
 $$
-y^\prime(x)+P(x)y(x)=R(x)
+y'(x)+P(x)y(x)=R(x)
 $$
 
 $y(x)$ can be expressed by the following integral, even though the integral has no elementary antiderivative. This is not the same as saying they are solvable _analytically_, which means the solution must be locally given by a convergent power-series.
@@ -35,10 +35,10 @@ The standard proof is to "magically know" that we need to multiply the equation 
 
 $$
 \begin{align*}
-y^\prime+Py&=R\\
-y^\prime e^{\int P(x)\mathrm{d}x}+Pye^{\int P(x)\mathrm{d}x}&=Re^{\int P(x)\mathrm{d}x}\\
-(ye^{\int P(x)\mathrm{d}x})^\prime&=Re^{\int P(x)\mathrm{d}x}\\
-\int(ye^{\int P(x)\mathrm{d}x})^\prime\mathrm{d}x&=\int Re^{\int P(x)\mathrm{d}x}\mathrm{d}x\\
+y'+Py&=R\\
+y' e^{\int P(x)\mathrm{d}x}+Pye^{\int P(x)\mathrm{d}x}&=Re^{\int P(x)\mathrm{d}x}\\
+(ye^{\int P(x)\mathrm{d}x})'&=Re^{\int P(x)\mathrm{d}x}\\
+\int(ye^{\int P(x)\mathrm{d}x})'\mathrm{d}x&=\int Re^{\int P(x)\mathrm{d}x}\mathrm{d}x\\
 ye^{\int P(x)\mathrm{d}x}-C&=\int Re^{\int P(x)\mathrm{d}x}\mathrm{d}x\\
 y&=Ce^{\int -P(x)\mathrm{d}x}+e^{\int -P(x)\mathrm{d}x}\int Re^{\int P(x)\mathrm{d}x}\mathrm{d}x
 \end{align*}
@@ -49,16 +49,16 @@ In my earlier [post]({{ related_post.url | relative_url }}), I derived the integ
 First, we note that the reduced homogeneous form with the complementary function is
 
 $$
-y_C^\prime(x)+P(x)y_C(x)=0
+y_C'(x)+P(x)y_C(x)=0
 $$
 
 This is a separable first-order ODE that we can solve directly
 
 $$
 \begin{align}
-y_C^\prime&=-Py_C\\
-\frac{y_C^\prime}{y_C}&=-P\\
-\int\frac{y_C^\prime}{y_C}\mathrm{d}x&=\int-P\mathrm{d}x\\
+y_C'&=-Py_C\\
+\frac{y_C'}{y_C}&=-P\\
+\int\frac{y_C'}{y_C}\mathrm{d}x&=\int-P\mathrm{d}x\\
 \ln\lvert y_C\rvert-C_1&=\int -P\mathrm{d}x\\
 \lvert y_C\rvert&=e^{C_1+\int -P\mathrm{d}x}\\
 y_C&=Ce^{\int -P\mathrm{d}x},\quad C=\pm e^{C_1}
@@ -70,7 +70,7 @@ where in step 2, we've assumed that $y_C$ is never $0$ in $[a,b]$. The lost solu
 Now, for the particular integral 
 
 $$
-y_P^\prime(x)+P(x)y_P(x)=R(x)
+y_P'(x)+P(x)y_P(x)=R(x)
 $$
 
 we ensure that $y_P$ is linearly independent of $y_C$, and assume that the solution has the form
@@ -84,17 +84,17 @@ $$
 Differentiating, we obtain
 
 $$
-y^\prime_P(x)=y^\prime_C(x)v(x)+y_C(x)v^\prime(x)
+y'_P(x)=y'_C(x)v(x)+y_C(x)v'(x)
 $$
 
 This must satisfy the original equation:
 
 $$
 \begin{align*}
-y_P^\prime+Py_P&=R\\
-(y^\prime_Cv+y_Cv^\prime)+Py_Cv&=R\\
-(\cancelto{0}{y^\prime_C+Py_C})v+y_Cv^\prime&=R\\
-v^\prime&=\frac{R}{y_C}\\
+y_P'+Py_P&=R\\
+(y'_Cv+y_Cv')+Py_Cv&=R\\
+(\cancelto{0}{y'_C+Py_C})v+y_Cv'&=R\\
+v'&=\frac{R}{y_C}\\
 v&=\int\frac{R}{y_C}\mathrm{d}x
 \end{align*}
 $$
@@ -124,7 +124,7 @@ For convincing ourselves that $y_C(x)+y_P(x)$ is a solution:
 
 $$
 \begin{align*}
-y^\prime+Py&=y_C+y_P+P(y_C+y_P)\\
+y'+Py&=y_C+y_P+P(y_C+y_P)\\
 &=(y_C+Py_C)+y_P+Py_P\\
 &=0+R=R
 \end{align*}
@@ -138,7 +138,7 @@ Some non-linear first-order ODEs with special forms are solvable by quadrature. 
 Example 1: Separable
 
 $$
-y^\prime=-\frac{x}{y}
+y'=-\frac{x}{y}
 $$
 
 Example 2: Exact
@@ -156,29 +156,29 @@ $$
 Example 4: Bernoulli
 
 $$
-y^\prime + \frac{y}{x} = y^2
+y' + \frac{y}{x} = y^2
 $$
 
 Example 5: Homogeneous
 
 $$
-y^\prime = \frac{x^2+y^2}{xy}
+y' = \frac{x^2+y^2}{xy}
 $$
 
 Example 6: Linear-Fractional
 
 $$
-y^\prime = \frac{x + y + 1}{x - y + 3}
+y' = \frac{x + y + 1}{x - y + 3}
 $$
 
 Example 7: Clairaut
 
 $$
-y = xy^\prime + (y^\prime)^2
+y = xy' + (y')^2
 $$
 
 Example 8: Riccati (not-solvable in general)
 
 $$
-y^\prime=a(x)+b(x)y+c(x)y^2,\quad a(x)\not\equiv  0, c(x)\not\equiv 0
+y'=a(x)+b(x)y+c(x)y^2,\quad a(x)\not\equiv  0, c(x)\not\equiv 0
 $$
