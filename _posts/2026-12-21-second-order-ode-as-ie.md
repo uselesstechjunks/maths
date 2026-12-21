@@ -37,6 +37,47 @@ y(x)&=y(a)+y'(a)(x-a)-\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t+\int_a^x(x-t)r(t)\,\
 \end{align*}
 $$
 
+### IVP as Volterra Equation
+Let's assume we're given the initial conditions that
+
+$$
+\begin{align*}
+y(a)&=0\\
+y'(a)&=A
+\end{align*}
+$$
+
+The equation then becomes 
+
+$$
+y(x)=A(x-a)-\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t+\int_a^x(x-t)r(t)\,\mathrm{d}t
+$$
+
+which can be written as 
+
+$$
+y(x)=f(x)+\int\limits_a^xK(x,t)y(t)\,\mathrm{d}t\Longleftrightarrow y=f+Vy
+$$
+
+where
+
+$$
+\begin{align*}
+K(x,t)&=-\lambda(x-t)\\
+f(x)&=A(x-a)+\int_a^x(x-t)r(t)\,\mathrm{d}t
+\end{align*}
+$$
+
+and
+
+$$
+(Vy)(x)=\int\limits_a^xK(x,t)y(t)\,\mathrm{d}t
+$$
+
+is the Voltrra operator. This equation is in the inhomogeneous form. To get this into the homogeneous form, we must require $f(x)=0$.
+
+### BVP as Fredholm Equation
+
 {% assign related_post = site.posts | where: "slug", "cauchy-repeated-integral-formula" | first %}
 
 I've used [Cauchy's repeated integral formula]({{ related_post.url | relative_url }}) here.
