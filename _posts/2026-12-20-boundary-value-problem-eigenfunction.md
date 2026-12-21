@@ -61,12 +61,6 @@ $$
 \lVert u\rVert = \sqrt{\langle u,u\rangle}
 $$
 
-It's also common to compute inner-product (and the associated norm) with regards to a weight function $w>0$ as
-
-$$
-\lVert u\rVert_w = \sqrt{\langle u,u\rangle_w} = \sqrt{\int\limits_a^b w(t)\overline{u(t)}u(t)\mathrm{d}t}
-$$
-
 #### Example
 Let $u(x)=e^{ix}$. The norm is calculated via its inner product with itself:
 
@@ -98,10 +92,10 @@ Let's consider the operator $L=-D^2$ operating on functions $u,v\in C^2([a,b],\m
 
 $$
 \begin{align*}
-\langle v,Lu\rangle&=\int\limits_a^bv(-u^{\prime\prime})\;\mathrm{d}t\\
-&=\left[-vu^\prime\right]_a^b+\int\limits_a^b v^\prime u^\prime\;\mathrm{d}t\\
-&=\left[-vu^\prime+v^\prime u\right]_a^b-\int\limits_a^bv^{\prime\prime}u\;\mathrm{d}t\\
-&=\left[-vu^\prime+v^\prime u\right]_a^b+\int\limits_a^bLv\;u\;\mathrm{d}t
+\langle v,Lu\rangle&=\int\limits_a^bv(-u'')\;\mathrm{d}t\\
+&=\left[-vu'\right]_a^b+\int\limits_a^b v' u'\;\mathrm{d}t\\
+&=\left[-vu'+v' u\right]_a^b-\int\limits_a^bv''u\;\mathrm{d}t\\
+&=\left[-vu'+v' u\right]_a^b+\int\limits_a^bLv\;u\;\mathrm{d}t
 \end{align*}
 $$
 
@@ -111,17 +105,17 @@ $$
 \langle v,Lu\rangle-\langle L^\dagger v,u\rangle=\left[W(u,v)\right]_a^b
 $$
 
-where $W(u,v)=uv^\prime-u^\prime v$ is the Wronskian. Therefore, if we restrict the domain of $L$ to the set of functions satisfying
+where $W(u,v)=uv'-u' v$ is the Wronskian. Therefore, if we restrict the domain of $L$ to the set of functions satisfying
 
 $$
-\left[W(u,v)\right]_a^b=0\implies u(b)v^\prime(b)-u^\prime(b)v(b)=u(a)v^\prime(a)-u^\prime(a)v(a)
+\left[W(u,v)\right]_a^b=0\implies u(b)v'(b)-u'(b)v(b)=u(a)v'(a)-u'(a)v(a)
 $$
 
 then $L$ becomes a self-adjoint operator. This is typically achieved with boundary conditions provided in either of the following forms:
 
 - Dirichlet: $y(a)=y(b)=0$
-- Neumann: $y^\prime(a)=y^\prime(b)=0$
-- Periodic: $y(a)=y(b)$, $y^\prime(a)=y^\prime(b)$
+- Neumann: $y'(a)=y'(b)=0$
+- Periodic: $y(a)=y(b)$, $y'(a)=y'(b)$
 
 Since every $u,v$ under consideration must satisfy either of these, it achieves $\left[W(u,v)\right]_a^b=0$.
 
@@ -138,32 +132,32 @@ To find its adjoint, we apply the operator on functions $u,v\in C^2([a,b],\mathb
 
 $$
 \begin{align*}
-\langle v,Lu\rangle&=\int\limits_a^bv(p_2 u^{\prime\prime}+p_1 u^\prime+p_0u)\;\mathrm{d}t\\
-&=\int\limits_a^b(vp_2)u^{\prime\prime}\;\mathrm{d}t+\int\limits_a^b(vp_1)u^\prime\;\mathrm{d}t+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
-&=\left(\left[vp_2u^\prime\right]_a^b-\int\limits_a^b(vp_2)^\prime u^\prime\;\mathrm{d}t\right)+\left(\left[vp_1u\right]_a^b-\int\limits_a^b(vp_1)^\prime u\;\mathrm{d}t\right)+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
-&=\left(\left[vp_2u^\prime\right]_a^b-\left(\left[(vp_2)^\prime u\right]_a^b-\int\limits_a^b(vp_2)^{\prime\prime}u\;\mathrm{d}t\right)\right)+\left(\left[vp_1u\right]_a^b-\int\limits_a^b(vp_1)^\prime u\;\mathrm{d}t\right)+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
-&=\left[vp_2u^\prime-(vp_2)^\prime u+vp_1u\right]_a^b+\int\limits_a^b[(vp_2)^{\prime\prime}-(vp_1)^\prime+vp_0]u\;\mathrm{d}t\\
-&=\left[p_2(u^\prime v-uv^\prime)+(p_1-p^\prime_2)uv\right]_a^b+\langle L^\dagger v,u\rangle
+\langle v,Lu\rangle&=\int\limits_a^bv(p_2 u''+p_1 u'+p_0u)\;\mathrm{d}t\\
+&=\int\limits_a^b(vp_2)u''\;\mathrm{d}t+\int\limits_a^b(vp_1)u'\;\mathrm{d}t+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
+&=\left(\left[vp_2u'\right]_a^b-\int\limits_a^b(vp_2)' u'\;\mathrm{d}t\right)+\left(\left[vp_1u\right]_a^b-\int\limits_a^b(vp_1)' u\;\mathrm{d}t\right)+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
+&=\left(\left[vp_2u'\right]_a^b-\left(\left[(vp_2)' u\right]_a^b-\int\limits_a^b(vp_2)''u\;\mathrm{d}t\right)\right)+\left(\left[vp_1u\right]_a^b-\int\limits_a^b(vp_1)' u\;\mathrm{d}t\right)+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
+&=\left[vp_2u'-(vp_2)' u+vp_1u\right]_a^b+\int\limits_a^b[(vp_2)''-(vp_1)'+vp_0]u\;\mathrm{d}t\\
+&=\left[p_2(u' v-uv')+(p_1-p'_2)uv\right]_a^b+\langle L^\dagger v,u\rangle
 \end{align*}
 $$
 
 and therefore
 
 $$
-\langle v,Lu\rangle-\langle L^\dagger v,u\rangle=\left[p_2(u^\prime v-uv^\prime)+(p_1-p^\prime_2)uv\right]_a^b
+\langle v,Lu\rangle-\langle L^\dagger v,u\rangle=\left[p_2(u' v-uv')+(p_1-p'_2)uv\right]_a^b
 $$
 
 where
 
 $$
 \begin{align*}
-L^\dagger v&=(vp_2)^{\prime\prime}-(vp_1)^\prime+vp_0\\
+L^\dagger v&=(vp_2)''-(vp_1)'+vp_0\\
 &=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\mathrm{d}}{\mathrm{d}t}(vp_2)\right)-\frac{\mathrm{d}}{\mathrm{d}t}(vp_1)+vp_0\\
-&=\frac{\mathrm{d}}{\mathrm{d}t}(v^\prime p_2+vp^\prime_2)-(v^\prime p_1+vp^\prime_1)+vp_0\\
-&=v^{\prime\prime}p_2+v^\prime p^\prime_2+v^\prime p^\prime_2+vp^{\prime\prime}_2-v^\prime p_1-vp^\prime_1+vp_0\\
-&=v^{\prime\prime}p_2+(2p^\prime_2-p_1)v^\prime+(p^{\prime\prime}_2-p_1^\prime+p_0)v\\
-&=(p_2D^2+(2p^\prime_2-p_1)D+(p^{\prime\prime}_2-p_1^\prime+p_0))\;v\\
-\implies L^\dagger&=p_2D^2+(2p^\prime_2-p_1)D+(p^{\prime\prime}_2-p_1^\prime+p_0)
+&=\frac{\mathrm{d}}{\mathrm{d}t}(v' p_2+vp'_2)-(v' p_1+vp'_1)+vp_0\\
+&=v''p_2+v' p'_2+v' p'_2+vp''_2-v' p_1-vp'_1+vp_0\\
+&=v''p_2+(2p'_2-p_1)v'+(p''_2-p_1'+p_0)v\\
+&=(p_2D^2+(2p'_2-p_1)D+(p''_2-p_1'+p_0))\;v\\
+\implies L^\dagger&=p_2D^2+(2p'_2-p_1)D+(p''_2-p_1'+p_0)
 \end{align*}
 $$
 
@@ -178,28 +172,28 @@ Comparing the co-efficients, we see that in order for the operator $L$ to be sel
 $$
 \begin{align*}
 L&\equiv L^\dagger\\
-p_2 D^2+p_1 D+p_0 &\equiv p_2D^2+(2p^\prime_2-p_1)D+(p^{\prime\prime}_2-p_1^\prime+p_0)\\
-\implies p_1&=2p^\prime_2-p_1&\implies p_1=p^\prime_2\\
-p_0&=p^{\prime\prime}_2-p_1^\prime+p_0&\implies p^\prime_1=p^{\prime\prime}_2
+p_2 D^2+p_1 D+p_0 &\equiv p_2D^2+(2p'_2-p_1)D+(p''_2-p_1'+p_0)\\
+\implies p_1&=2p'_2-p_1&\implies p_1=p'_2\\
+p_0&=p''_2-p_1'+p_0&\implies p'_1=p''_2
 \end{align*}
 $$
 
-So, in essence, we just need $p_1=p^\prime_2$ for $L$ to be formally self-adjoint. The form it would have is 
+So, in essence, we just need $p_1=p'_2$ for $L$ to be formally self-adjoint. The form it would have is 
 
 $$
-p_2 D^2+p^\prime_2 D+p_0=D(p_2D)+p_0
+p_2 D^2+p'_2 D+p_0=D(p_2D)+p_0
 $$
 
 and the equivalent ODE must have the form
 
 $$
-(p_2y^\prime)^\prime+p_0y=r
+(p_2y')'+p_0y=r
 $$
 
 Now, the boundary condition required for $L$ to be truly self-adjoint is
 
 $$
-p_2(u^\prime v-uv^\prime)+(p_1-p^\prime_2)uv=p_2(u^\prime v-uv^\prime)=-p_2W(u,v)
+p_2(u' v-uv')+(p_1-p'_2)uv=p_2(u' v-uv')=-p_2W(u,v)
 $$
 
 and so, it's the Wronskian again, weighted by $p_2$. This term is 0 for Dirichlet and Neumann boundary condition. For the periodic condition, it also require the additional constraint of $p_2(a)=p_2(b)$.
@@ -228,32 +222,9 @@ $$
 \langle\psi_n,\psi_m\rangle=\int\limits_a^b\overline{\psi_n(t)}\psi_m(t)\mathrm{d}t=0\quad[m\neq n]
 $$
 
-#### Example 1
+#### Example
 Let's consider the following ODE with $y\in C^2([0,\pi],\mathbb{R})$
 
 $$
-y^{\prime\prime}+2y=-x, \quad y(0)=y(\pi)=0
-$$
-
-[TODO]
-
-#### Example 2
-Let's consider the problem for $y\in C^2([0,L],\mathbb{R})$ such that
-
-$$
--(py^\prime)^\prime + qy=\lambda\rho y, \quad
-\begin{cases}
-p,\rho >0\\
-q\geq 0\\
-p,p^\prime,\rho,q\in C([0,L],\mathbb{R})
-\end{cases}
-$$
-
-with boundary conditions 
-
-$$
-\begin{align*}
-\alpha_1 y(0)+\beta_1 y^\prime(0)&=0\\
-\alpha_2 y(L)+\beta_2 y^\prime(L)&=0\\
-\end{align*}
+-y''=\lambda y,\qquad y(0)=0,\quad y'(1)=0
 $$
