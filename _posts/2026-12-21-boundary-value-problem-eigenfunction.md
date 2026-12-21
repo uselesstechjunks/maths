@@ -214,6 +214,3 @@ with Dirichlet boundary conditions $y(a)=y(b)=0$. We derive the following
 $$
 \psi_n=\sin nx, \lambda_n=n^2
 $$
-
-### Part V: Fredholm Equation
-[TODO]
