@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Boundary Value Problem and Eigenfunctions"
-date: 2026-12-21
+date: 2026-12-20
 slug: boundary-value-problem-eigenfunction
 tags:
   - ordinary differential equations
