@@ -43,7 +43,7 @@ $$
 $$
 
 ### Part II: Inner-Product and Adjoint
-Let $u,v\in C([a,b],\mathbb{C})$. The inner-product is defined as 
+Let $u,v\in C([a,b],\mathbb{C})$. The inner-product (generalisation of dot-product) is defined as 
 
 $$
 \langle v,u\rangle = \int\limits_a^b \overline{v(t)}u(t)\mathrm{d}t
@@ -55,8 +55,20 @@ $$
 \langle v,u\rangle = \int\limits_a^b v(t)u(t)\mathrm{d}t
 $$
 
+The inner product induces a norm
+
+$$
+\lVert u\rVert = \langle u,u\rangle
+$$
+
+It's also common to compute inner-product (and the associated norm) with regards to a weight function $w$ as
+
+$$
+\lVert u\rVert_w = \langle u,u\rangle_w = \int\limits_a^b w(t)\overline{u(t)}u(t)\mathrm{d}t
+$$)
+
 #### Example
-Let $u(x)=e^{ix}$. The inner product induces a norm
+Let $u(x)=e^{ix}$. The norm is calculated via its inner product with itself:
 
 $$
 \langle u, u\rangle=\int\limits_0^{2\pi}e^{-ix}e^{ix}\mathrm{d}x=2\pi
@@ -69,6 +81,9 @@ $$
 $$
 
 ### Part III: Self-Adjoint Operator
+The trick to find the adjoint operator typically involves applying integration-by-parts on the inner product expression above to shift the derivatives from $u$ to $v$. I illustrate this using the 2 following examples:
+
+#### Example 1
 Let's consider the operator $L=-D^2$ operating on functions $u,v\in C^2([a,b],\mathbb{R})$. We can derive its adjoint operator using integration-by-parts twice as follows:
 
 $$
@@ -97,6 +112,8 @@ then $L$ becomes a self-adjoint operator. This is typically achieved with bounda
 - Dirichlet: $y(a)=y(b)=0$
 - Neumann: $y^\prime(a)=y^\prime(b)=0$
 - Periodic: $y(a)=y(b)$, $y^\prime(a)=y^\prime(b)$
+
+#### Example 2
 
 Since every $u,v$ under consideration must satisfy either of these, it achieves $\left[W(u,v)\right]_a^b=0$.
 
