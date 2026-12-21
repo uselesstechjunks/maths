@@ -117,8 +117,42 @@ For the terms involving $y(t)$, we therefore obtain
 
 $$
 \begin{align*}
-\frac{x-a}{b-a}\int_a^b\lambda(b-t)y(t)\,\mathrm{d}t-\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t&=\frac{x-a}{b-a}\left(\int_a^x\lambda(b-t)y(t)\,\mathrm{d}t+\int_x^b\lambda(b-t)y(t)\,\mathrm{d}t\right)-\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t\\
-&=\frac{x-\cancel{a}-b+\cancel{a}}{b-a}\int_a^x\lambda(b-\cancel{t}-x+\cancel{t})y(t)\,\mathrm{d}t+\frac{x-a}{b-a}\int_x^b\lambda(b-t)y(t)\,\mathrm{d}t\\
-&=\frac{\lambda}{b-a}\left((x-b)\int_a^x(b-x)y(t)\,\mathrm{d}t+(x-a)\int_x^b(b-t)y(t)\,\mathrm{d}t\right)
+\lambda\left[\frac{x-a}{b-a}\left(\int_a^b(b-t)y(t)\,\mathrm{d}t\right)-\int_a^x(x-t)y(t)\,\mathrm{d}t\right]&=\lambda\left[\frac{x-a}{b-a}\left(\int_a^x(b-t)y(t)\,\mathrm{d}t+\int_x^b(b-t)y(t)\,\mathrm{d}t\right)-\int_a^x(x-t)y(t)\,\mathrm{d}t\right]\\
+&=\lambda\left[\frac{1}{b-a}\int\limits_a^x[(x-a)(b-t)-(b-a)(x-t)]y(t)\,\mathrm{d}t+\frac{1}{b-a}\int_x^b(x-a)(b-t)y(t)\,\mathrm{d}t\right]\\
+&=\frac{\lambda}{b-a}\left[\int\limits_a^x(\cancel{xb}-xt-ab+\cancel{at}-\cancel{bx}+bt+ax-\cancel{at})y(t)\,\mathrm{d}t + \int\limits_x^b(x-a)(b-t)y(t)\,\mathrm{d}t\right]\\
+&=\frac{\lambda}{b-a}\left[\int\limits_a^x (b-x)(t-a) y(t)\,\mathrm{d}t+ \int\limits_x^b(x-a)(b-t)y(t)\,\mathrm{d}t\right]\\
+&=\lambda\int\limits_a^bK(x,t)y(t)\,\mathrm{d}t
+\end{align*}$$
+
+where
+
+$$
+\begin{align*}
+K(x,t)&=\begin{cases}
+\frac{1}{b-a}(b-x)(t-a),\quad a\leq t\leq x\leq b\\
+\frac{1}{b-a}(x-a)(b-t),\quad a\leq x\leq t\leq b\\
+\end{cases}
 \end{align*}
 $$
+
+The term containing the forcing function $r$ can also be written using the same kernel. Therefore, the ugly equation becomes
+
+$$
+y(x)=f(x)+\lambda\int\limits_a^bK(x,t)y(t)\,\mathrm{d}t\Longleftrightarrow y=f+\lambda Fy
+$$
+
+where
+
+$$
+f(x)=\frac{x-a}{b-a}B+\int_a^bK(x,t)r(t)\,\mathrm{d}t
+$$
+
+and
+
+$$
+(Fy)(x)=\int\limits_a^b K(x,t)y(t)\,\mathrm{d}t
+$$
+
+is the Fredholm operator.
+
+We note that the kernel for the Fredholm equation is symmetric, unlike the Volterra one.
