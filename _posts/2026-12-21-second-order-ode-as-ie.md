@@ -106,3 +106,9 @@ $$
 y(x)&=\frac{x-a}{b-a}\left(B-\int_a^b(b-t)r(t)\,\mathrm{d}t+\int_a^b\lambda(b-t)y(t)\,\mathrm{d}t\right)-\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t+\int_a^x(x-t)r(t)\,\mathrm{d}t
 \end{align*}
 $$
+
+Since this involves integral terms in the form $\int\limits_a^b h(t)\,\mathrm{d}t$ as well as $\int\limits_a^x h(t)\,\mathrm{d}t$, we can leverage the identify
+
+$$
+\int\limits_a^b h(t)\,\mathrm{d}t=\int\limits_a^x h(t)\,\mathrm{d}t+\int\limits_x^b h(t)\,\mathrm{d}t
+$$
