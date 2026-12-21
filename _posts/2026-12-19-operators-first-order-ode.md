@@ -56,7 +56,7 @@ accounts for the "shift" by $P$ in $L$. We note that $\phi(x)>0$ and
 
 $$
 \begin{align*}
-L\phi(x)&=(D+P)e^{\int -P\mathrm{d}x}\\
+L\phi&=(D+P)e^{\int -P\mathrm{d}x}\\
 &=De^{\int -P\mathrm{d}x}+Pe^{\int -P\mathrm{d}x}\\
 &=e^{\int -P\mathrm{d}x}\frac{\mathrm{d}}{\mathrm{d}x}\int -P\mathrm{d}x+Pe^{\int -P\mathrm{d}x}\\
 &=-Pe^{\int -P\mathrm{d}x}+Pe^{\int -P\mathrm{d}x}\\
@@ -70,11 +70,11 @@ $$
 \ker(L)=\{\phi(x)\}
 $$
 
-To see, let's push $L$ through a function that is linearly independent of $\phi(x)$ (as we used in the reduction of order example):
+To confirm, let's push $L$ through the function $g(x)=\phi(x)v(x)$ that is linearly independent of $\phi(x)$ (as we used in the reduction of order example):
 
 $$
 \begin{align*}
-L\phi(x)&=(D+P)e^{\int -P\mathrm{d}x}v\\
+L\phi v&=(D+P)e^{\int -P\mathrm{d}x}v\\
 &=De^{\int -P\mathrm{d}x}v+Pe^{\int -P\mathrm{d}x}v\\
 &=e^{\int -P\mathrm{d}x}\left(\frac{\mathrm{d}}{\mathrm{d}x}\int -P\mathrm{d}x\right)v+e^{\int -P\mathrm{d}x}v'+Pe^{\int -P\mathrm{d}x}\\
 &=-Pe^{\int -P\mathrm{d}x}+e^{\int -P\mathrm{d}x}v'+Pe^{\int -P\mathrm{d}x}\\
