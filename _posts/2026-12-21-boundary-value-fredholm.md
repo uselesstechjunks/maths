@@ -65,7 +65,7 @@ It's also common to compute inner-product (and the associated norm) with regards
 
 $$
 \lVert u\rVert_w = \langle u,u\rangle_w = \int\limits_a^b w(t)\overline{u(t)}u(t)\mathrm{d}t
-$$)
+$$
 
 #### Example
 Let $u(x)=e^{ix}$. The norm is calculated via its inner product with itself:
@@ -74,24 +74,24 @@ $$
 \langle u, u\rangle=\int\limits_0^{2\pi}e^{-ix}e^{ix}\mathrm{d}x=2\pi
 $$
 
-For any operator $L$, the formal adjoint operator $L^\dagger$ is defined implicitly as the operator satisfying the following
+For any operator $L$, the adjoint operator $L^\dagger$ is defined implicitly as the operator satisfying the following
 
 $$
 \langle v,Lu\rangle=\langle L^\dagger v,u\rangle
 $$
 
 ### Part III: Self-Adjoint Operator
-The trick to find the adjoint operator typically involves applying integration-by-parts on the inner product expression above to shift the derivatives from $u$ to $v$. I illustrate this using the 2 following examples:
+The trick to find the adjoint operator typically involves applying integration-by-parts (IBP) on the inner product expression above to shift the derivatives from $u$ to $v$. The following 2 examples illustrate this:
 
 #### Example 1
-Let's consider the operator $L=-D^2$ operating on functions $u,v\in C^2([a,b],\mathbb{R})$. We can derive its adjoint operator using integration-by-parts twice as follows:
+Let's consider the operator $L=-D^2$ operating on functions $u,v\in C^2([a,b],\mathbb{R})$. We can derive its adjoint operator using IBP twice as follows:
 
 $$
 \begin{align*}
 \langle v,Lu\rangle&=\int\limits_a^bv(-u^{\prime\prime})\;\mathrm{d}t\\
 &=\left[-vu^\prime\right]_a^b+\int\limits_a^b v^\prime u^\prime\;\mathrm{d}t\\
 &=\left[-vu^\prime+v^\prime u\right]_a^b-\int\limits_a^bv^{\prime\prime}u\;\mathrm{d}t\\
-&=\left[-vu^\prime+v^\prime u\right]_a^b+\int\limits_a^bLv\;u\;\mathrm{d}t\\
+&=\left[-vu^\prime+v^\prime u\right]_a^b+\int\limits_a^bLv\;u\;\mathrm{d}t
 \end{align*}
 $$
 
@@ -113,9 +113,50 @@ then $L$ becomes a self-adjoint operator. This is typically achieved with bounda
 - Neumann: $y^\prime(a)=y^\prime(b)=0$
 - Periodic: $y(a)=y(b)$, $y^\prime(a)=y^\prime(b)$
 
-#### Example 2
-
 Since every $u,v$ under consideration must satisfy either of these, it achieves $\left[W(u,v)\right]_a^b=0$.
+
+#### Example 2
+Let's consider the operator for the general second-order linear ODEs 
+
+$$
+L=p_2 D^2+p_1 D+p_0
+$$
+
+where $p_0,p_1,p_2\in C([a,b],\mathbb{R})$. To find out its adjoint, we apply the operator on functions $u,v\in C^2([a,b],\mathbb{R})$ and apply IBP twice:
+
+$$
+\begin{align*}
+\langle v,Lu\rangle&=\int\limits_a^bv(p_2 u^{\prime\prime}+p_1 u^\prime+p_0u)\;\mathrm{d}t\\
+&=\int\limits_a^b(vp_2)u^{\prime\prime}\;\mathrm{d}t+\int\limits_a^b(vp_1)u^\prime\;\mathrm{d}t+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
+&=\left(\left[vp_2u^\prime\right]_a^b-\int\limits_a^b(vp_2)^\prime u^\prime\;\mathrm{d}t\right)+\left(\left[vp_1u\right]_a^b-\int\limits_a^b(vp_1)^\prime u\;\mathrm{d}t\right)+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
+&=\left(\left[vp_2u^\prime\right]_a^b-\left(\left[vp_2u\right]_a^b-\int\limits_a^b(vp_2)^{\prime\prime}u\;\mathrm{d}t\right)\right)+\left(\left[vp_1u\right]_a^b-\int\limits_a^b(vp_1)^\prime u\;\mathrm{d}t\right)+\int\limits_a^b(vp_0)u\;\mathrm{d}t\\
+&=\left[vp_2(u^\prime-u)+vp_1u\right]_a^b+\int\limits_a^b[(vp_2)^{\prime\prime}-(vp_1)^\prime+vp_0]u\;\mathrm{d}t\\
+&=\left[p_2u^\prime v+(p_1-p_2)uv\right]_a^b+\langle L^\dagger v,u\rangle
+\end{align*}
+$$
+
+and therefore
+
+$$
+\langle v,Lu\rangle-\langle L^\dagger v,u\rangle=\left[p_2u^\prime v+(p_1-p_2)uv\right]_a^b
+$$
+
+where
+
+$$
+\begin{align*}
+L^\dagger v&=(vp_2)^{\prime\prime}-(vp_1)^\prime+vp_0\\
+&=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\mathrm{d}}{\mathrm{d}t}(vp_2)\right)-\frac{\mathrm{d}}{\mathrm{d}t}(vp_1)+vp_0\\
+&=\frac{\mathrm{d}}{\mathrm{d}t}(v^\prime p_2+vp^\prime_2)-(v^\prime p_1+vp^\prime_1)+vp_0\\
+&=v^{\prime\prime}p_2+v^\prime p^\prime_2+v^\prime p^\prime_2+vp^{\prime\prime}_2-v^\prime p_1-vp^\prime_1+vp_0\\
+&=v^{\prime\prime}p_2+(2p_2-p_1)v^\prime+(p^{\prime\prime}_2-p_1^\prime+p_0)v\\
+&=(p_2D^2+(2p_2-p_1)D+(p^{\prime\prime}_2-p_1^\prime+p_0))\;v\\
+\implies L^\dagger&=p_2D^2+(2p_2-p_1)D+(p^{\prime\prime}_2-p_1^\prime+p_0)
+\end{align*}
+$$
+
+Therefore, we see that if the equation satisfy the following form, it is formally (i.e., just in terms of the form itself, without the corresponding boundary conditions) self-adjoint.
+
 
 ### Part IV: Eigenvalues and Eigenfunctions
 Since $L$ is self-adjoint, the eigenvalues of the equation
