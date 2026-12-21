@@ -81,7 +81,7 @@ $$
 \langle v,Lu\rangle=\langle L v,u\rangle
 $$
 
-and therefore implies "symmetry", and they play a similar role to that of symmetric matrices mapping row-space to column-space and back. I'll expand on this connection in later posts.
+which implies "symmetry" - they play a similar role to that of symmetric matrices mapping row-space to column-space and back. I'll expand on this connection in later posts.
 
 Real linear operators with first-order differential operators are never self-adjoint (why specify "real"? $-iD$ is self-adjoint). 
 
@@ -111,10 +111,11 @@ $$
 \left[W(u,v)\right]_a^b=0\implies u(b)v'(b)-u'(b)v(b)=u(a)v'(a)-u'(a)v(a)
 $$
 
-then $L$ becomes a self-adjoint operator. This is typically achieved with boundary conditions provided in either of the following forms:
+then $L$ becomes a self-adjoint operator. This is typically achieved with boundary conditions provided in one of the following forms:
 
 - Dirichlet: $y(a)=y(b)=0$
 - Neumann: $y'(a)=y'(b)=0$
+- Separated: $\alpha_1y(a)+\beta_1y'(a)=0,\;\alpha_2y(b)+\beta_2y'(b)=0$
 - Periodic: $y(a)=y(b)$, $y'(a)=y'(b)$
 
 Since every $u,v$ under consideration must satisfy either of these, it achieves $\left[W(u,v)\right]_a^b=0$.
@@ -126,7 +127,7 @@ $$
 L=p_2 D^2+p_1 D+p_0
 $$
 
-where $p_0,p_1,p_2\in C^2([a,b],\mathbb{R})$. We'd like to understand what conditions must be true for this general form to be a self-adjoint. 
+where $p_0,p_1,p_2\in C^2([a,b],\mathbb{R})$. We'd like to understand what conditions must be true for this general form to be self-adjoint. 
 
 To find its adjoint, we apply the operator on functions $u,v\in C^2([a,b],\mathbb{R})$ and apply IBP twice:
 
@@ -167,7 +168,7 @@ $$
 p_2D^2v\neq D^2p_2v
 $$
 
-Comparing the co-efficients, we see that in order for the operator $L$ to be self-adjoint (at least by the form), the following conditions must hold
+Comparing the coefficients, we see that in order for the operator $L$ to be self-adjoint (at least by the form), the following conditions must hold
 
 $$
 \begin{align*}
@@ -196,7 +197,7 @@ $$
 p_2(u' v-uv')+(p_1-p'_2)uv=p_2(u' v-uv')=-p_2W(u,v)
 $$
 
-and so, it's the Wronskian again, weighted by $p_2$. This term is 0 for Dirichlet and Neumann boundary condition. For the periodic condition, it also require the additional constraint of $p_2(a)=p_2(b)$.
+and so, it's the Wronskian again, weighted by $p_2$. This term is 0 for Dirichlet and Neumann boundary condition. For the periodic condition, it also requires the additional constraint of $p_2(a)=p_2(b)$.
 
 We observe that setting $p_2=-1$ (i.e., the constant function $-1$) and $p_0=p_1=0$, we recover example 1.
 
@@ -223,7 +224,7 @@ $$
 $$
 
 #### Example
-Let's consider the following ODE with $y\in C^2([0,\pi],\mathbb{R})$
+Let's consider the following ODE with $y\in C^2([0,1],\mathbb{C})$
 
 $$
 -y''=\lambda y,\qquad y(0)=0,\quad y'(1)=0
