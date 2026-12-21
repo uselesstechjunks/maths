@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Boundary Value Problem and Fredholm Equation"
-date: 2026-12-19
+date: 2026-12-21
 slug: boundary-value-fredholm
 tags:
   - ordinary differential equations
