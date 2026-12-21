@@ -61,7 +61,7 @@ $$
 \lVert u\rVert = \sqrt{\langle u,u\rangle}
 $$
 
-It's also common to compute inner-product (and the associated norm) with regards to a weight function $w$ as
+It's also common to compute inner-product (and the associated norm) with regards to a weight function $w>0$ as
 
 $$
 \lVert u\rVert_w = \sqrt{\langle u,u\rangle_w} = \sqrt{\int\limits_a^b w(t)\overline{u(t)}u(t)\mathrm{d}t}
@@ -71,7 +71,7 @@ $$
 Let $u(x)=e^{ix}$. The norm is calculated via its inner product with itself:
 
 $$
-\langle u, u\rangle=\int\limits_0^{2\pi}e^{-ix}e^{ix}\mathrm{d}x=2\pi
+\langle u, u\rangle=\int\limits_0^{2\pi}e^{-ix}e^{ix}\mathrm{d}x=2\pi\implies \lVert u\rVert=\sqrt{2\pi}
 $$
 
 For any operator $L$, the adjoint operator $L^\dagger$ is defined implicitly as the operator satisfying the following
@@ -89,7 +89,7 @@ $$
 
 and therefore implies "symmetry" between how an operator maps a function from its function-space to its dual-space and vice-versa. It's the equivalent of a symmetric matrix (a finite dimensional variant of a linear operator) mapping column-space to row-space and back.
 
-Linear operators with first-order differential operators are never self-adjoint. We consider 2 examples here involving linear operators of second-order differential operators. The trick to find the adjoint operators typically involves applying integration-by-parts (IBP) on the inner product expression above to shift the derivatives from $u$ to $v$. The following examples illustrate this:
+Real linear operators with first-order differential operators are never self-adjoint (why "real"? $-iD$ is self-adjoint). We consider 2 examples here involving linear operators of second-order differential operators. The trick to find the adjoint operators typically involves applying integration-by-parts (IBP) on the inner product expression above to shift the derivatives from $u$ to $v$. The following examples illustrate this:
 
 #### Example 1
 Let's consider the operator $L=-D^2$ operating on functions $u,v\in C^2([a,b],\mathbb{R})$. We can derive its adjoint operator using IBP twice as follows:
@@ -197,12 +197,12 @@ $$
 Now, the boundary condition required for $L$ to be truly self-adjoint is
 
 $$
-p_2(u^\prime v-uv^\prime)+(p_1-p^\prime_2)uv=p_2(u^\prime v-uv^\prime)=p_2W(u,v)
+p_2(u^\prime v-uv^\prime)+(p_1-p^\prime_2)uv=p_2(u^\prime v-uv^\prime)=-p_2W(u,v)
 $$
 
 and so, it's the Wronskian again, weighted by $p_2$. This term is 0 for Dirichlet and Neumann boundary condition. For the periodic condition, it also require the additional constraint of $p_2(a)=p_2(b)$.
 
-We observe that setting $p_2=-1$ (the constant function 1) and $p_0=p_1=0$, we recover example 1.
+We observe that setting $p_2=-1$ (i.e., the constant function $-1$) and $p_0=p_1=0$, we recover example 1.
 
 #### Note
 The form
@@ -211,7 +211,7 @@ $$
 \langle v,Lu\rangle-\langle L^\dagger v,u\rangle=J(u,v)
 $$
 
-is known as Langrange identity, where the term $J(u,v)$ on the right is known as "bilinear concomitant" or "conjunct".
+is known as Lagrange identity, where the term $J(u,v)$ on the right is known as "bilinear concomitant" or "conjunct".
 
 ### Part IV: Eigenvalues and Eigenfunctions
 If $L$ is self-adjoint, the eigenvalues of the equation
@@ -223,7 +223,7 @@ $$
 are real and the eigenfunctions are orthogonal, i.e.,
 
 $$
-\langle\psi_n,\psi_m\rangle=\int\limits_a^b\psi_n(t)\psi_m(t)\mathrm{d}t=0\quad[m\neq n]
+\langle\psi_n,\psi_m\rangle=\int\limits_a^b\overline{\psi_n(t)}\psi_m(t)\mathrm{d}t=0\quad[m\neq n]
 $$
 
 #### Example 1
@@ -243,7 +243,7 @@ $$
 \begin{cases}
 p,\rho >0\\
 q\geq 0\\
-p,\rho,q,q^\prime\in C([0,L],\mathbb{R})
+p,p^\prime,\rho,q\in C([0,L],\mathbb{R})
 \end{cases}
 $$
 
@@ -251,7 +251,7 @@ with boundary conditions
 
 $$
 \begin{align*}
-\alpha_1 u(0)+\beta_1 u^\prime(0)&=0\\
-\alpha_2 u(L)+\beta_2 u^\prime(L)&=0\\
+\alpha_1 y(0)+\beta_1 y^\prime(0)&=0\\
+\alpha_2 y(L)+\beta_2 y^\prime(L)&=0\\
 \end{align*}
 $$
