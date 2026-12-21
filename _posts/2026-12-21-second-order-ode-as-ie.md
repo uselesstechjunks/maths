@@ -30,10 +30,10 @@ Since $y'(x)$ is a function of $x$, we integrate again with $x$ as the integrati
 
 $$
 \begin{align*}
-\int\limits_a^x\left(y'(x')-y'(a)+\int\limits_a^x'\lambda y(t)\mathrm{d}t\right)\mathrm{d}x'&=\int\limits_a^x\int\limits_a^x' r(t)\mathrm{d}t\mathrm{d}x'\\
-\int\limits_a^x y'(x')\mathrm{d}x'-y'(a)\int\limits_a^x\mathrm{d}x'+\int\limits_a^x\int\limits_a^x'\lambda y(t)\mathrm{d}t\mathrm{d}x'&=\int\limits_a^x\int\limits_a^x' r(t)\mathrm{d}t\mathrm{d}x'\\
-\left[y(x')\right]_a^x-y'(a)(x-a)+\int\limits_a^x\lambda (x-a)y(t)\mathrm{d}t&=\int\limits_a^x r(t)(x-a)\mathrm{d}t\quad[\because\text{Cauchy's repeated integral formula}]\\
-y(x)&=y(a)+y'(a)(x-a)+\int\limits_a^x\lambda (x-a)y(t)\mathrm{d}t+\int\limits_a^x r(t)(x-a)\mathrm{d}t
+\int_a^x \left(y'(x')-y'(a)+\int_a^{x'}\lambda y(t)\,\mathrm{d}t\right)\mathrm{d}x'&=\int_a^x\int_a^{x'}r(t)\,\mathrm{d}t\,\mathrm{d}x'\\
+\int_a^x y'(x')\,\mathrm{d}x'-y'(a)\int_a^x\mathrm{d}x'+\int_a^x\int_a^{x'}\lambda y(t)\,\mathrm{d}t\,\mathrm{d}x'&=\int_a^x\int_a^{x'}r(t)\,\mathrm{d}t\,\mathrm{d}x'\\
+[y(x')]_a^x-y'(a)(x-a)+\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t&=\int_a^x(x-t)r(t)\,\mathrm{d}t\quad[\because\text{ Cauchy's repeated integral formula}]\\
+y(x)&=y(a)+y'(a)(x-a)-\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t+\int_a^x(x-t)r(t)\,\mathrm{d}t
 \end{align*}
 $$
 
