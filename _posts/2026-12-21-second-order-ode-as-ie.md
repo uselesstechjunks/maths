@@ -37,6 +37,10 @@ y(x)&=y(a)+y'(a)(x-a)-\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t+\int_a^x(x-t)r(t)\,\
 \end{align*}
 $$
 
+{% assign related_post = site.posts | where: "slug", "cauchy-repeated-integral-formula" | first %}
+
+I've used [Cauchy's repeated integral formula]({{ related_post.url | relative_url }}) here.
+
 ### IVP as Volterra Equation
 Let's assume we're given the initial conditions that
 
@@ -77,7 +81,28 @@ $$
 is the Voltrra operator. This equation is in the inhomogeneous form. To get this into the homogeneous form, we must require $f(x)=0$.
 
 ### BVP as Fredholm Equation
+If instead., we're provided the boundary-value conditions such that
 
-{% assign related_post = site.posts | where: "slug", "cauchy-repeated-integral-formula" | first %}
+$$
+\begin{align*}
+y(a)&=0\\
+y(b)&=B
+\end{align*}
+$$
 
-I've used [Cauchy's repeated integral formula]({{ related_post.url | relative_url }}) here.
+then we deduce the derivative term $y'(a)$ from the first equation as
+
+$$
+\begin{align*}
+y(b)&=y'(a)(b-a)-\int_a^b\lambda(b-t)y(t)\,\mathrm{d}t+\int_a^b(b-t)r(t)\,\mathrm{d}t\\
+\implies y'(a)&=\frac{1}{b-a}\left(B-\int_a^b(b-t)r(t)\,\mathrm{d}t+\int_a^b\lambda(b-t)y(t)\,\mathrm{d}t\right)
+\end{align*}
+$$
+
+using this in the original equation again (to get rid of the $y'(a)$ term), we obtain this ugly equation
+
+$$
+\begin{align*}
+y(x)&=y(a)+\frac{x-a}{b-a}\left(B-\int_a^b(b-t)r(t)\,\mathrm{d}t+\int_a^b\lambda(b-t)y(t)\,\mathrm{d}t\right)-\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t+\int_a^x(x-t)r(t)\,\mathrm{d}t
+\end{align*}
+$$
