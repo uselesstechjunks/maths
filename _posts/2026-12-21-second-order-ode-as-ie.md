@@ -37,6 +37,6 @@ y(x)&=y(a)+y'(a)(x-a)-\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t+\int_a^x(x-t)r(t)\,\
 \end{align*}
 $$
 
-{% assign related_post = site.posts | where: "slug", "first-order-ode" | first %}
+{% assign related_post = site.posts | where: "slug", "cauchy-repeated-integral-formula" | first %}
 
-This is the introduction to my article. It will appear in the homepage listing. Here is a sample [link]({{ related_post.url | relative_url }})
+I've used [Cauchy's repeated integral formula]({{ related_post.url | relative_url }}) here.
