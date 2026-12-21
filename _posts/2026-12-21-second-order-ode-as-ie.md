@@ -112,3 +112,13 @@ Since this involves integral terms in the form $\int\limits_a^b h(t)\,\mathrm{d}
 $$
 \int\limits_a^b h(t)\,\mathrm{d}t=\int\limits_a^x h(t)\,\mathrm{d}t+\int\limits_x^b h(t)\,\mathrm{d}t
 $$
+
+For the terms involving $y(t)$, we therefore obtain
+
+$$
+\begin{align*}
+\frac{x-a}{b-a}\int_a^b\lambda(b-t)y(t)\,\mathrm{d}t-\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t&=\frac{x-a}{b-a}\left(\int_a^x\lambda(b-t)y(t)\,\mathrm{d}t+\int_x^b\lambda(b-t)y(t)\,\mathrm{d}t\right)-\int_a^x\lambda(x-t)y(t)\,\mathrm{d}t\\
+&=\frac{x-\cancel{a}-b+\cancel{a}}{b-a}\int_a^x\lambda(b-\cancel{t}-x+\cancel{t})y(t)\,\mathrm{d}t+\frac{x-a}{b-a}\int_x^b\lambda(b-t)y(t)\,\mathrm{d}t\\
+&=\frac{\lambda}{b-a}\left((x-b)\int_a^x(b-x)y(t)\,\mathrm{d}t+(x-a)\int_x^b(b-t)y(t)\,\mathrm{d}t\right)
+\end{align*}
+$$
