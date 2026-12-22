@@ -9,11 +9,9 @@ tags:
 ---
 {% assign related_post = site.posts | where: "slug", "second-order-ode-as-ie" | first %}
 
-I discussed Volterra and Fredholm integral equations in the context of ODEs in a previous post (e.g., [here]({{ related_post.url | relative_url }})).
+I discussed Volterra and Fredholm integral equations in the context of ODEs in a previous [post]({{ related_post.url | relative_url }}).
 
-In this post, I'll try to note down the key idea around the existence and uniqueness proof of a solution of such equations. My goal here is to remember the key structure of the argument and capture intuitively why the conditions are there in the proof. 
-
-This essentially is an analysis proof (e.g., Rudin's chapter 7 lists this as an exercise), and I'd need to refer to a few ideas throughout.
+In this post, I'll note down the core idea around the existence and uniqueness proof of a solution of such equations. My goal here is to remember the structure of the argument and understand which conditions must be there for the proof to work.
 
 ### Volterra Equation
 Let's consider the Volterra equation of the second kind, that is
@@ -25,16 +23,16 @@ $$
 We assert the following
 
 - $f:[a,b]\to\mathbb{R}$ is a continuous function on $[a,b]$.
-- $K:[a,b]^2\to\mathbb{R}$ is also continuous on the rectangle.
+- $K:[a,b]^2\to\mathbb{R}$ is also continuous on the rectangle $[a,b]\times [a,b]$.
 
 We're seeking solutions for $y:[a,b]\to\mathbb{R}$. We note that since $f$ and $K$ are continuous, $y$ must be continuous as well (see this [^1])
 
 #### Core Idea
-We'd create an iterative process that produces a new continuous function at each step from the previous one by successively passing it through the Volterra integral operator with the kernel. We'd consider the sequence of the functions we obtain in this process (and a corresponding series), and prove that they get close to a unique function, depending on how fast the kernel and the intermediate functions allow them to converge. This function would be our solution.
+We'd consider an iterative process that produces a brand-new continuous function at each step by successively passing the output of the previous stage through the Volterra integral operator. We'd construct a sequence out of these functions (and a corresponding series), and prove that they get close to a unique function as we repeat the process indefinitely. The speed of convergence depends on how fast the kernel allows them to. This function would be our solution, and the fact that such a limit function exists and is unique is all that is required for the proof.
 
-To appreciate the conditions that our functions $f$, $K$ must satisfy, we'd introduce them at the step we use them, instead of throwing them at the beginning here like a laundry-list.
+This essentially is an analysis proof (Baby Rudin's chapter 7 lists this as an exercise). To appreciate the conditions for the proof, I'd introduce them at the step where I use them.
 
-The core idea revolves around leveraging the uniform convergence property to establish that the series (and therefore the sequence) converges to a continuous function. So I quickly mention the property here for the sake of completeness.
+The core idea revolves around leveraging the uniform convergence property to establish that the series (and therefore the sequence) converges to a continuous function. I quickly mention the related concepts here for the sake of completeness.
 
 #### Uniform Convergence
 Consider a sequence of continuous functions $(f_n)$, $f_n:[a,b]\to\mathbb{R}$, 
