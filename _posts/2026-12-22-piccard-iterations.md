@@ -30,20 +30,57 @@ We assert the following
 We're seeking solutions for $y:[a,b]\to\mathbb{R}$. The equation immediately reveals the initial value condition $y(a)=f(a)$ since
 
 $$
-y(a)=f(a)+\cancelto{0}{\int\limits_a^a K(x,t)y(t)\,\mathrm{d}t}=f(a)
+y(a)=f(a)+\cancelto{0}{\int\limits_a^a K(a,t)y(t)\,\mathrm{d}t}=f(a)
 $$
 
-If we assume that $y$ is differentiable as well (and therefore, continuous, obviously), then we can differentiate the equation to recover the other initial value condition
+#### Aside: Equivalence to a second-order IVP
+If we assume that $f$ is differentiable as well and $K_x=\frac{\partial K}{\partial x}$ is continuous, $y$ is also differentiable. If we differentiate, we in fact recover an integro-differential equation as follows:
 
 $$
 \begin{align*}
 y'(x)&=f'(x)+\frac{\mathrm{d}}{\mathrm{d}x}\left(\int\limits_a^x K(x,t)y(t)\,\mathrm{d}t\right)\\
 &=f'(x)+\left(\left(\frac{\mathrm{d}}{\mathrm{d}x}x\right)(K(x,x)y(x))-\left(\frac{\mathrm{d}}{\mathrm{d}x}a\right)(K(x,a)y(a))+\int\limits_a^x\frac{\partial}{\partial x}K(x,t)y(t)\;\mathrm{d}t\right)\\
 &=f'(x)+K(x,x)y(x)+\int\limits_a^x K_x(x,t)y(t)\;\mathrm{d}t\\
-\implies y'(a)&=f'(a)+K(a,a)y(a)+\cancelto{0}{\int\limits_a^a K_x(a,t)y(t)\;\mathrm{d}t}=f'(a)+K(a,a)f(a)
 \end{align*}
 $$
 
-Note that to get there, we had to assume that $f$ was differentiable and $K$ was differentiable w.r.t. $x$.
+Now, for the kernel discussed in the earlier [post]({{ related_post.url | relative_url }})
+
+$$
+K(x,t)=-\lambda (x-t)
+$$
+
+this gives us
+
+$$
+\begin{align*}
+y'(x)&=f'(x)-\lambda(\cancelto{0}{x-x})y(x)+\int\limits_a^x -\lambda \;y(t)\;\mathrm{d}t\\
+&=f'(x)-\lambda\int\limits_a^x y(t)\;\mathrm{d}t
+\end{align*}
+$$
+
+this helps us recover the second order ODE 
+
+$$
+y''(x)=f''(x)-\lambda y(x)\implies y''(x)+\lambda y(x)=f''(x)
+$$
+
+with the second initial value condition as
+
+$$
+y'(a)=f'(a)-\lambda\cancelto{0}{\int\limits_a^a y(t)\;\mathrm{d}t}=f'(a)
+$$
+
+where we assumed that $f$ was twice differentiable.
+
+So, the Volterra equation is equivalent to the IVP assuming additional differentiability criteria on $f$ and $K$. However, thinking of just the integral equation alone, we are only guaranteed the continuity of $y$ (assuming it exists).
+
+Therefore, we'll be looking for a solution $y\in C([a,b],\mathbb{R})$. The idea revolves around constructing a sequence (and a corresponding series) and leveraging the uniform convergence property to establish that the series (and therefore the sequence) converges to a continuous function. We'd form an iteration process which gets closer to the solution by successively passing it through the integral operator. We'd use the method of induction as the key step during this process.
+
+Uniqueness proof follows a similar argument which I'd discuss shortly afterwards.
+
+#### Existence of a Solution
+
+#### Uniqueness of the Solution
 
 ### Fredholm Equation
