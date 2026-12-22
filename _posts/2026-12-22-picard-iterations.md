@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Piccard Iterations"
+title: "Picard Iterations"
 date: 2026-12-22
-slug: piccard-iterations
+slug: picard-iterations
 tags:
   - integral equations
   - analysis
@@ -27,14 +27,16 @@ We assert the following
 - $f:[a,b]\to\mathbb{R}$ is a continuous function on $[a,b]$.
 - $K:[a,b]^2\to\mathbb{R}$ is also continuous on the rectangle.
 
-We're seeking solutions for $y:[a,b]\to\mathbb{R}$. The equation immediately reveals the initial value condition $y(a)=f(a)$ since
+We're seeking solutions for $y:[a,b]\to\mathbb{R}$. We note that since $f$ and $K$ are continuous, $y$ must be continuous as well.
+
+#### Aside: Equivalence to the Second-order IVP for a Specific Choice of Kernel
+The equation immediately reveals the initial value condition $y(a)=f(a)$ since
 
 $$
 y(a)=f(a)+\cancelto{0}{\int\limits_a^a K(a,t)y(t)\,\mathrm{d}t}=f(a)
 $$
 
-#### Aside: Equivalence to a second-order IVP
-If we assume that $f$ is differentiable as well and $K_x=\frac{\partial K}{\partial x}$ is continuous, $y$ is also differentiable. If we differentiate, we in fact recover an integro-differential equation as follows:
+If we assume that $f$ is differentiable (in addition to being continuous) and $K_x=\frac{\partial K}{\partial x}$ is continuous, $y$ is also differentiable. If we differentiate, we in fact recover an integro-differential equation as follows:
 
 $$
 \begin{align*}
@@ -73,11 +75,19 @@ $$
 
 where we assumed that $f$ was twice differentiable.
 
-So, the Volterra equation is equivalent to the IVP assuming additional differentiability criteria on $f$ and $K$. However, thinking of just the integral equation alone, we are only guaranteed the continuity of $y$ (assuming it exists).
+So, the Volterra equation is equivalent to the IVP assuming additional differentiability criteria on $f$ and $K$. 
 
-Therefore, we'll be looking for a solution $y\in C([a,b],\mathbb{R})$. The idea revolves around constructing a sequence (and a corresponding series) and leveraging the uniform convergence property to establish that the series (and therefore the sequence) converges to a continuous function. We'd form an iteration process which gets closer to the solution by successively passing it through the integral operator. We'd use the method of induction as the key step during this process.
+However, thinking of just the integral equation alone, we are only guaranteed the continuity of $y$ (assuming it exists).
 
-Uniqueness proof follows a similar argument which I'd discuss shortly afterwards.
+#### Core Idea
+We'd create an iterative process that produces a new continuous function at each step from the previous one by successively passing it through the Volterra integral operator with the kernel. We'd consider the sequence of the functions we obtain in this process (and a corresponding series), and prove that they get close to a unique function, depending on how fast the kernel and the intermediate functions allow them to converge. This function would be our solution.
+
+To appreciate the conditions that our functions $f$, $K$ must satisfy, we'd introduce them at the step we use them, instead of throwing them at the beginning here like a laundry-list.
+
+The core idea revolves around leveraging the uniform convergence property to establish that the series (and therefore the sequence) converges to a continuous function. So I quickly mention the property here for the sake of completeness.
+
+#### Uniform Convergence
+Consider a sequence of continuous functions $(f_n)$, $f_n:[a,b]\to\mathbb{R}$, 
 
 #### Existence of a Solution
 
