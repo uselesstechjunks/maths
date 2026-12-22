@@ -27,57 +27,7 @@ We assert the following
 - $f:[a,b]\to\mathbb{R}$ is a continuous function on $[a,b]$.
 - $K:[a,b]^2\to\mathbb{R}$ is also continuous on the rectangle.
 
-We're seeking solutions for $y:[a,b]\to\mathbb{R}$. We note that since $f$ and $K$ are continuous, $y$ must be continuous as well.
-
-#### Aside: Equivalence to the Second-order IVP for a Specific Choice of Kernel
-The equation immediately reveals the initial value condition $y(a)=f(a)$ since
-
-$$
-y(a)=f(a)+\cancelto{0}{\int\limits_a^a K(a,t)y(t)\,\mathrm{d}t}=f(a)
-$$
-
-If we assume that $f$ is differentiable (in addition to being continuous) and $K_x=\frac{\partial K}{\partial x}$ is continuous, $y$ is also differentiable. If we differentiate, we in fact recover an integro-differential equation as follows:
-
-$$
-\begin{align*}
-y'(x)&=f'(x)+\frac{\mathrm{d}}{\mathrm{d}x}\left(\int\limits_a^x K(x,t)y(t)\,\mathrm{d}t\right)\\
-&=f'(x)+\left(\left(\frac{\mathrm{d}}{\mathrm{d}x}x\right)(K(x,x)y(x))-\left(\frac{\mathrm{d}}{\mathrm{d}x}a\right)(K(x,a)y(a))+\int\limits_a^x\frac{\partial}{\partial x}K(x,t)y(t)\;\mathrm{d}t\right)\\
-&=f'(x)+K(x,x)y(x)+\int\limits_a^x K_x(x,t)y(t)\;\mathrm{d}t\\
-\end{align*}
-$$
-
-Now, for the kernel discussed in the earlier [post]({{ related_post.url | relative_url }})
-
-$$
-K(x,t)=-\lambda (x-t)
-$$
-
-this gives us
-
-$$
-\begin{align*}
-y'(x)&=f'(x)-\lambda(\cancelto{0}{x-x})y(x)+\int\limits_a^x -\lambda \;y(t)\;\mathrm{d}t\\
-&=f'(x)-\lambda\int\limits_a^x y(t)\;\mathrm{d}t
-\end{align*}
-$$
-
-this helps us recover the second order ODE 
-
-$$
-y''(x)=f''(x)-\lambda y(x)\implies y''(x)+\lambda y(x)=f''(x)
-$$
-
-with the second initial value condition as
-
-$$
-y'(a)=f'(a)-\lambda\cancelto{0}{\int\limits_a^a y(t)\;\mathrm{d}t}=f'(a)
-$$
-
-where we assumed that $f$ was twice differentiable.
-
-So, the Volterra equation is equivalent to the IVP assuming additional differentiability criteria on $f$ and $K$. 
-
-However, thinking of just the integral equation alone, we are only guaranteed the continuity of $y$ (assuming it exists).
+We're seeking solutions for $y:[a,b]\to\mathbb{R}$. We note that since $f$ and $K$ are continuous, $y$ must be continuous as well (see this [^1])
 
 #### Core Idea
 We'd create an iterative process that produces a new continuous function at each step from the previous one by successively passing it through the Volterra integral operator with the kernel. We'd consider the sequence of the functions we obtain in this process (and a corresponding series), and prove that they get close to a unique function, depending on how fast the kernel and the intermediate functions allow them to converge. This function would be our solution.
@@ -94,3 +44,52 @@ Consider a sequence of continuous functions $(f_n)$, $f_n:[a,b]\to\mathbb{R}$,
 #### Uniqueness of the Solution
 
 ### Fredholm Equation
+
+[^1]: Equivalence to the Second-order IVP for a Specific Choice of Kernel: The equation immediately reveals the initial value condition $y(a)=f(a)$ since
+      
+      $$
+      y(a)=f(a)+\cancelto{0}{\int\limits_a^a K(a,t)y(t)\,\mathrm{d}t}=f(a)
+      $$
+      
+      If we assume that $f$ is differentiable (in addition to being continuous) and $K_x=\frac{\partial K}{\partial x}$ is continuous, $y$ is also differentiable. If we differentiate, we in fact recover an integro-differential equation as follows:
+      
+      $$
+      \begin{align*}
+      y'(x)&=f'(x)+\frac{\mathrm{d}}{\mathrm{d}x}\left(\int\limits_a^x K(x,t)y(t)\,\mathrm{d}t\right)\\
+      &=f'(x)+\left(\left(\frac{\mathrm{d}}{\mathrm{d}x}x\right)(K(x,x)y(x))-\left(\frac{\mathrm{d}}{\mathrm{d}x}a\right)(K(x,a)y(a))+\int\limits_a^x\frac{\partial}{\partial x}K(x,t)y(t)\;\mathrm{d}t\right)\\
+      &=f'(x)+K(x,x)y(x)+\int\limits_a^x K_x(x,t)y(t)\;\mathrm{d}t\\
+      \end{align*}
+      $$
+      
+      Now, for the kernel discussed in the earlier [post]({{ related_post.url | relative_url }})
+      
+      $$
+      K(x,t)=-\lambda (x-t)
+      $$
+      
+      this gives us
+      
+      $$
+      \begin{align*}
+      y'(x)&=f'(x)-\lambda(\cancelto{0}{x-x})y(x)+\int\limits_a^x -\lambda \;y(t)\;\mathrm{d}t\\
+      &=f'(x)-\lambda\int\limits_a^x y(t)\;\mathrm{d}t
+      \end{align*}
+      $$
+      
+      this helps us recover the second order ODE 
+      
+      $$
+      y''(x)=f''(x)-\lambda y(x)\implies y''(x)+\lambda y(x)=f''(x)
+      $$
+      
+      with the second initial value condition as
+      
+      $$
+      y'(a)=f'(a)-\lambda\cancelto{0}{\int\limits_a^a y(t)\;\mathrm{d}t}=f'(a)
+      $$
+      
+      where we assumed that $f$ was twice differentiable.
+      
+      So, the Volterra equation is equivalent to the IVP assuming additional differentiability criteria on $f$ and $K$. 
+      
+      However, thinking of just the integral equation alone, we are only guaranteed the continuity of $y$ (assuming it exists).
