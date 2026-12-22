@@ -78,10 +78,10 @@ $$
 (Vy)(x)=\int\limits_a^xK(x,t)y(t)\,\mathrm{d}t
 $$
 
-is the Voltrra operator. This equation is in the inhomogeneous form. To get this into the homogeneous form, we must require $f(x)=0$.
+is the Volterra operator. This equation is in the inhomogeneous form. To get this into the homogeneous form, we must require $f(x)=0$, which means not only do the forcing term should be zero (and therefore, making the ODE a homogeneous ODE), the initial conditions for both $y(a)$ and $y'(a)$ should be 0 as well.
 
 ### BVP as Fredholm Equation
-If instead., we're provided the boundary-value conditions such that
+If instead, we're provided the boundary-value conditions such that
 
 $$
 \begin{align*}
@@ -107,7 +107,7 @@ y(x)&=\frac{x-a}{b-a}\left(B-\int_a^b(b-t)r(t)\,\mathrm{d}t+\int_a^b\lambda(b-t)
 \end{align*}
 $$
 
-Since this involves integral terms in the form $\int\limits_a^b h(t)\,\mathrm{d}t$ as well as $\int\limits_a^x h(t)\,\mathrm{d}t$, we can leverage the identify
+Since this involves integral terms in the form $\int\limits_a^b h(t)\,\mathrm{d}t$ as well as $\int\limits_a^x h(t)\,\mathrm{d}t$, we can leverage the identity
 
 $$
 \int\limits_a^b h(t)\,\mathrm{d}t=\int\limits_a^x h(t)\,\mathrm{d}t+\int\limits_x^b h(t)\,\mathrm{d}t
@@ -144,7 +144,7 @@ $$
 where
 
 $$
-f(x)=\frac{x-a}{b-a}B+\int_a^bK(x,t)r(t)\,\mathrm{d}t
+f(x)=\frac{x-a}{b-a}B-\int_a^bK(x,t)r(t)\,\mathrm{d}t
 $$
 
 and
@@ -153,6 +153,6 @@ $$
 (Fy)(x)=\int\limits_a^b K(x,t)y(t)\,\mathrm{d}t
 $$
 
-is the Fredholm operator.
+is the Fredholm integral operator.
 
 We note that the kernel for the Fredholm equation is symmetric, unlike the Volterra one.
