@@ -41,7 +41,7 @@ $$
 \forall x\in[a,b],\forall \epsilon>0, \exists N(x,\epsilon)\in\mathbb{N}, n>N(x,\epsilon)\implies \lvert f_n(x) - f(x)\rvert <\epsilon
 $$
 
-When the sequence $(f_n)$ converges pointwise to $f$, we write
+When the sequence $(f_n)$ converges pointwise to $f$, we write $f_n\to f$ on $[a,b]$, or
 
 $$
 \lim\limits_{n\to\infty} f_n(x)=f(x),\quad \forall x\in[a,b]
@@ -54,7 +54,7 @@ $$
 \forall \epsilon>0, \exists N(\epsilon), n>N(\epsilon)\in\mathbb{N}, \forall x\in[a,b], \implies \lvert f_n(x) - f(x)\rvert <\epsilon
 $$
 
-When the sequence $(f_n)$ converges uniformly to $f$, we write
+When the sequence $(f_n)$ converges uniformly to $f$, we write $f_n\to f$ "uniformly" on $[a,b]$, or
 
 $$
 \lim\limits_{n\to\infty}\sup_{x\in[a,b]}\lvert f_n(x)-f(x)\rvert=0
@@ -77,6 +77,34 @@ f(x)=\begin{cases}
 $$
 
 but it is not uniformly convergent to $f$.
+
+#### Convergence of Series
+A series $\sum_{n=1}^\infty f_n(x)$ can be thought of a sequence of functions of partial sums $(s_k)$ where the partial sums are functions $s_k:[a,b]\to\mathbb{R}$.
+
+$$
+s_k(x)=\sum_{n=1}^k f_n(x)
+$$
+
+If this sequence converges to $s$, pointwise (or uniformly), the series is said to be converging to $s$ pointwise (or uniformly).
+
+#### Test for Uniform Convergence
+The test uses a trick to convert the functional sequence (or series) convergence question into the convergence of a numeric sequence (or series) by using boundedness property.
+
+For a sequence converging pointwise $f_n\to f$, if the difference to this limit function $f$ is bounded 
+
+$$
+M_n=\sup_{x\in[a,b]}\lvert f_n(x)-f(x)\rvert
+$$
+
+and the bound is diminishing (e.g., $M_n\to 0$ as $n\to\infty$) we've got uniform convergence.
+
+For series, a useful test is as follows: we require every term to be bounded by $M_n$
+
+$$
+\lvert f_n(x)\rvert\leq M_n, \forall x\in[a,b]
+$$
+
+Then as long as $\sum M_n$ converges, $\sum f_n$ converges uniformly.
 
 #### Existence of a Solution
 
