@@ -26,11 +26,26 @@ $$
 
 has the function $\forall x\in[a,b],\,y(x)=0$ (identically $0$ in the interval) satisfying it.
 
-However, when we're provided specific initial-value conditions $y(a)=A$, $y'(a)=B$, with $(A,B)\neq (0,0)$, this is not a solution for the IVP.
+However, when we're provided specific initial-value conditions such as $y(a)=A$, $y'(a)=B$, as long as $(A,B)\neq (0,0)$, this is not a solution for the IVP. 
+
+We also note that in-order for the ODE to make sense, the solution $y$ must be at least $C^2[a,b]$. We also note that for the function to remain a second-order ODE throughout the interval $[a,b]$, $p_2(x)\neq 0$ for the entire interval.
 
 ### Why two Initial-Value Conditions?
-We note that in-order for the ODE to make sense, the solution $y$ must be at least $C^2[a,b]$.
+The solution must satisfy the equation at $x=a$
+
+$$
+p_2(a)y''(a)+p_1(a)y'(a)+p_0(a)y(a)=0
+$$
+
+This is an equation that involves 3 unknown values related to $y$. We'd need at least two of them specified to determine the other. Since we assumed that $p_2\neq 0$, we can easily recovers $y''(a)$ from $y(a)$ and $y'(a)$ since we can divide by $p_2(a)$
+
+$$
+y''(a)=\frac{1}{p_2(a)}\left(p_1(a)y'(a)+p_0(a)y(a)\right)
+$$
+
+Therefore, specifying $y(a)$ and $y'(a)$ is sufficient to ensuring that the solution is valid at the base-point of the interval.
 
 ### Why two Solutions?
+
 
 [Picard's method]({{ related_post.url | relative_url }})
