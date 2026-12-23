@@ -34,8 +34,49 @@ This essentially is an analysis proof (Baby Rudin's chapter 7 lists this as an e
 
 The core idea revolves around leveraging the uniform convergence property to establish that the series (and therefore the sequence) converges to a continuous function. I quickly mention the related concepts here for the sake of completeness.
 
+#### Pointwise Convergence
+Consider a sequence $(f_n)$ of continuous functions, $f_n:[a,b]\to\mathbb{R}$. If there exists a function $f:[a,b]\to\mathbb{R}$, such that for every $x\in[a,b]$, however small of an $\epsilon>0$ we are given, we can pick a $N(x,\epsilon)\in\mathbb{N}$, such that for every $n>N(x,\epsilon)$, the difference with this function is within $\epsilon$. Formally
+
+$$
+\forall x\in[a,b],\forall \epsilon>0, \exists N(x,\epsilon)\in\mathbb{N}, n>N(x,\epsilon)\implies \lvert f_n(x) - f(x)\rvert <\epsilon
+$$
+
+When the sequence $(f_n)$ converges pointwise to $f$, we write
+
+$$
+\lim\limits_{n\to\infty} f_n(x)=f(x),\quad \forall x\in[a,b]
+$$
+
 #### Uniform Convergence
-Consider a sequence of continuous functions $(f_n)$, $f_n:[a,b]\to\mathbb{R}$, 
+A stronger version of convergence that requires a single $N(\epsilon)$ to work for a given $\epsilon>0$ for every $x\in[a,b]$ to achieve the same. Formally
+
+$$
+\forall \epsilon>0, \exists N(\epsilon), n>N(\epsilon)\in\mathbb{N}, \forall x\in[a,b], \implies \lvert f_n(x) - f(x)\rvert <\epsilon
+$$
+
+When the sequence $(f_n)$ converges uniformly to $f$, we write
+
+$$
+\lim\limits_{n\to\infty}\sup_{x\in[a,b]}\lvert f_n(x)-f(x)\rvert=0
+$$
+
+#### A Counterexample
+The sequence of functions $f_n:[0,1]\to\mathbb{R}$
+
+$$
+f_n(x)=x^n
+$$
+
+converges pointwise to $f:[0,1]\to\mathbb{R}$
+
+$$
+f(x)=\begin{cases}
+0,\quad 0\leq x < 1\\
+1,\quad x=1
+\end{cases}
+$$
+
+but it is not uniformly convergent to $f$.
 
 #### Existence of a Solution
 
