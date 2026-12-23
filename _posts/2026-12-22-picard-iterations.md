@@ -51,7 +51,7 @@ $$
 A stronger version of convergence that requires a single $N(\epsilon)$ to work for a given $\epsilon>0$ for every $x\in[a,b]$ to achieve the same. Formally
 
 $$
-\forall \epsilon>0, \exists N(\epsilon), n>N(\epsilon)\in\mathbb{N}, \forall x\in[a,b], \implies \lvert f_n(x) - f(x)\rvert <\epsilon
+\forall \epsilon>0, \exists N(\epsilon)\in\mathbb{N}, n>N(\epsilon), \forall x\in[a,b], \implies \lvert f_n(x) - f(x)\rvert <\epsilon
 $$
 
 When the sequence $(f_n)$ converges uniformly to $f$, we write $f_n\to f$ "uniformly" on $[a,b]$, or
@@ -225,6 +225,36 @@ $$
 and asserting that $\sum_{n=1}^\infty y_n-y_{n-1}$ converges uniformly to $y-y_0=t$, and therefore we deduce that there must exist a $y=t+y_0$.
 
 #### Uniqueness of the Solution
+The uniqueness proof is simpler and doesn't require iterating through anything, but we leverage the same trick to form tighter and tighter bounds. First, let's assume that the solution is not unique and in fact there exists another solution $y^\ast$\in C([a,b])$. Since both $y$ and $y^\ast$ are continuous on $[a,b]$, they are bounded and therefore, their difference is also bounded. We assume that 
+
+$$
+\lvert y(x)-y^\ast(x)\rvert\leq P
+$$
+
+Since both are solutions to the integral equation, we can use the formula to justify that
+
+$$
+\begin{align*}
+\lvert y(x)-y^\ast(x)\rvert&= \left\lvert \int\limits_a^x K(x,t)(y(t)-y^\ast(t))\;\mathrm{d}t\right\rvert\\
+&\leq \int\limits_a^x \lvert K(x,t)\rvert\lvert y(t)-y^\ast(t)\rvert\;\mathrm{d}t\\
+&\leq \int\limits_a^x LP\,\mathrm{d}t\\
+&=LP(x-a)
+\end{align*}
+$$
+
+By following this $n$ times, we can establish that we get an ever tighter bound of the form
+
+$$
+\begin{align*}
+\lvert y(x)-y^\ast(x)\rvert\leq \frac{L^nP(b-a)^n}{n!}
+\end{align*}
+$$
+
+Since the term on the right vanishes as $n\to\infty$, we infer
+
+$$
+\lvert y(x)-y^\ast(x)\rvert=0\implies y(x)=y^\ast(x)
+$$
 
 ### Fredholm Equation
 
