@@ -28,7 +28,7 @@ We assert the following
 We're seeking solutions for $y:[a,b]\to\mathbb{R}$. We note that since $f$ and $K$ are continuous, $y$ must be continuous as well (see this [^1])
 
 #### Core Idea
-We'd consider an iterative process that produces a brand-new continuous function at each step by successively passing the output of the previous stage through the Volterra integral operator. We'd construct a sequence out of these functions (and a corresponding series), and prove that they get close to a unique function as we repeat the process indefinitely. The speed of convergence depends on how fast the kernel allows them to. This function would be our solution, and the fact that such a limit function exists and is unique is all that is required for the proof.
+We'd consider an iterative process that produces a brand-new continuous function at each step by successively passing the output of the previous stage through the Volterra integral operator. We'd construct a sequence out of these functions (and a corresponding series), and prove that they get close to a unique function as we repeat the process indefinitely. The speed of convergence depends on how fast the kernel and the forcing term allows them to. This function would be our solution, and the fact that such a limit function exists and is unique is all that is required for the proof.
 
 This essentially is an analysis proof (Baby Rudin's chapter 7 lists this as an exercise). To appreciate the conditions for the proof, I'd introduce them at the step where I use them.
 
@@ -107,6 +107,122 @@ $$
 Then as long as $\sum M_n$ converges, $\sum f_n$ converges uniformly.
 
 #### Existence of a Solution
+We start with the baseline
+
+$$
+y_0(x)=f(x),\quad \forall x\in[a,b]
+$$
+
+and iterations
+
+$$
+y_n(x)=f(x)+\int\limits_a^x K(x,t)y_{n-1}(t)\,\mathrm{d}t
+$$
+
+We note that every iteration step produces a continuous function since $f$ and $K$ are continuous. Therefore, every function defined in the fashion above is legitimate. We now consider the function representing successive difference
+
+$$
+t_n(x)=y_n(x)-y_{n-1}(x)
+$$
+
+and note that 
+
+$$
+t_1(x)=y_1(x)-y_0(x)=\int\limits_a^x K(x,t)f(x)\,\mathrm{d}t
+$$
+
+Since we assumed $f$ and $K$ to be continuous, they are bounded. Let's assume that the bounds are
+
+$$
+f(x)\leq M,\qquad K(x,t)\leq L
+$$
+
+Therefore
+
+$$
+\begin{align*}
+\lvert t_1\rvert &= \left\lvert \int\limits_a^x K(x,t)f(x)\,\mathrm{d}t\right\rvert\\
+&\leq \left\lvert \int\limits_a^x LM\,\mathrm{d}t\right\rvert\\
+&=LM(x-a)\
+\end{align*}
+$$
+
+Doing this again, we get
+
+$$
+\begin{align*}
+\lvert t_2\rvert &= \left\lvert \int\limits_a^x K(x,t)\left(y_2(t)-y_1(t)\right)\,\mathrm{d}t\right\rvert\\
+&\leq \int\limits_a^x \lvert K(x,t)\rvert\lvert(y_2(t)-y_1(t)\rvert)\,\mathrm{d}t\\
+&\leq \int\limits_a^x L\cdot LM(t-a)\,\mathrm{d}t\\
+&=\frac{L^2M(x-a)^2}{2}
+\end{align*}
+$$
+
+Doing this again, we get
+
+$$
+\begin{align*}
+\lvert t_3\rvert &= \left\lvert \int\limits_a^x K(x,t)\left(y_3(t)-y_2(t)\right)\,\mathrm{d}t\right\rvert\\
+&\leq \int\limits_a^x \lvert K(x,t)\rvert\lvert(y_3(t)-y_2(t)\rvert)\,\mathrm{d}t\\
+&\leq \int\limits_a^x L\cdot \frac{L^2M(t-a)^2}{2}\,\mathrm{d}t\\
+&=\frac{L^3M(x-a)^3}{3\cdot 2}
+\end{align*}
+$$
+
+Therefore, we assume for our induction step that
+
+$$
+\begin{align*}
+\lvert t_{n-1}\rvert &\leq \frac{L^{n-1}M(x-a)^{n-1}}{(n-1)!}
+\end{align*}
+$$
+
+and following a similar process, we show
+
+$$
+\begin{align*}
+\lvert t_n\rvert &= \left\lvert \int\limits_a^x K(x,t)\left(y_n(t)-y_{n-1}(t)\right)\,\mathrm{d}t\right\rvert\\
+&\leq \int\limits_a^x \lvert K(x,t)\rvert\lvert(y_n(t)-y_{n-1}(t)\rvert)\,\mathrm{d}t\\
+&\leq \int\limits_a^x L\cdot \frac{L^{n-1}M(t-a)^{n-1}}{(n-1)!}\,\mathrm{d}t\\
+&=\frac{L^nM(x-a)^n}{n!}
+\end{align*}
+$$
+
+We're still not done yet. The bound on the right is a function of $x$. However, since $L,M>0$, the maximum it can achieve is entirely driven by the $(x-a)$ term which obtains its max at the end of the interval. Therefore we finally obtain bounds in terms of numbers.
+
+$$
+\lvert t_n\rvert\leq \frac{L^nM(x-a)^n}{n!} \leq \frac{L^nM(b-a)^n}{n!}
+$$
+
+Now, considering the telescoping sum
+
+$$
+\begin{align*}
+\sum_{n=1}^\infty t_n&\leq \sum_{n=1}^\infty\frac{L^nM(b-a)^n}{n!}\\
+\lim\limits_{m\to\infty}\sum_{n=1}^m t_n&\leq M\sum_{n=1}^\infty\frac{L^n(b-a)^n}{n!}\\
+\lim\limits_{m\to\infty}y_n-y_0&\leq M(e^{L(b-a)}-1)
+\end{align*}
+$$
+
+Therefore
+
+$$
+\begin{align*}
+\sum_{n=1}^\infty t_n&\leq \sum_{n=1}^\infty\frac{L^nM(b-a)^n}{n!}\\
+&\leq M\sum_{n=1}^\infty\frac{L^n(b-a)^n}{n!}\\
+&\leq M(e^{L(b-a)}-1)
+\end{align*}
+$$
+
+and $\sum t_n$ is uniformly convergent (since the right hand side contains an exponential which is always convergent). Let's assume that this converges towards a function $t$. By noticing 
+
+$$
+\begin{align*}
+\sum_{n=1}^k y_n-y_{n-1}=y_k-y_0
+\end{align*}
+$$
+
+and asserting that $\sum_{n=1}^\infty y_n-y_{n-1}$ converges uniformly to $y-y_0=t$, and therefore we deduce that there must exist a $y=t+y_0$.
 
 #### Uniqueness of the Solution
 
