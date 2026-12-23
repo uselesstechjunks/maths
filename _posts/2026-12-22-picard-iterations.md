@@ -37,7 +37,7 @@ This essentially is an analysis proof (Baby Rudin's chapter 7 lists this as an e
 The core idea revolves around leveraging the uniform convergence property to establish that the series (and therefore the sequence) converges to a continuous function. I quickly mention the related concepts here for the sake of completeness.
 
 #### Pointwise Convergence
-Consider a sequence $(f_n)$ of continuous functions, $f_n:[a,b]\to\mathbb{R}$. If there exists a function $f:[a,b]\to\mathbb{R}$, such that for every $x\in[a,b]$, however small of an $\epsilon>0$ we are given, we can pick a $N(x,\epsilon)\in\mathbb{N}$, such that for every $n>N(x,\epsilon)$, the difference with this function is within $\epsilon$. Formally
+Consider a sequence $(f_n)$ of continuous functions, $f_n:[a,b]\to\mathbb{R}$. If there exists a function $f:[a,b]\to\mathbb{R}$, such that for every $x\in[a,b]$, however small an $\epsilon>0$ we are given, we can pick a $N(x,\epsilon)\in\mathbb{N}$, such that for every $n>N(x,\epsilon)$, the difference with this function is within $\epsilon$. Formally
 
 $$
 \forall x\in[a,b],\forall \epsilon>0, \exists N(x,\epsilon)\in\mathbb{N}, n>N(x,\epsilon)\implies \lvert f_n(x) - f(x)\rvert <\epsilon
@@ -81,7 +81,7 @@ $$
 but it is not uniformly convergent to $f$.
 
 #### Convergence of Series
-A series $\sum_{n=1}^\infty f_n(x)$ can be thought of a sequence of functions of partial sums $(s_k)$ where the partial sums are functions $s_k:[a,b]\to\mathbb{R}$.
+A series $\sum_{n=1}^\infty f_n(x)$ can be thought of as a sequence of functions of partial sums $(s_k)$ where the partial sums are functions $s_k:[a,b]\to\mathbb{R}$.
 
 $$
 s_k(x)=\sum_{n=1}^k f_n(x)
@@ -108,7 +108,7 @@ $$
 
 Then as long as $\sum M_n$ converges, $\sum f_n$ converges uniformly.
 
-The core theorem we have for $f_n\to f$ and $\sum f_n\to f$ uniformly is that 
+The core theorems we have for $f_n\to f$ and $\sum f_n\to f$ uniformly is that 
 
 - $f_n$ is continuous implies $f$ is also continuous
 - $\lim\limits_{n\to\infty} \int\limits_a^b f_n=\int\limits_a^b \lim\limits_{n\to\infty} f_n=\int\limits_a^b f$
@@ -151,7 +151,7 @@ $$
 \begin{align*}
 \lvert t_1\rvert &= \left\lvert \int\limits_a^x K(x,t)f(t)\,\mathrm{d}t\right\rvert\\
 &\leq \left\lvert \int\limits_a^x LM\,\mathrm{d}t\right\rvert\\
-&=LM(x-a)\
+&=LM(x-a)
 \end{align*}
 $$
 
@@ -221,7 +221,7 @@ $$
 Therefore, we infer that $\sum_{n=1}^\infty y_n-y_{n-1}$ converges uniformly to $y-y_0=t$, hence there must exist a $y=t+y_0$.
 
 #### Uniqueness of the Solution
-The uniqueness proof is simpler and doesn't require iterating through anything, but we leverage the same trick to form tighter and tighter bounds. First, let's assume that the solution is not unique and in fact there exists another solution $y^\ast\in C([a,b])$. Since both $y$ and $y^\ast$ are continuous on $[a,b]$, they are bounded and therefore, their difference is also bounded. We assume that 
+The uniqueness proof is simpler and doesn't produce anything new. We leverage the same trick to form tighter and tighter bounds. First, let's assume that the solution is not unique and in fact there exists another solution $y^\ast\in C([a,b])$. Since both $y$ and $y^\ast$ are continuous on $[a,b]$, they are bounded and therefore, their difference is also bounded. We assume that 
 
 $$
 \lvert y(x)-y^\ast(x)\rvert\leq P
@@ -251,6 +251,12 @@ Since the term on the right vanishes as $n\to\infty$, we infer
 $$
 \lvert y(x)-y^\ast(x)\rvert=0\implies y(x)=y^\ast(x)
 $$
+
+#### Summary
+- Continuity gives boundedness and continuous $y_n$.
+- The variable upper limit gives $(x-a)^n/n!$.
+- A finite interval gives $b-a<\infty$.
+- Uniform convergence gives a continuous limit that passes through the integral.
 
 ### Fredholm Equation
 
