@@ -225,7 +225,7 @@ $$
 and asserting that $\sum_{n=1}^\infty y_n-y_{n-1}$ converges uniformly to $y-y_0=t$, and therefore we deduce that there must exist a $y=t+y_0$.
 
 #### Uniqueness of the Solution
-The uniqueness proof is simpler and doesn't require iterating through anything, but we leverage the same trick to form tighter and tighter bounds. First, let's assume that the solution is not unique and in fact there exists another solution $y^\ast$\in C([a,b])$. Since both $y$ and $y^\ast$ are continuous on $[a,b]$, they are bounded and therefore, their difference is also bounded. We assume that 
+The uniqueness proof is simpler and doesn't require iterating through anything, but we leverage the same trick to form tighter and tighter bounds. First, let's assume that the solution is not unique and in fact there exists another solution $y^\ast\in C([a,b])$. Since both $y$ and $y^\ast$ are continuous on $[a,b]$, they are bounded and therefore, their difference is also bounded. We assume that 
 
 $$
 \lvert y(x)-y^\ast(x)\rvert\leq P
