@@ -9,7 +9,7 @@ tags:
 ---
 {% assign related_post = site.posts | where: "slug", "picard-iterations-volterra" | first %}
 
-In the previous [post]({{ related_post.url | relative_url }}), I discussed the existence and uniqueness of a solution for a Volterra integral equations.
+In the previous [post]({{ related_post.url | relative_url }}), I discussed the existence and uniqueness of a solution for Volterra integral equations.
 
 In this short post, I'll outline the proof for Fredholm integral equations and highlight the difference. The overall structure of the proof remains the same.
 
@@ -24,7 +24,7 @@ with the same conditions as [before]({{ related_post.url | relative_url }}).
 - $f:[a,b]\to\mathbb{R}$ is a continuous function on $[a,b]$.
 - $K:[a,b]^2\to\mathbb{R}$ is also continuous on the rectangle $[a,b]\times [a,b]$.
 
-The condition required on $\lambda$ would become apparent as part of the proof. For now, we start with $\lambda\in\mathbb{R}$.
+The condition required on $\lambda$ will become apparent as part of the proof. For now, we start with $\lambda\in\mathbb{R}$.
 
 ### Existence of a Solution
 We start with the baseline
@@ -54,7 +54,7 @@ $$
 Same as before, we assume that the bounds on $f$ and $K$ are
 
 $$
-\forall x\in[a,b],\;\lvert f(x)\rvert \leq M, M>0,\qquad a\leq t\leq x\leq b,\;\lvert K(x,t)\rvert \leq L, L>0
+\forall x\in[a,b],\;\lvert f(x)\rvert \leq M, M>0,\qquad \forall x,t\in[a,b],\;\lvert K(x,t)\rvert \leq L, L>0
 $$
 
 Therefore
@@ -108,7 +108,7 @@ $$
 \end{align*}
 $$
 
-Unlike the Volterra-case, here we have a power series instead of an exponential which is conditionally convergent:
+Unlike the Volterra-case, here we have a power series instead of an exponential:
 
 $$
 \sum_{n=1}^\infty M_n=M \sum_{n=1}^\infty \lvert \lambda\rvert^n L^n (b-a)^n
@@ -117,13 +117,7 @@ $$
 In order for this to converge, we must need
 
 $$
-\lvert\lvert \lambda\rvert L (b-a)\rvert = \lvert \lambda L (b-a)\rvert < 1
-$$
-
-which implies that $\lambda$ must follow
-
-$$
--1<\lambda L (b-a)<1\implies\lvert\lambda\rvert<\frac{1}{L(b-a)}
+\lvert \lambda L (b-a)\rvert < 1\implies\lvert\lambda\rvert<\frac{1}{L(b-a)}
 $$
 
 for this sequence to be uniformly convergent.
@@ -131,7 +125,7 @@ for this sequence to be uniformly convergent.
 The remainder of the proof follows the same argument as the Volterra case.
 
 ### Uniqueness of the Solution
-For the uniqueness proof, following the same line of arguments, we derive that
+For the uniqueness proof, following the same setup as [before]({{ related_post.url | relative_url }}), we derive that
 
 $$
 \begin{align*}
@@ -157,5 +151,6 @@ $$
 $$
 
 ### Summary
-- The term inside the integral is a constant instead of a variable.
-- The convergence (and uniqueness) depend on a specific bound on $\lambda$.
+- In Volterra, each iteration integrates $(t-a)^{n-1}$ up to $x$, which produces a factor $\frac{(x-a)^n}{n}$ and builds up $n!$.
+- Here, each iteration integrates a constant over a fixed interval, so we only get a $(b-a)$-term.
+- The specific bound on $\lambda$ acts as a sufficient condition for the existence and uniqueness of Fredholm integral equations.
