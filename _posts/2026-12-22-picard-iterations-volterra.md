@@ -1,19 +1,18 @@
 ---
 layout: post
-title: "Picard Iterations"
+title: "Picard Iterations for Volterra Integral Equations"
 date: 2026-12-22
-slug: picard-iterations
+slug: picard-iterations-volterra
 tags:
   - integral equations
   - analysis
 ---
 {% assign related_post = site.posts | where: "slug", "second-order-ode-as-ie" | first %}
 
-I discussed Volterra and Fredholm integral equations in the context of ODEs in a previous [post]({{ related_post.url | relative_url }}).
+I discussed Volterra integral equations in the context of ODEs in a previous [post]({{ related_post.url | relative_url }}).
 
 In this post, I'll note down the core idea around the existence and uniqueness proof of a solution of such equations. My goal here is to remember the structure of the argument and understand which conditions must be there for the proof to work.
 
-### Volterra Equation
 Let's consider the Volterra equation of the second kind, that is
 
 $$
@@ -29,14 +28,14 @@ We're seeking solutions for $y:[a,b]\to\mathbb{R}$. We note that since $f$ and $
 
 See this [^1] for additional requirements needed in order to be able to recover the IVP from this equation.
 
-#### Core Idea
+### Core Idea
 We'd consider an iterative process that produces a brand-new continuous function at each step by successively passing the output of the previous stage through the Volterra integral operator. We'd construct a sequence out of these functions (and a corresponding series), and prove that they get close to a unique function as we repeat the process indefinitely. This function would be our solution, and the fact that such a limit function exists and is unique is all that is required for the proof.
 
 This essentially is an analysis proof (Baby Rudin's chapter 7 lists this as an exercise). To appreciate the conditions for the proof, I'd introduce them at the step where I use them.
 
 The core idea revolves around leveraging the uniform convergence property to establish that the series (and therefore the sequence) converges to a continuous function. I quickly mention the related concepts here for the sake of completeness.
 
-#### Pointwise Convergence
+### Pointwise Convergence
 Consider a sequence $(f_n)$ of continuous functions, $f_n:[a,b]\to\mathbb{R}$. If there exists a function $f:[a,b]\to\mathbb{R}$, such that for every $x\in[a,b]$, however small an $\epsilon>0$ we are given, we can pick a $N(x,\epsilon)\in\mathbb{N}$, such that for every $n>N(x,\epsilon)$, the difference with this function is within $\epsilon$. Formally
 
 $$
@@ -49,7 +48,7 @@ $$
 \lim\limits_{n\to\infty} f_n(x)=f(x),\quad \forall x\in[a,b]
 $$
 
-#### Uniform Convergence
+### Uniform Convergence
 A stronger version of convergence that requires a single $N(\epsilon)$ to work for a given $\epsilon>0$ for every $x\in[a,b]$ to achieve the same. Formally
 
 $$
@@ -80,7 +79,7 @@ $$
 
 but it is not uniformly convergent to $f$.
 
-#### Convergence of Series
+### Convergence of Series
 A series $\sum_{n=1}^\infty f_n(x)$ can be thought of as a sequence of functions of partial sums $(s_k)$ where the partial sums are functions $s_k:[a,b]\to\mathbb{R}$.
 
 $$
@@ -89,7 +88,7 @@ $$
 
 If this sequence converges to $s$, pointwise (or uniformly), the series is said to be converging to $s$ pointwise (or uniformly).
 
-#### Test for Uniform Convergence
+### Test for Uniform Convergence
 The test uses a trick to convert the functional sequence (or series) convergence question into the convergence of a numeric sequence (or series) by using boundedness property.
 
 For a sequence converging pointwise $f_n\to f$, if the difference to this limit function $f$ is bounded 
@@ -114,7 +113,7 @@ The core theorems we have for $f_n\to f$ and $\sum f_n\to f$ uniformly is that
 - $\lim\limits_{n\to\infty} \int\limits_a^b f_n=\int\limits_a^b \lim\limits_{n\to\infty} f_n=\int\limits_a^b f$
 - $\sum\limits_{n\to\infty} \int\limits_a^b f_n=\int\limits_a^b \sum\limits_{n\to\infty} f_n=\int\limits_a^b f$
 
-#### Existence of a Solution
+### Existence of a Solution
 We start with the baseline
 
 $$
@@ -220,7 +219,7 @@ $$
 
 Therefore, we infer that $\sum_{n=1}^\infty y_n-y_{n-1}$ converges uniformly to $y-y_0=t$, hence there must exist a $y=t+y_0$.
 
-#### Uniqueness of the Solution
+### Uniqueness of the Solution
 The uniqueness proof is simpler and doesn't produce anything new. We leverage the same trick to form tighter and tighter bounds. First, let's assume that the solution is not unique and in fact there exists another solution $y^\ast\in C([a,b])$. Since both $y$ and $y^\ast$ are continuous on $[a,b]$, they are bounded and therefore, their difference is also bounded. We assume that 
 
 $$
@@ -252,13 +251,11 @@ $$
 \lvert y(x)-y^\ast(x)\rvert=0\implies y(x)=y^\ast(x)
 $$
 
-#### Summary
+### Summary
 - Continuity gives boundedness and continuous $y_n$.
 - The variable upper limit gives $(x-a)^n/n!$.
 - A finite interval gives $b-a<\infty$.
 - Uniform convergence gives a continuous limit that passes through the integral.
-
-### Fredholm Equation
 
 [^1]: Equivalence to the Second-order IVP for a Specific Choice of Kernel: The equation immediately reveals the initial value condition $y(a)=f(a)$ since
       
