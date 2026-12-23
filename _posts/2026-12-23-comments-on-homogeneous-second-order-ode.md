@@ -9,10 +9,10 @@ tags:
 ---
 {% assign related_post = site.posts | where: "slug", "picard-iterations-volterra" | first %}
 
-In this post I'd address two childish questions I have:
+In this post I'd address two childish questions I have regarding second-order homogeneous ODEs:
 
-- Why do we need 2 initial-value conditions for a second-order homogeneous ODE?
-- Why do we get 2 independent functions as solutions for a second-order homogeneous ODE?
+- Why do we need 2 initial-value conditions?
+- Why do we get exactly 2 independent functions as solutions?
 
 Of course, this requires certain conditions to  hold, which I'll discuss as they appear a hard requirement for the argument to make progress.
 
@@ -45,7 +45,9 @@ $$
 
 Therefore, specifying $y(a)$ and $y'(a)$ is sufficient to ensuring that the solution is valid at the base-point of the interval.
 
-### Why two Solutions?
+### Why at least Two Solutions?
+
+### Why at most Two Solutions?
 
 
 [Picard's method]({{ related_post.url | relative_url }})
