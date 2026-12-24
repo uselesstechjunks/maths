@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Euler Equations for ODE"
+title: "Euler Equations for ODEs"
 date: 2026-12-23
 slug: euler-equations-ode
 tags:
@@ -15,7 +15,7 @@ $$
 a(x)y''+b(x)y'+c(x)y=f(x)
 $$
 
-for which we obtain a solution using quadrature (refer to statement 2 of this [post]({{ related_post.url | relative_url }}) to remember what this means).
+for which we obtain a solution using quadrature (statement 2 of this [post]({{ related_post.url | relative_url }})).
 
 ### Ansatz
 For some, we can "guess" one solution to the reduced homogeneous equation
@@ -49,3 +49,34 @@ y''+2xy-2y=0
 $$
 
 ### Euler Equations
+It has the form
+
+$$
+ax^2y''+bxy'+cy=0,\quad a,b,c\in\mathbb{R}
+$$
+
+This becomes a simple polynomial operator equation if our operator is
+
+$$
+\theta=-x\frac{\mathrm{d}}{\mathrm{d}x}
+$$
+
+since
+
+$$
+\begin{align*}
+\theta y&=-x\frac{\mathrm{d}}{\mathrm{d}x}y=-xy'\\
+\theta^2 y&=-x\frac{\mathrm{d}}{\mathrm{d}x}\left(-x\frac{\mathrm{d}}{\mathrm{d}x}y\right)\\
+&=-x\frac{\mathrm{d}}{\mathrm{d}x}(-xy')\\
+&=-x(-1\cdot y'-xy'')\\
+&=xy'+x^2y''
+\end{align*}
+$$
+
+and therefore
+
+$$
+ax^2y''+bxy'+cy=a(xy'+x^2y'')+(b-a)xy'+cy=\{a\theta^2+(b-a)\theta+c)\}y=0
+$$
+
+or
