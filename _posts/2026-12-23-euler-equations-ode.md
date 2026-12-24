@@ -59,7 +59,7 @@ $$
 ay''+by'+cy=0
 $$
 
-we convert this into an algebraic equation (a second-degree polynomial) by using the eigenfunction of the operator $D$ as an ansatz. In general this is not possible for variable coefficients except for some special forms. 
+we convert this into an algebraic equation (a second-degree polynomial) by using the eigenfunction of the operator $D$ as ansatz. In general this is not possible for variable coefficients except for some special forms - one of which is the Euler equation form discussed here.
 
 Let's consider the ODEs of this form on an interval $I$:
 
@@ -68,13 +68,19 @@ ax^2y''+bxy'+cy=0,\quad a,b,c\in\mathbb{R}
 $$
 
 #### The Operator Eigenfunction Ansatz
-If we consider the operator (Euler operator)
+Ignoring the constant coefficients for the moment, we notice that the terms from the lowest order to the highest order are obtained by
+
+$$
+y\underset{x\frac{\mathrm{d}}{\mathrm{d}x}}{\longrightarrow}xy'\underset{x\frac{\mathrm{d}}{\mathrm{d}x}}{\longrightarrow}x^2y''
+$$
+
+Therefore, we consider the operator (called the Euler operator)
 
 $$
 \theta=x\frac{\mathrm{d}}{\mathrm{d}x}
 $$
 
-and derive the terms till the second order, we get
+and derive the terms till the second order
 
 $$
 \begin{align*}
@@ -86,13 +92,13 @@ $$
 \end{align*}
 $$
 
-Therefore, the ODE becomes a polynomial in the operator $\theta$:
+Putting these into the ODE, it becomes a polynomial in the operator $\theta$:
 
 $$
 ax^2y''+bxy'+cy=a(xy'+x^2y'')+(b-a)xy'+cy=\{a\theta^2+(b-a)\theta+c\}y=0
 $$
 
-To convert this into an algebraic problem, we need to identify the operator eigenfunction and use it as an ansatz. 
+To convert this into an algebraic problem, we identify the eigenfunction of the operator $\theta$ and use it as an ansatz. 
 
 The eigenvalue problem
 
@@ -100,7 +106,7 @@ $$
 \theta \psi=\lambda \psi
 $$
 
-is a first-order ODE and therefore, the operator eigenfunction can be retrieved as
+is a first-order ODE, and therefore, the operator eigenfunction can be retrieved as
 
 $$
 \begin{align*}
@@ -112,7 +118,9 @@ x\frac{\mathrm{d}\psi}{\mathrm{d}x}&=\lambda \psi\\
 \end{align*}
 $$
 
-for as long as $x\neq 0$ and $\forall x\in [a,b], \psi(x)\neq 0$. Since the above does not work for $x=0$, we can only use this technique for positive interval (e.g., $I\in(0,\infty) $) or negative domains (e.g., $I\in(-\infty,0) $)
+for as long as $x\neq 0$ and $\forall x\in [a,b], \psi(x)\neq 0$. 
+
+Since the ansatz does not work for $x=0$, we can only use this technique for domains of positive intervals (e.g., $I\subset(0,\infty) $) or negative intervals (e.g., $I\subset(-\infty,0) $)
 
 #### Positive Domain
 For positive domain, we consider the ansatz
@@ -227,42 +235,45 @@ ax^2y''_2+bxy_2+cy'_2&=ax^2(\lambda(\lambda-1) x^{\lambda-2} v+2\lambda x^{\lamb
 \end{align*}
 $$
 
-We note that for repeated roots, we have
+Now for the tricky part, we note that for repeated roots, we have
 
 $$
 \lambda=\frac{a-b}{2a}
 $$
 
-we get
+and therefore
 
 $$
 2a\lambda=a-b\implies 2a\lambda+b=a
 $$
 
-Therefore, putting it in the equation above, we get
+Putting it in the equation above, we get
 
 $$
 ax^2y''_2+bxy_2+cy'_2=x^\lambda(axv'+ax^2v'')=ax^{\lambda+1}(v'+xv'')=ax^{\lambda+1}(xv')'=0
 $$
 
-Since $a\neq 0$ (the equation won't be a second-order ODE otherwise) and we ignored $x=0$ for this ansatz, we therefore obtain
+Since $a\neq 0$ (the equation won't be a second-order ODE otherwise) and we ignored $x=0$ for this ansatz, we therefore obtain the first-order ODE for $v$
 
 $$
 \begin{align*}
 (xv')'&=0\\
 xv'&=C\\
 \int v'&=\int\frac{C}{x}\\
-v&=C\ln \lvert x\rvert +D'
+v&=C\ln \lvert x\rvert +D'\\
+&=C\ln x +D'\qquad [\because x>0]
 \end{align*}
 $$
 
-Using this in $y_2$ for $x>0$, the final solution for the complementary function is
+Using this in $y_2$, the final solution for the complementary function is
 
 $$
 y(x)=Ax^\lambda+x^\lambda(C\ln x+D')=(C\ln x+D)x^\lambda
 $$
 
-#### Negative Domains and Exponential Substitute
+#### Negative Domains
+
+#### Exponential Substitute
 
 #### Singularity
 
