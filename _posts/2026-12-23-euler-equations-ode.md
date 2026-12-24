@@ -112,13 +112,19 @@ x\frac{\mathrm{d}\psi}{\mathrm{d}x}&=\lambda \psi\\
 \end{align*}
 $$
 
-for as long as $x\neq 0$ and $\forall x\in [a,b], \psi(x)\neq 0$. 
+for as long as $x\neq 0$ and $\forall x\in [a,b], \psi(x)\neq 0$. Since the above does not work for $x=0$, we can only use this technique for positive interval (e.g., $I\in(0,\infty) $) or negative domains (e.g., $I\in(-\infty,0) $)
 
-Indeed, using this as an ansatz, we get
+#### Positive Domain
+For positive domain, we consider the ansatz
+
+$$
+y=Ax^\lambda, \qquad x>0
+$$
+
+Using this we get
 
 $$
 \begin{align*}
-y&=Ax^\lambda\\
 y'&=A\lambda x^{\lambda-1}\\
 y''&=A\lambda(\lambda-1) x^{\lambda-2}
 \end{align*}
@@ -148,7 +154,6 @@ $$
 \lambda=\frac{(a-b)\pm\sqrt{(b-a)^2-4ac}}{2a}
 $$
 
-#### Three Forms
 For distinct real-roots, $\lambda_1$ and $\lambda_2$, the general solution for the complementary function is
 
 $$
@@ -187,19 +192,13 @@ y(x)&=x^\alpha(Ax^{i\beta}+Bx^{-i\beta})\\
 \end{align*}
 $$
 
-For repeated roots, we note that
-
-$$
-\lambda=\frac{a-b}{2a}
-$$
-
-and obtain the first solution (ignoring the constant for the time being) as
+For repeated roots, we note that the first solution (ignoring the constant for the time being) is
 
 $$
 y_1=x^\lambda
 $$
 
-Using reduction of order, we assume the other solution is
+To use reduction of order, we assume the other solution is
 
 $$
 y_2(x)=y_1(x)\cdot v(x)
@@ -210,8 +209,8 @@ which gives us
 $$
 \begin{align*}
 y'_2&=\lambda x^{\lambda-1} v+x^\lambda v'\\
-y''_2&=\lambda^2 x^{\lambda-2} v+\lambda x^{\lambda-1} v'+\lambda x^{\lambda-1} v'+x^\lambda v''\\
-&=\lambda^2 x^{\lambda-2} v+2\lambda x^{\lambda-1} v'+x^\lambda v''
+y''_2&=\lambda(\lambda-1) x^{\lambda-2} v+\lambda x^{\lambda-1} v'+\lambda x^{\lambda-1} v'+x^\lambda v''\\
+&=\lambda(\lambda-1) x^{\lambda-2} v+2\lambda x^{\lambda-1} v'+x^\lambda v''
 \end{align*}
 $$
 
@@ -219,14 +218,16 @@ Putting this in the equation we obtain
 
 $$
 \begin{align*}
-ax^2y''_2+bxy_2+cy'_2&=ax^2(\lambda^2 x^{\lambda-2} v+2\lambda x^{\lambda-1} v'+x^\lambda v'')+bx(\lambda x^{\lambda-1} v+x^\lambda v')+cx^\lambda v\\
-&=x^\lambda(a\lambda^2v+2a\lambda xv'+ax^2v''+b\lambda v+bxv'+cv)\\
-&=x^\lambda(\cancelto{0}{(a\lambda^2+b\lambda +c)}v+(2a\lambda+b)xv'+ax^2v'')\\
+ax^2y''_2+bxy_2+cy'_2&=ax^2(\lambda(\lambda-1) x^{\lambda-2} v+2\lambda x^{\lambda-1} v'+x^\lambda v'')+bx(\lambda x^{\lambda-1} v+x^\lambda v')+cx^\lambda v\\
+&=a\lambda(\lambda-1) x^\lambda v+2a\lambda x^{\lambda+1} v'+ax^{\lambda+2} v''+b\lambda x^\lambda v+bx^{\lambda+1} v'+cx^\lambda v\\
+&=x^\lambda(a\lambda(\lambda-1)v+2a\lambda xv'+ax^2v''+b\lambda v+bxv'+cv)\\
+&=x^\lambda((a\lambda(\lambda-1)+b\lambda +c)v+(2a\lambda+b)xv'+ax^2v'')\\
+&=x^\lambda(\cancelto{0}{a\lambda^2+(b-a)\lambda+c})v+(2a\lambda+b)xv'+ax^2v'')\\
 &=x^\lambda((2a\lambda+b)xv'+ax^2v'')
 \end{align*}
 $$
 
-Now, since
+We note that for repeated roots, we have
 
 $$
 \lambda=\frac{a-b}{2a}
@@ -241,18 +242,7 @@ $$
 Therefore, putting it in the equation above, we get
 
 $$
-ax^2y''_2+bxy_2+cy'_2=x^\lambda(axv'+ax^2v'')=x^\lambda((ax^2v')')=0
-$$
-
-So
-
-$$
-\begin{align*}
-&ax^2y''_2+bxy_2+cy'_2&=0\\
-\implies& x^\lambda(axv'+ax^2v'')&=0\\
-\implies& ax^{\lambda+1}(v'+xv'')&=0\\
-\implies& ax^{\lambda+1}(xv')'&=0
-\end{align*}
+ax^2y''_2+bxy_2+cy'_2=x^\lambda(axv'+ax^2v'')=ax^{\lambda+1}(v'+xv'')=ax^{\lambda+1}(xv')'=0
 $$
 
 Since $a\neq 0$ (the equation won't be a second-order ODE otherwise) and we ignored $x=0$ for this ansatz, we therefore obtain
