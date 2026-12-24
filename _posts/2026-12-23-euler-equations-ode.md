@@ -67,17 +67,17 @@ $$
 If we consider the operator (Euler operator)
 
 $$
-\theta=-x\frac{\mathrm{d}}{\mathrm{d}x}
+\theta=x\frac{\mathrm{d}}{\mathrm{d}x}
 $$
 
 and compute the terms till the second order, we get
 
 $$
 \begin{align*}
-\theta y&=-x\frac{\mathrm{d}}{\mathrm{d}x}y=-xy'\\
-\theta^2 y&=-x\frac{\mathrm{d}}{\mathrm{d}x}\left(-x\frac{\mathrm{d}}{\mathrm{d}x}y\right)\\
-&=-x\frac{\mathrm{d}}{\mathrm{d}x}(-xy')\\
-&=-x(-1\cdot y'-xy'')\\
+\theta y&=x\frac{\mathrm{d}}{\mathrm{d}x}y=xy'\\
+\theta^2 y&=x\frac{\mathrm{d}}{\mathrm{d}x}\left(x\frac{\mathrm{d}}{\mathrm{d}x}y\right)\\
+&=x\frac{\mathrm{d}}{\mathrm{d}x}(xy')\\
+&=x(1\cdot y'+xy'')\\
 &=xy'+x^2y''
 \end{align*}
 $$
@@ -98,11 +98,11 @@ is a first-order ODE and therefore, the operator eigenfunction can be retrieved 
 
 $$
 \begin{align*}
--x\frac{\mathrm{d}y}{\mathrm{d}x}&=\lambda y\\
-\int\frac{\mathrm{d}y}{y}&=-\lambda\int\frac{\mathrm{d}x}{x}\quad[x\neq 0,y\neq 0]\\
-\ln\lvert y\rvert&=-\lambda\ln\lvert x\rvert+C\\
+x\frac{\mathrm{d}y}{\mathrm{d}x}&=\lambda y\\
+\int\frac{\mathrm{d}y}{y}&=\lambda\int\frac{\mathrm{d}x}{x}\quad[x\neq 0,y\neq 0]\\
+\ln\lvert y\rvert&=\lambda\ln\lvert x\rvert+C\\
 \lvert y\rvert&=e^C\lvert x\rvert^\lambda\\
-y&=Ax^\lambda, A\in\mathbb{R}_+
+y&=Ax^\lambda, A=\pm e^C\in\mathbb{R}_{\neq 0}
 \end{align*}
 $$
 
