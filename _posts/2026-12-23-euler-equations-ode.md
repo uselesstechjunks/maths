@@ -49,19 +49,28 @@ y''+2xy-2y=0
 $$
 
 ### Euler Equations
-It has the form
+For the constant coefficient case
+
+$$
+ay''+by'+cy=0
+$$
+
+we convert this into an algebraic equation (a second-degree polynomial) by using the eigenfunction of the operator $D$ as an ansatz.
+
+In general this is not possible if the coefficients are not constant, but for specific-forms it is. Let's consider the ODEs of this form:
 
 $$
 ax^2y''+bxy'+cy=0,\quad a,b,c\in\mathbb{R}
 $$
 
-This becomes a simple polynomial operator equation if our operator is
+#### The Operator Eigenfunction Ansatz
+If we consider the operator (Euler operator)
 
 $$
 \theta=-x\frac{\mathrm{d}}{\mathrm{d}x}
 $$
 
-since
+and compute the terms till the second order, we get
 
 $$
 \begin{align*}
@@ -73,10 +82,56 @@ $$
 \end{align*}
 $$
 
-and therefore
+Therefore, the ODE becomes a polynomial in the operator $\theta$ as follows:
 
 $$
-ax^2y''+bxy'+cy=a(xy'+x^2y'')+(b-a)xy'+cy=\{a\theta^2+(b-a)\theta+c)\}y=0
+ax^2y''+bxy'+cy=a(xy'+x^2y'')+(b-a)xy'+cy=\{a\theta^2+(b-a)\theta+c\}y=0
 $$
 
-or
+To convert this into an algebraic problem, we need to identify the operator eigenfunction and use it as an ansatz. The eigenvalue problem
+
+$$
+\theta y=\lambda y
+$$
+
+is a first-order ODE and therefore, the operator eigenfunction can be retrieved as
+
+$$
+\begin{align*}
+-x\frac{\mathrm{d}y}{\mathrm{d}x}&=\lambda y\\
+\int\frac{\mathrm{d}y}{y}&=-\lambda\int\frac{\mathrm{d}x}{x}\quad[x\neq 0,y\neq 0]\\
+\ln\lvert y\rvert&=-\lambda\ln\lvert x\rvert+C\\
+\lvert y\rvert&=e^C\lvert x\rvert^\lambda\\
+y&=Ax^\lambda, A\in\mathbb{R}_+
+\end{align*}
+$$
+
+for as long as $x\neq 0$. Indeed, using this as an ansatz, we get
+
+$$
+\begin{align*}
+y&=Ax^\lambda\\
+y'&=A\lambda x^{\lambda-1}\\
+y''&=A\lambda(\lambda-1) x^{\lambda-2}
+\end{align*}
+$$
+
+and the ODE becomes
+
+$$
+\begin{align*}
+ax^2y''+bxy'+cy&=ax^2(A\lambda(\lambda-1) x^{\lambda-2})+bx(A\lambda x^{\lambda-1})+cAx^\lambda\\
+&=Ax^\lambda(a\lambda(\lambda-1)+b\lambda+c)\\
+&=Ax^\lambda(a\lambda^2+(b-a)\lambda+c)
+\end{align*}
+$$
+
+which reflects the operator polynomial.
+
+#### Three Forms
+
+#### Negative Domains and Exponential Substitute
+
+#### Singularity
+
+#### Translation
