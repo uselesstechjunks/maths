@@ -61,7 +61,7 @@ $$
 
 we convert this into an algebraic equation (a second-degree polynomial) by using the eigenfunction of the operator $D$ as an ansatz. In general this is not possible for variable coefficients except for some special forms. 
 
-Let's consider the ODEs of this form:
+Let's consider the ODEs of this form on an interval $I$:
 
 $$
 ax^2y''+bxy'+cy=0,\quad a,b,c\in\mathbb{R}
@@ -108,7 +108,7 @@ x\frac{\mathrm{d}\psi}{\mathrm{d}x}&=\lambda \psi\\
 \int\frac{\mathrm{d}\psi}{\psi}&=\lambda\int\frac{\mathrm{d}x}{x}\quad[x\neq 0,\psi\neq 0]\\
 \ln\lvert \psi\rvert&=\lambda\ln\lvert x\rvert+C\\
 \lvert \psi\rvert&=e^C\lvert x\rvert^\lambda\\
-\psi&=Ax^\lambda,\qquad A=\pm e^C\in\mathbb{R}_{\neq 0}
+\psi&=\pm e^C\lvert x\rvert^\lambda=A\lvert x\rvert^\lambda,\qquad A=\pm e^C\in\mathbb{R}_{\neq 0}
 \end{align*}
 $$
 
@@ -145,7 +145,7 @@ which reflects the operator polynomial.
 The roots of this equation are
 
 $$
-\lambda=\frac{(b-a)\pm\sqrt{(b-a)^2-4ac}}{2a}
+\lambda=\frac{(a-b)\pm\sqrt{(b-a)^2-4ac}}{2a}
 $$
 
 #### Three Forms
@@ -171,8 +171,8 @@ Using Euler's identity
 
 $$
 \begin{align*}
-x^{i\beta}&=e^{i\beta\ln x}&=\cos(\beta\ln x)+i\sin(\beta\ln x)\\
-x^{-i\beta}&=e^{-i\beta\ln x}&=\cos(\beta\ln x)-i\sin(\beta\ln x)
+x^{i\beta}&=e^{i\beta\ln x}=\cos(\beta\ln x)+i\sin(\beta\ln x)\\
+x^{-i\beta}&=e^{-i\beta\ln x}=\cos(\beta\ln x)-i\sin(\beta\ln x)
 \end{align*}
 $$
 
@@ -181,8 +181,8 @@ the preferred form of the solution is
 $$
 \begin{align*}
 y(x)&=x^\alpha(Ax^{i\beta}+Bx^{-i\beta})\\
-&=x^\alpha(A\cos(\beta\ln x)+iA\sin(\beta\ln x)-B\cos(\beta\ln x)+iB\sin(\beta\ln x))\\
-&=x^\alpha((A-B)\cos(\beta\ln x)+i(A+B)\sin(\beta\ln x))\\
+&=x^\alpha(A\cos(\beta\ln x)+iA\sin(\beta\ln x)+B\cos(\beta\ln x)-iB\sin(\beta\ln x))\\
+&=x^\alpha((A+B)\cos(\beta\ln x)+i(A-B)\sin(\beta\ln x))\\
 &=x^\alpha(C\cos(\beta\ln x)+D\sin(\beta\ln x)),\qquad C,D\in\mathbb{C}\\
 \end{align*}
 $$
