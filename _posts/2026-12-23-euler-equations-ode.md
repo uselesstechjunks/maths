@@ -7,33 +7,30 @@ tags:
   - ordinary differential equations
   - differential equations
 ---
-{% assign related_post = site.posts | where: "slug", "comments-first-order-ode" | first %}
-
 In this post, I'll discuss a few special types of second-order linear ODEs with variable coefficients 
 
 $$
 a(x)y''+b(x)y'+c(x)y=f(x)
 $$
 
+{% assign related_post = site.posts | where: "slug", "comments-first-order-ode" | first %}
 for which we obtain a solution using quadrature (statement 2 of this [post]({{ related_post.url | relative_url }})).
 
 ### Ansatz
-For some, we can "guess" one solution to the reduced homogeneous equation
+For some, we can "guess" one solution for the reduced homogeneous equation
 
 $$
 a(x)y''_h+b(x)y'_h+c(x)y_h=0
 $$
 
-{% assign related_post = site.posts | where: "slug", "variation-of-parameter" | first %}
 by pattern matching, and recover the other using reduction of order. 
 
+{% assign related_post = site.posts | where: "slug", "variation-of-parameter" | first %}
 Once we have $y_1$ and $y_2$, we can use [variation of parameter]({{ related_post.url | relative_url }}) to find the solution for the original ODE.
 
-1. $y=c$ for $ay''+by'=0$
-Why it works? $y'=y''=0$ and therefore $y=c$ is a solution.
+1. $y=c$ for $c=0$ (i.e., $ay^{\prime\prime}+by'=0$). Why it works? $y'=y{\prime\prime}=0$ and therefore $y=c$ is a solution.
 
-2. $y=e^x$ if $a+b+c=0$
-Assuming $y=e^x$ reduces the ODE into the algebraic equation $e^x(a+b+c)=0$. Examples:
+2. $y=e^x$ if $a+b+c=0$, since $y=e^x$ reduces the ODE into the algebraic equation $e^x(a+b+c)=0$. Examples:
 
 $$
 \begin{align*}
@@ -48,16 +45,23 @@ $$
 y''+2xy-2y=0
 $$
 
+4. $y=x$ for $b+cx=0$ since $y'=1$ and $y^{\prime\prime}=0$. Example:
+
+$$
+y''+2xy-2y=0
+$$
+
 ### Euler Equations
-For the constant coefficient case
+{% assign related_post = site.posts | where: "slug", "second-order-homogeneous-odes" | first %}
+For the [constant coefficient case]({{ related_post.url | relative_url }})
 
 $$
 ay''+by'+cy=0
 $$
 
-we convert this into an algebraic equation (a second-degree polynomial) by using the eigenfunction of the operator $D$ as an ansatz.
+we convert this into an algebraic equation (a second-degree polynomial) by using the eigenfunction of the operator $D$ as an ansatz. In general this is not possible for variable coefficients except for some special forms. 
 
-In general this is not possible if the coefficients are not constant, but for specific-forms it is. Let's consider the ODEs of this form:
+Let's consider the ODEs of this form:
 
 $$
 ax^2y''+bxy'+cy=0,\quad a,b,c\in\mathbb{R}
@@ -70,7 +74,7 @@ $$
 \theta=x\frac{\mathrm{d}}{\mathrm{d}x}
 $$
 
-and compute the terms till the second order, we get
+and derive the terms till the second order, we get
 
 $$
 \begin{align*}
@@ -82,31 +86,35 @@ $$
 \end{align*}
 $$
 
-Therefore, the ODE becomes a polynomial in the operator $\theta$ as follows:
+Therefore, the ODE becomes a polynomial in the operator $\theta$:
 
 $$
 ax^2y''+bxy'+cy=a(xy'+x^2y'')+(b-a)xy'+cy=\{a\theta^2+(b-a)\theta+c\}y=0
 $$
 
-To convert this into an algebraic problem, we need to identify the operator eigenfunction and use it as an ansatz. The eigenvalue problem
+To convert this into an algebraic problem, we need to identify the operator eigenfunction and use it as an ansatz. 
+
+The eigenvalue problem
 
 $$
-\theta y=\lambda y
+\theta \psi=\lambda \psi
 $$
 
 is a first-order ODE and therefore, the operator eigenfunction can be retrieved as
 
 $$
 \begin{align*}
-x\frac{\mathrm{d}y}{\mathrm{d}x}&=\lambda y\\
-\int\frac{\mathrm{d}y}{y}&=\lambda\int\frac{\mathrm{d}x}{x}\quad[x\neq 0,y\neq 0]\\
-\ln\lvert y\rvert&=\lambda\ln\lvert x\rvert+C\\
-\lvert y\rvert&=e^C\lvert x\rvert^\lambda\\
-y&=Ax^\lambda, A=\pm e^C\in\mathbb{R}_{\neq 0}
+x\frac{\mathrm{d}\psi}{\mathrm{d}x}&=\lambda \psi\\
+\int\frac{\mathrm{d}\psi}{\psi}&=\lambda\int\frac{\mathrm{d}x}{x}\quad[x\neq 0,\psi\neq 0]\\
+\ln\lvert \psi\rvert&=\lambda\ln\lvert x\rvert+C\\
+\lvert \psi\rvert&=e^C\lvert x\rvert^\lambda\\
+\psi&=Ax^\lambda,\qquad A=\pm e^C\in\mathbb{R}_{\neq 0}
 \end{align*}
 $$
 
-for as long as $x\neq 0$. Indeed, using this as an ansatz, we get
+for as long as $x\neq 0$ and $\forall x\in [a,b], \psi(x)\neq 0$. 
+
+Indeed, using this as an ansatz, we get
 
 $$
 \begin{align*}
@@ -126,9 +134,143 @@ ax^2y''+bxy'+cy&=ax^2(A\lambda(\lambda-1) x^{\lambda-2})+bx(A\lambda x^{\lambda-
 \end{align*}
 $$
 
+giving us the characteristic equation as an algebraic polynomial involving the eigenvalue
+
+$$
+a\lambda^2+(b-a)\lambda+c=0
+$$
+
 which reflects the operator polynomial.
 
+The roots of this equation are
+
+$$
+\lambda=\frac{(b-a)\pm\sqrt{(b-a)^2-4ac}}{2a}
+$$
+
 #### Three Forms
+For distinct real-roots, $\lambda_1$ and $\lambda_2$, the general solution for the complementary function is
+
+$$
+y(x)=Ax^{\lambda_1}+Bx^{\lambda_2}
+$$
+
+For distinct complex-roots
+
+$$
+\lambda_1=\alpha+i\beta,\quad \lambda_2=\alpha-i\beta, \quad \alpha,\beta\in\mathbb{R}
+$$
+
+the complementary function is
+
+$$
+y(x)=Ax^{\alpha+i\beta}+Bx^{\alpha-i\beta}=x^\alpha(Ax^{i\beta}+Bx^{-i\beta})
+$$
+
+Using Euler's identity
+
+$$
+\begin{align*}
+x^{i\beta}&=e^{i\beta\ln x}&=\cos(\beta\ln x)+i\sin(\beta\ln x)\\
+x^{-i\beta}&=e^{-i\beta\ln x}&=\cos(\beta\ln x)-i\sin(\beta\ln x)
+\end{align*}
+$$
+
+the preferred form of the solution is
+
+$$
+\begin{align*}
+y(x)&=x^\alpha(Ax^{i\beta}+Bx^{-i\beta})\\
+&=x^\alpha(A\cos(\beta\ln x)+iA\sin(\beta\ln x)-B\cos(\beta\ln x)+iB\sin(\beta\ln x))\\
+&=x^\alpha((A-B)\cos(\beta\ln x)+i(A+B)\sin(\beta\ln x))\\
+&=x^\alpha(C\cos(\beta\ln x)+D\sin(\beta\ln x)),\qquad C,D\in\mathbb{C}\\
+\end{align*}
+$$
+
+For repeated roots, we note that
+
+$$
+\lambda=\frac{a-b}{2a}
+$$
+
+and obtain the first solution (ignoring the constant for the time being) as
+
+$$
+y_1=x^\lambda
+$$
+
+Using reduction of order, we assume the other solution is
+
+$$
+y_2(x)=y_1(x)\cdot v(x)
+$$
+
+which gives us
+
+$$
+\begin{align*}
+y'_2&=\lambda x^{\lambda-1} v+x^\lambda v'\\
+y''_2&=\lambda^2 x^{\lambda-2} v+\lambda x^{\lambda-1} v'+\lambda x^{\lambda-1} v'+x^\lambda v''\\
+&=\lambda^2 x^{\lambda-2} v+2\lambda x^{\lambda-1} v'+x^\lambda v''
+\end{align*}
+$$
+
+Putting this in the equation we obtain
+
+$$
+\begin{align*}
+ax^2y''_2+bxy_2+cy'_2&=ax^2(\lambda^2 x^{\lambda-2} v+2\lambda x^{\lambda-1} v'+x^\lambda v'')+bx(\lambda x^{\lambda-1} v+x^\lambda v')+cx^\lambda v\\
+&=x^\lambda(a\lambda^2v+2a\lambda xv'+ax^2v''+b\lambda v+bxv'+cv)\\
+&=x^\lambda(\cancelto{0}{(a\lambda^2+b\lambda +c)}v+(2a\lambda+b)xv'+ax^2v'')\\
+&=x^\lambda((2a\lambda+b)xv'+ax^2v'')
+\end{align*}
+$$
+
+Now, since
+
+$$
+\lambda=\frac{a-b}{2a}
+$$
+
+we get
+
+$$
+2a\lambda=a-b\implies 2a\lambda+b=a
+$$
+
+Therefore, putting it in the equation above, we get
+
+$$
+ax^2y''_2+bxy_2+cy'_2=x^\lambda(axv'+ax^2v'')=x^\lambda((ax^2v')')=0
+$$
+
+So
+
+$$
+\begin{align*}
+&ax^2y''_2+bxy_2+cy'_2&=0\\
+\implies& x^\lambda(axv'+ax^2v'')&=0\\
+\implies& ax^{\lambda+1}(v'+xv'')&=0\\
+\implies& ax^{\lambda+1}(xv')'&=0
+\end{align*}
+$$
+
+Since $a\neq 0$ (the equation won't be a second-order ODE otherwise) and we ignored $x=0$ for this ansatz, we therefore obtain
+
+$$
+\begin{align*}
+(xv')'&=0\\
+xv'&=C\\
+\int v'&=\int\frac{C}{x}\\
+v&=C\ln x+D'
+\end{align*}
+$$
+
+Using this in $y_2$, the final solution for the complementary function is
+
+$$
+y(x)=Ax^\lambda+x^\lambda(C\ln x+D')=(C\ln x+D)x^\lambda
+$$
 
 #### Negative Domains and Exponential Substitute
 
