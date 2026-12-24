@@ -262,11 +262,11 @@ $$
 (xv')'&=0\\
 xv'&=C\\
 \int v'&=\int\frac{C}{x}\\
-v&=C\ln x+D'
+v&=C\ln \lvert x\rvert +D'
 \end{align*}
 $$
 
-Using this in $y_2$, the final solution for the complementary function is
+Using this in $y_2$ for $x>0$, the final solution for the complementary function is
 
 $$
 y(x)=Ax^\lambda+x^\lambda(C\ln x+D')=(C\ln x+D)x^\lambda
