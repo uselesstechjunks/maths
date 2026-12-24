@@ -272,6 +272,51 @@ y(x)=Ax^\lambda+x^\lambda(C\ln x+D')=(C\ln x+D)x^\lambda
 $$
 
 #### Negative Domains
+For negative domain, the operator eigenfunction indicates that we should be considering the ansatz
+
+$$
+y=-Ax^\lambda, \qquad x<0
+$$
+
+which gives
+
+$$
+\begin{align*}
+y'&=-A\lambda x^{\lambda-1}\\
+y''&=-A\lambda(\lambda-1) x^{\lambda-2}
+\end{align*}
+$$
+
+which produces the identical characteristic equation
+
+$$
+\begin{align*}
+ax^2y''+bxy'+cy&=ax^2(-A\lambda(\lambda-1) x^{\lambda-2})+bx(-A\lambda x^{\lambda-1})-cAx^\lambda\\
+&=-Ax^\lambda(a\lambda(\lambda-1)+b\lambda+c)\\
+&=-Ax^\lambda(a\lambda^2+(b-a)\lambda+c)\\
+\implies a\lambda^2+(b-a)\lambda+c&=0
+\end{align*}
+$$
+
+and therefore, the solutions work out identically as
+
+$$
+\begin{align*}
+\lambda_1,\lambda_2\in\mathbb{R},\lambda_1\neq \lambda_2&\implies y(x)=A(-x)^{\lambda_1}+B(-x)^{\lambda_2},&A,B\in\mathbb{R}\\
+\lambda_1,\lambda_2\in\mathbb{C},\lambda_1\neq \lambda_2&\implies y(x)=(-x)^\alpha(C\cos\beta\ln(-x)+D\sin\beta\ln(-x)),& C,D\in\mathbb{C}\\
+\lambda_1,\lambda_2\in\mathbb{R},\lambda_1= \lambda_2&\implies y(x)=(E+F\ln(-x))(-x)^\alpha,&E,F\in\mathbb{R}
+\end{align*}
+$$
+
+Therefore, for either case, the solutions follow the form
+
+$$
+\begin{align*}
+\lambda_1,\lambda_2\in\mathbb{R},\lambda_1\neq \lambda_2&\implies y(x)=A\lvert x\rvert^{\lambda_1}+B\lvert x\rvert^{\lambda_2},&A,B\in\mathbb{R}\\
+\lambda_1,\lambda_2\in\mathbb{C},\lambda_1\neq \lambda_2&\implies y(x)=\lvert x\rvert^\alpha(C\cos\beta\ln\lvert x\rvert+D\sin\beta\ln\lvert x\rvert),& C,D\in\mathbb{C}\\
+\lambda_1,\lambda_2\in\mathbb{R},\lambda_1= \lambda_2&\implies y(x)=(E+F\ln\lvert x\rvert)\lvert x\rvert^\alpha,&E,F\in\mathbb{R}
+\end{align*}
+$$
 
 #### Exponential Substitute
 
