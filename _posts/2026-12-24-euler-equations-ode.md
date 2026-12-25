@@ -42,7 +42,7 @@ $$
 3. $y=e^{-x}$ if $a-b+c=0$ such as
 
 $$
-y''+2xy-y=0
+y''-2xy+y=0
 $$
 
 4. $y=x$ for $b+cx=0$ since $y'=1$ and $y^{\prime\prime}=0$. Example:
