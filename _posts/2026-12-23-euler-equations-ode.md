@@ -28,7 +28,7 @@ by pattern matching, and recover the other using reduction of order.
 {% assign related_post = site.posts | where: "slug", "variation-of-parameter" | first %}
 Once we have $y_1$ and $y_2$, we can use [variation of parameter]({{ related_post.url | relative_url }}) to find the solution for the original ODE.
 
-1. $y=c$ for $c=0$ (i.e., $ay^{\prime\prime}+by'=0$). Why it works? $y'=y{\prime\prime}=0$ and therefore $y=c$ is a solution.
+1. $y=k$ for $c=0$ (i.e., $ay^{\prime\prime}+by'=0$). Why it works? $y'=y^{\prime\prime}=0$ and therefore $y=k$ is a solution.
 
 2. $y=e^x$ if $a+b+c=0$, since $y=e^x$ reduces the ODE into the algebraic equation $e^x(a+b+c)=0$. Examples:
 
@@ -42,7 +42,7 @@ $$
 3. $y=e^{-x}$ if $a-b+c=0$ such as
 
 $$
-y''+2xy-2y=0
+y''+2xy-y=0
 $$
 
 4. $y=x$ for $b+cx=0$ since $y'=1$ and $y^{\prime\prime}=0$. Example:
@@ -59,7 +59,9 @@ $$
 ay''+by'+cy=0
 $$
 
-we convert this into an algebraic equation (a second-degree polynomial) by using the eigenfunction of the operator $D$ as ansatz. In general this is not possible for variable coefficients except for some special forms - one of which is the Euler equation form discussed here.
+we convert this into an algebraic equation (a second-degree polynomial) by using the eigenfunction of the operator $D$ as ansatz. 
+
+In general this is not possible for variable coefficients except for some special forms - one of which is the Euler equation form discussed here.
 
 Let's consider the ODEs of this form on an interval $I$:
 
@@ -68,19 +70,19 @@ ax^2y''+bxy'+cy=0,\quad a,b,c\in\mathbb{R}
 $$
 
 #### The Operator Eigenfunction Ansatz
-Ignoring the constant coefficients for the moment, we notice that the terms from the lowest order to the highest order are obtained by
+Ignoring the coefficients for the moment, we note that the terms from the lowest-order to the highest-order are connected via subsequent application of an operator
 
 $$
-y\underset{x\frac{\mathrm{d}}{\mathrm{d}x}}{\longrightarrow}xy'\underset{x\frac{\mathrm{d}}{\mathrm{d}x}}{\longrightarrow}x^2y''
+y\underset{x\frac{\mathrm{d}}{\mathrm{d}x}}{\longrightarrow}xy'\underset{x\frac{\mathrm{d}}{\mathrm{d}x}}{\longrightarrow}x^2y''+\cdots
 $$
 
-Therefore, we consider the operator (called the Euler operator)
+The operator (called the Euler differential operator) is
 
 $$
 \theta=x\frac{\mathrm{d}}{\mathrm{d}x}
 $$
 
-and derive the terms till the second order
+It's not as clean as the diagram suggests though. If we work out the terms till the second order, what we actually obtain is this:
 
 $$
 \begin{align*}
@@ -92,7 +94,9 @@ $$
 \end{align*}
 $$
 
-Putting these into the ODE, it becomes a polynomial in the operator $\theta$:
+Fortunately in this case, the second-order operator $\theta^2$ produces an extra term that is also produced by $\theta$. Therefore, the actual term we see in the ODE is actually $(\theta^2-\theta)y$.
+
+Putting these into the ODE, therefore, it becomes a polynomial in the operator $\theta$:
 
 $$
 ax^2y''+bxy'+cy=a(xy'+x^2y'')+(b-a)xy'+cy=\{a\theta^2+(b-a)\theta+c\}y=0
@@ -106,7 +110,7 @@ $$
 \theta \psi=\lambda \psi
 $$
 
-is a first-order ODE, and therefore, the operator eigenfunction can be retrieved as
+is a first-order ODE, and therefore, the operator eigenfunction can be derived as
 
 $$
 \begin{align*}
@@ -275,30 +279,36 @@ $$
 For negative domain, the operator eigenfunction indicates that we should be considering the ansatz
 
 $$
-y=-Ax^\lambda, \qquad x<0
+y=A(-x)^\lambda, \qquad x<0
 $$
 
 which gives
 
 $$
 \begin{align*}
-y'&=-A\lambda x^{\lambda-1}\\
-y''&=-A\lambda(\lambda-1) x^{\lambda-2}
+y'&=\frac{\mathrm{d}}{\mathrm{d}(-x)}A(-x)^\lambda\cdot\frac{\mathrm{d}}{\mathrm{d}x}(-x)=-A\lambda (-x)^{\lambda-1}\\
+y''&=A\lambda(\lambda-1) (-x)^{\lambda-2}
 \end{align*}
 $$
 
-which produces the identical characteristic equation
+which produces
 
 $$
 \begin{align*}
-ax^2y''+bxy'+cy&=ax^2(-A\lambda(\lambda-1) x^{\lambda-2})+bx(-A\lambda x^{\lambda-1})-cAx^\lambda\\
-&=-Ax^\lambda(a\lambda(\lambda-1)+b\lambda+c)\\
-&=-Ax^\lambda(a\lambda^2+(b-a)\lambda+c)\\
-\implies a\lambda^2+(b-a)\lambda+c&=0
+ax^2y''+bxy'+cy&=ax^2(A\lambda(\lambda-1) (-x)^{\lambda-2})+bx(-A\lambda (-x)^{\lambda-1})+cA(-x)^\lambda\\
+&=ax^2(A\lambda(\lambda-1) (-x)^\lambda(-x)^{-2})+bx(-A\lambda (-x)^\lambda(-x)^{-1})+cA(-x)^\lambda\\
+&=A(-x)^\lambda(a\lambda(\lambda-1)+b\lambda+c)\\
+&=A(-x)^\lambda(a\lambda^2+(b-a)\lambda+c)
 \end{align*}
 $$
 
-and therefore, the solutions work out identically as
+and we obtain an identical characteristic equation
+
+$$
+a\lambda^2+(b-a)\lambda+c=0
+$$
+
+and therefore, the solutions work out identically:
 
 $$
 \begin{align*}
