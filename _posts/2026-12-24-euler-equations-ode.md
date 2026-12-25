@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Euler Equations for ODEs"
-date: 2026-12-23
+date: 2026-12-24
 slug: euler-equations-ode
 tags:
   - ordinary differential equations
@@ -329,6 +329,65 @@ $$
 $$
 
 #### Exponential Substitute
+If we go back and examine the operator eigenfunction for $x>0$ case
+
+$$
+\psi=Ax^\lambda=Ae^{\lambda\ln x},\qquad x>0
+$$
+
+we notice that the variable for the domain can be pushed inside the exponent of the exponential function. This suggests that we can instead introduce an intermediatory variable $t=\ln x$ and work on this domain as a substitute instead.
+
+The substitute is equivalently written as $x=e^t$.
+
+Before going further down this line, let's convince ourselves that this works out for the $x<0$ case as well. We note that
+
+$$
+\psi=A(-x)^\lambda=Ae^{\lambda\ln (-x)}\implies t=\ln(-x)\implies x=-e^t
+$$
+
+In addition, we also note that $e^t>0$ so we naturally obtain the guarantee for $x\neq 0$ which we'd need for this operator eigenfunction to make sense.
+
+Let's derive how the ODE would look. We consider the positive case (the negative case works out similarly). We note that
+
+$$
+t=\ln x\implies \frac{\mathrm{d}t}{\mathrm{d}x}=\frac{1}{x}=e^{-t}
+$$
+
+and therefore
+
+$$
+\begin{align*}
+\frac{\mathrm{d}y}{\mathrm{d}x}&=\frac{\mathrm{d}y}{\mathrm{d}t}\frac{\mathrm{d}t}{\mathrm{d}x}\\
+&=\frac{\mathrm{d}y}{\mathrm{d}t}e^{-t}\\
+\frac{\mathrm{d}^2y}{\mathrm{d}x^2}&=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)\frac{\mathrm{d}t}{\mathrm{d}x}\\
+&=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\mathrm{d}y}{\mathrm{d}t}e^{-t}\right)e^{-t}\\
+&=\left(\frac{\mathrm{d}^2y}{\mathrm{d}t^2}e^{-t}-\frac{\mathrm{d}y}{\mathrm{d}t}e^{-t}\right)e^{-t}\\
+&=\left(\frac{\mathrm{d}^2y}{\mathrm{d}t^2}-\frac{\mathrm{d}y}{\mathrm{d}t}\right)e^{-2t}
+\end{align*}
+$$
+
+It's common to use
+
+$$
+\begin{align*}
+\frac{\mathrm{d}y}{\mathrm{d}x}=y',&\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=y'\\
+\frac{\mathrm{d}y}{\mathrm{d}t}=\dot{y},&\frac{\mathrm{d}^2y}{\mathrm{d}t^2}=\ddot{y}
+\end{align*}
+$$
+
+and therefore,
+
+$$
+ax^2y''+bxy'+cy=ae^{2t}(\left(\ddot{y}-\dot{y}\right)e^{-2t})+be^t(\dot{y}e^{-t})+cy=a\ddot{y}+(b-
+$$
+
+So, the ODE transforms into a constant-coefficient ODE. 
+
+$$
+a\ddot{y}+(b-a)\dot{y}+cy=0
+$$
+
+We also note that the characteristic polynomial we obtain for this is identical to what we obtained using the previous method.
 
 #### Singularity
 
