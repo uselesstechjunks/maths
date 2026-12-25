@@ -378,7 +378,7 @@ $$
 and therefore,
 
 $$
-ax^2y''+bxy'+cy=ae^{2t}(\left(\ddot{y}-\dot{y}\right)e^{-2t})+be^t(\dot{y}e^{-t})+cy=a\ddot{y}+(b-
+ax^2y''+bxy'+cy=ae^{2t}(\left(\ddot{y}-\dot{y}\right)e^{-2t})+be^t(\dot{y}e^{-t})+cy=a\ddot{y}+(b-a)\dot{y}+cy
 $$
 
 So, the ODE transforms into a constant-coefficient ODE. 
