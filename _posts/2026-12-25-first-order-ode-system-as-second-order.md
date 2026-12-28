@@ -41,8 +41,15 @@ where we can replace the $\dot{y}$ term from the second equation:
 $$
 \begin{align*}
 \ddot{x}&=a\dot{x}+b\dot{y}+\dot{f}\\
-&=a\dot{x}+b\left(cx+dy+g\right)+\dot{f}\\
-&=a\dot{x}+bcx+bd\left(\frac{\dot{x}-ax-f}{b}\right)+bg+\dot{f}\\
+&=a\dot{x}+b\left(cx+dy+g\right)+\dot{f}
+\end{align*}
+$$
+
+Now, we can get rid of the term containing $y$ using the first result to obtian
+
+$$
+\begin{align*}
+\ddot{x}&=a\dot{x}+bcx+bd\left(\frac{\dot{x}-ax-f}{b}\right)+bg+\dot{f}\\
 &=a\dot{x}+bcx+d\dot{x}-adx-df+bg+\dot{f}
 \end{align*}
 $$
