@@ -16,7 +16,7 @@ $$
 \end{align*}
 $$
 
-where $a,b,c,d\in\mathbb{R}$ are constants. Finding a solution here means finding $x(t)$ and $y(t)$ by quadrature. The two given functions, $f,g$ are called source functions or forcing functions.
+where $a,b,c,d\in\mathbb{R}$ are constants. Finding a solution here means finding $x(t)$ and $y(t)$ by quadrature. The two given functions, $f,g$, are called source functions or forcing functions.
 
 This can be written in the matrix form as follows
 
@@ -65,7 +65,7 @@ $$
 \end{align*}
 $$
 
-### Constraints from Conversation of Mass
+### Constraints from Conservation of Mass
 In such systems, the overall mass is preserved
 
 $$
@@ -106,7 +106,7 @@ which we note to be lower triangular.
 ### Solving the Triangular System
 Here are the key steps:
 - Due to the triangular structure, the first row corresponds to a separable first-order ODE for $A$ which we solve directly.
-- Using this in the second row results in an inhomogeneous linear first-order ODE for $B$ which can be solved using integrating factor.
+- Using this in the second row results in an inhomogeneous linear first-order ODE for $B$ which can be solved using an integrating factor.
 
 #### Different Decay Rates
 We first consider the case where $k_1\neq k_2$.
