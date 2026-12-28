@@ -5,7 +5,6 @@ date: 2026-12-20
 slug: boundary-value-problem-eigenfunction
 tags:
   - ordinary differential equations
-  - differential equations
   - linear operators
 ---
 {% assign related_post = site.posts | where: "slug", "operators-first-order-ode" | first %}
