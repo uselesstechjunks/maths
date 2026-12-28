@@ -5,7 +5,6 @@ date: 2026-12-19
 slug: comments-first-order-ode
 tags:
   - ordinary differential equations
-  - differential equations
   - revision
 ---
 {% assign related_post = site.posts | where: "slug", "first-order-ode" | first %}
