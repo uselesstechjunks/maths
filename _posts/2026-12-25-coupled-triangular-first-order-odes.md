@@ -5,10 +5,9 @@ date: 2026-12-25
 slug: coupled-triangular-first-order-odes
 tags:
   - ordinary differential equations
-  - differential equations
 ---
 ### System of Coupled First-Order ODEs
-Let's consider the system of coupled first-order ODEs are of the form
+Let's consider the system of coupled first-order ODEs of the form
 
 $$
 \begin{align*}
@@ -17,7 +16,7 @@ $$
 \end{align*}
 $$
 
-where $a,b,c,d\in\mathbb{R}$ are constants. The two functions, $f,g$ are called source functions or forcing functions.
+where $a,b,c,d\in\mathbb{R}$ are constants. The two given functions, $f,g$ are called source functions or forcing functions.
 
 This can be written in the matrix form as follows
 
@@ -47,7 +46,7 @@ $$
 \dot{\mathbf{x}}(t)=\mathbf{A}\mathbf{x}(t)+\mathbf{f}(t)
 $$
 
-Finding a solution here means finding $x(t)$ and $y(t)$ using quadrature rules.
+Finding a solution here means finding $x(t)$ and $y(t)$ by quadrature.
 
 ### Triangular Systems
 In this post, I'll note down the triangular case (i.e., the matrix $\mathbf{A}$ is lower triangular). This typically happens in systems such as
@@ -93,7 +92,7 @@ $$
 
 Here are the key steps:
 - Due to the triangular structure, the first row corresponds to a separable ODE which helps us recover a solution for $A$ directly.
-- Using this in $B$ results into an inhomogeneous linear first-order equation which can also easily be solved.
+- Using this in $B$ results in an inhomogeneous linear first-order equation which can also easily be solved.
 
 From the first row, we obtain
 
@@ -114,7 +113,7 @@ $$
 $$
 
 {% assign related_post = site.posts | where: "slug", "first-order-ode" | first %}
-This is a linear inhomogeneous first-order ODE which can solved at once with integrating factor (see this [post]({{ related_post.url | relative_url }}))
+This is a linear inhomogeneous first-order ODE which can be solved at once with integrating factor (see this [post]({{ related_post.url | relative_url }}))
 
 $$
 e^{\int k_2\mathrm{d}t}=e^{k_2t}
