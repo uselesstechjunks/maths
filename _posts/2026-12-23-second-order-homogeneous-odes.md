@@ -5,7 +5,6 @@ date: 2026-12-23
 slug: second-order-homogeneous-odes
 tags:
   - ordinary differential equations
-  - differential equations
 ---
 {% assign related_post = site.posts | where: "slug", "first-order-ode" | first %}
 
