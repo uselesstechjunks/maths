@@ -203,19 +203,19 @@ $$
 Now, for the case where $k_1=k_2=k$, the solution for $A$ is identical
 
 $$
-\frac{\mathrm{d}A(t)}{\mathrm{d}t}=-kA(t)\implies A(t)=A_0e^{-kt
+\frac{\mathrm{d}A(t)}{\mathrm{d}t}=-kA(t)\implies A(t)=A_0e^{-kt}
 $$
 
 However, for $B$ we obtain
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}(B(t)e^{kt})&=A_0ke^{(k-k)t}=A_0k
+\frac{\mathrm{d}}{\mathrm{d}t}(B(t)e^{kt})=A_0ke^{(k-k)t}=A_0k
 $$
 
 Therefore
 
 $$
-B(t)e^{kt}&=A_0kt+K\implies B(t)=A_0kte^{-kt}+Ke^{-kt}
+B(t)e^{kt}=A_0kt+K\implies B(t)=A_0kte^{-kt}+Ke^{-kt}
 $$
 
 which implies
