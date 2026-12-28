@@ -55,7 +55,7 @@ $$
 
 where $A$ transforms into $B$ temporarily (could be an unstable intermediate state) which in turn transforms into a stable $C$.
 
-The evolution equation for such systems can be written as
+The evolution equation for such systems can be written as, for some $k_1,k_2>0$,
 
 $$
 \begin{align*}
