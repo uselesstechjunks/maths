@@ -5,7 +5,6 @@ date: 2026-12-24
 slug: euler-equations-ode
 tags:
   - ordinary differential equations
-  - differential equations
 ---
 In this post, I'll discuss a few special types of second-order linear ODEs with variable coefficients 
 
