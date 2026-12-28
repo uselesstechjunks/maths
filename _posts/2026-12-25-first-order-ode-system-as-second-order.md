@@ -60,13 +60,38 @@ $$
 \ddot{x}-(a+d)\dot{x}+(ad-bc)x=bg-df+\dot{f}
 $$
 
-Now, considering the matrix form of the system
+Now, let's consider the matrix form of the system
 
 $$
-\dot{\mathbf{x}}(t)=\mathbf{A}\mathbf{x}(t)+\mathbf{f}(t)
+\begin{pmatrix}
+\dot{x} \\
+\dot{y}
+\end{pmatrix}=
+\begin{pmatrix}
+a & b\\
+c & d
+\end{pmatrix}
+\begin{pmatrix}
+x\\
+y
+\end{pmatrix}
++
+\begin{pmatrix}
+f\\
+g
+\end{pmatrix}
 $$
 
-we notice that what we have here is an inhomogeneous equation of the form
+We denote
+
+$$
+\mathbf{A}=\begin{pmatrix}
+a & b\\
+c & d
+\end{pmatrix}
+$$
+
+So, what we have here is an inhomogeneous equation of the form
 
 $$
 \ddot{x}(t)-\text{tr}\;(\mathbf{A})\dot{x}+\det(\mathbf{A})x=r
