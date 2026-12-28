@@ -17,7 +17,7 @@ $$
 \end{align*}
 $$
 
-where $a,b,c,d\in\mathbb{R}$ are constants. The two unknown functions, $f,g$ are called source functions or forcing functions.
+where $a,b,c,d\in\mathbb{R}$ are constants. The two functions, $f,g$ are called source functions or forcing functions.
 
 This can be written in the matrix form as follows
 
