@@ -7,7 +7,7 @@ tags:
   - ordinary differential equations
   - differential equations
 ---
-#### System of Coupled First-Order ODEs
+### System of Coupled First-Order ODEs
 Let's consider the system of coupled first-order ODEs are of the form
 
 $$
@@ -49,7 +49,7 @@ $$
 
 Finding a solution here means finding $x(t)$ and $y(t)$ using quadrature rules.
 
-#### Triangular Systems
+### Triangular Systems
 In this post, I'll note down the triangular case (i.e., the matrix $\mathbf{A}$ is lower triangular). This typically happens in systems such as
 
 $$
