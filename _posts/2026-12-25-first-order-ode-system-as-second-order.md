@@ -60,4 +60,22 @@ $$
 \ddot{x}-(a+d)\dot{x}+(ad-bc)x=bg-df+\dot{f}
 $$
 
+Now, considering the matrix form of the system
+
+$$
+\dot{\mathbf{x}}(t)=\mathbf{A}\mathbf{x}(t)+\mathbf{f}(t)
+$$
+
+we notice that what we have here is an inhomogeneous equation of the form
+
+$$
+\ddot{x}(t)-\tr(\mathbf{A})\dot{x}+\det(\mathbf{A})x=r
+$$
+
+where 
+
+$$
+r(t)=bg(t)-df(t)+\dot{f}(t)
+$$
+
 ### Second-Order ODE as a System of First-Order ODE
