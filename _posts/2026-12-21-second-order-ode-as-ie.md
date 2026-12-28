@@ -5,7 +5,6 @@ date: 2026-12-21
 slug: second-order-ode-as-ie
 tags:
   - ordinary differential equations
-  - differential equations
   - integral equations
 ---
 Let's consider the second-order ODE 
