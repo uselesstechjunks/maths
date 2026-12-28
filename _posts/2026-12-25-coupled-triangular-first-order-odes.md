@@ -47,7 +47,7 @@ $$
 $$
 
 ### Triangular Systems
-In this post, I'll consider the triangular case (i.e., the matrix $\mathbf{A}$ is lower triangular). This typically happens in systems such as
+In this post, I'll consider the triangular case (i.e., the matrix $\mathbf{A}$ is triangular). This typically happens in systems such as
 
 $$
 A\longrightarrow B\longrightarrow C
@@ -66,19 +66,25 @@ $$
 $$
 
 ### Constraints from Conversation of Mass
-We note that the overall mass is preserved
+In such systems, the overall mass is preserved
 
 $$
 A(0)+B(0)+C(0)=A(t)+B(t)+C(t)=A(\infty)+B(\infty)+C(\infty)
 $$
 
-and, therefore, the changes add up to 0
+We validate that the changes, accordingly, add up to 0
 
 $$
 \frac{\mathrm{d}A(t)}{\mathrm{d}t}+\frac{\mathrm{d}B(t)}{\mathrm{d}t}+\frac{\mathrm{d}C(t)}{\mathrm{d}t}=0
 $$
 
-We also note that $C(t)$ is completely determined by $A(t)$ and $B(t)$. Therefore, finding the solution of such a system reduces to solving the triangular system
+We also note that $C(t)$ is completely determined by $A(t)$ and $B(t)$ and the initial conditions 
+
+$$
+C(t)=A_0+B_0+C_0-A(t)-B(t)
+$$
+
+Therefore, finding the solution of such a system reduces to solving the system
 
 $$
 \begin{pmatrix}
@@ -94,6 +100,8 @@ A(t)\\
 B(t)
 \end{pmatrix}
 $$
+
+which we note to be lower triangular.
 
 ### Solving the Triangular System
 Here are the key steps:
