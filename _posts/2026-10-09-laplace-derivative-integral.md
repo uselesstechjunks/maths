@@ -5,9 +5,7 @@ date: 2026-10-09
 slug: laplace-derivative-integral
 tags:
   - integral transform
-  - laplace transform
-  - differential equations
-  - calculus
+  - ordinary differential equations
   - revision
 ---
 {% assign related_post = site.posts | where: "slug", "dirichlet-laplace-feynman" | first %}
