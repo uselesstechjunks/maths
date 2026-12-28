@@ -69,7 +69,7 @@ $$
 we notice that what we have here is an inhomogeneous equation of the form
 
 $$
-\ddot{x}(t)-\tr(\mathbf{A})\dot{x}+\det(\mathbf{A})x=r
+\ddot{x}(t)-\text{tr}\;(\mathbf{A})\dot{x}+\det(\mathbf{A})x=r
 $$
 
 where 
