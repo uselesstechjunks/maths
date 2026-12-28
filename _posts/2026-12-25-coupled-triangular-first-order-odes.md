@@ -73,3 +73,42 @@ We note that the overall mass is preserved, as the changes add up to 0
 $$
 \frac{\mathrm{d}A(t)}{\mathrm{d}t}+\frac{\mathrm{d}B(t)}{\mathrm{d}t}+\frac{\mathrm{d}C(t)}{\mathrm{d}t}=0
 $$
+
+Since $C(t)$ is completely determined by $B(t)$, finding the solution of such a system reduces to solving the triangular system
+
+$$
+\begin{pmatrix}
+\frac{\mathrm{d}A(t)}{\mathrm{d}t} \\
+\frac{\mathrm{d}B(t)}{\mathrm{d}t}
+\end{pmatrix}=
+\begin{pmatrix}
+-k_1 & 0\\
+k_1 & -k_2
+\end{pmatrix}
+\begin{pmatrix}
+A(t)\\
+B(t)
+\end{pmatrix}
+$$
+
+Here are the key steps:
+- Due to the triangular structure, the first row corresponds to a separable ODE which helps us recover a solution for $A$ directly.
+- Using this in $B$ results into an inhomogeneous linear first-order equation which can also easily be solved.
+
+From the first row, we obtain
+
+$$
+\frac{\mathrm{d}A(t)}{\mathrm{d}t}=-k_1A(t)
+$$
+
+which produces 
+
+$$
+A(t)=A_0e^{-k_1t}
+$$
+
+Now, the second equation involving $B$ becomes
+
+$$
+\frac{\mathrm{d}B(t)}{\mathrm{d}t}=-k_2B(t)+A_0e^{-k_1t}
+$$
