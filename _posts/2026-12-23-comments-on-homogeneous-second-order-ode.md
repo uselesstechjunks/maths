@@ -5,7 +5,6 @@ date: 2026-12-23
 slug: comments-on-homogeneous-second-order-ode
 tags:
   - ordinary differential equations
-  - differential equations  
 ---
 {% assign related_post = site.posts | where: "slug", "picard-iterations-volterra" | first %}
 
