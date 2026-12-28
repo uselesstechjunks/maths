@@ -5,7 +5,6 @@ date: 2026-12-19
 slug: operators-first-order-ode
 tags:
   - ordinary differential equations
-  - differential equations
   - linear operators
 ---
 {% assign related_post = site.posts | where: "slug", "comments-first-order-ode" | first %}
