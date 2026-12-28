@@ -5,5 +5,4 @@ date: 2026-12-23
 slug: variation-of-parameter
 tags:
   - ordinary differential equations
-  - differential equations
 ---
