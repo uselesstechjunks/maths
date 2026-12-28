@@ -200,4 +200,36 @@ $$
 $$
 
 #### Same Decay Rate
-Now, for the case where $k_1=k_2=k$.
+Now, for the case where $k_1=k_2=k$, the solution for $A$ is identical
+
+$$
+\frac{\mathrm{d}A(t)}{\mathrm{d}t}=-kA(t)\implies A(t)=A_0e^{-kt
+$$
+
+However, for $B$ we obtain
+
+$$
+\frac{\mathrm{d}}{\mathrm{d}t}(B(t)e^{kt})&=A_0ke^{(k-k)t}=A_0k
+$$
+
+Therefore
+
+$$
+B(t)e^{kt}&=A_0kt+K\implies B(t)=A_0kte^{-kt}+Ke^{-kt}
+$$
+
+which implies
+
+$$
+B_0=A_0k\cdot 0\cdot e^{-k\cdot 0}+Ke^{-k\cdot 0}\implies K=B_0
+$$
+
+The final solution is
+
+$$
+\begin{align*}
+A(t)&=A_0e^{-kt}\\
+B(t)&=A_0k\,t\,e^{-kt}+B_0e^{-kt}\\
+C(t)&=C_0+A_0(1-e^{-kt}-kt\,e^{-kt})+B_0(1-e^{-kt})
+\end{align*}
+$$
