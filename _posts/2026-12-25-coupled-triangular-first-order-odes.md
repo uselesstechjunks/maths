@@ -105,8 +105,8 @@ which we note to be lower triangular.
 
 ### Solving the Triangular System
 Here are the key steps:
-- Due to the triangular structure, the first row corresponds to a separable first-order ODE for $A$.
-- Using this in the second row results in an inhomogeneous linear first-order equation for $B$ which can be solved using integrating factor.
+- Due to the triangular structure, the first row corresponds to a separable first-order ODE for $A$ which we solve directly.
+- Using this in the second row results in an inhomogeneous linear first-order ODE for $B$ which can be solved using integrating factor.
 
 #### Different Decay Rates
 We first consider the case where $k_1\neq k_2$.
@@ -126,11 +126,17 @@ $$
 Now, the second equation involving $B$ becomes
 
 $$
-\frac{\mathrm{d}B(t)}{\mathrm{d}t}=-k_2B(t)+A_0k_1e^{-k_1t}
+\frac{\mathrm{d}B(t)}{\mathrm{d}t}=A_0k_1e^{-k_1t}-k_2B(t)
+$$
+
+Rearranging, this is a linear inhomogeneous first-order ODE 
+
+$$
+\frac{\mathrm{d}B(t)}{\mathrm{d}t}+k_2B(t)=A_0k_1e^{-k_1t}
 $$
 
 {% assign related_post = site.posts | where: "slug", "first-order-ode" | first %}
-This is a linear inhomogeneous first-order ODE which can be solved at once with integrating factor (see this [post]({{ related_post.url | relative_url }}))
+which can be solved at once using integrating factor (see this [post]({{ related_post.url | relative_url }}))
 
 $$
 e^{\int k_2\mathrm{d}t}=e^{k_2t}
@@ -140,7 +146,6 @@ which produces
 
 $$
 \begin{align*}
-\frac{\mathrm{d}B(t)}{\mathrm{d}t}e^{k_2t}+k_2B(t)e^{k_2t}&=A_0k_1e^{-k_1t}e^{k_2t}\\
 \frac{\mathrm{d}}{\mathrm{d}t}(B(t)e^{k_2t})&=A_0k_1e^{(k_2-k_1)t}\\
 B(t)e^{k_2t}&=\int A_0\,k_1\,e^{(k_2-k_1)t}\mathrm{d}t+K'\\
 B(t)&=\frac{A_0k_1}{k_2-k_1}\frac{e^{(k_2-k_1)t}}{e^{k_2t}}+\frac{K}{e^{k_2t}}\quad[\because k_1\neq k_2]\\
@@ -167,7 +172,7 @@ B(t)&=\frac{A_0k_1}{k_2-k_1}e^{-k_1t}+\left(B_0-\frac{A_0k_1}{k_2-k_1}\right)e^{
 \end{align*}
 $$
 
-We can quickly verify that this satisfies the initial value conditions as
+We can quickly verify that this satisfies the initial conditions since
 
 $$
 \begin{align*}
@@ -176,12 +181,11 @@ B(0)&=\frac{A_0k_1}{k_2-k_1}(e^{-k_1\cdot 0}-e^{-k_2\cdot 0})+B_0e^{-k_2\cdot 0}
 \end{align*}
 $$
 
-$C(t)$ can be obtained directly from the mass preservation constraint as
+$C(t)$ is obtained from the mass preservation constraint as
 
 $$
 \begin{align*}
-C(t)&=A_0+B_0+C_0-A(t)-B(t)\\
-&=C_0+A_0(1-e^{-k_1t})+B_0(1-e^{-k_2t})+\frac{A_0k_1}{k_2-k_1}(e^{-k_2t}-e^{-k_1t})
+C(t)&=A_0+B_0+C_0-A(t)-B(t)=C_0+A_0(1-e^{-k_1t})+B_0(1-e^{-k_2t})+\frac{A_0k_1}{k_2-k_1}(e^{-k_2t}-e^{-k_1t})
 \end{align*}
 $$
 
