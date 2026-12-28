@@ -112,3 +112,48 @@ Now, the second equation involving $B$ becomes
 $$
 \frac{\mathrm{d}B(t)}{\mathrm{d}t}=-k_2B(t)+A_0e^{-k_1t}
 $$
+
+{% assign related_post = site.posts | where: "slug", "first-order-ode" | first %}
+This is a linear inhomogeneous first-order ODE which can solved at once with integrating factor (see this [post]({{ related_post.url | relative_url }}))
+
+$$
+e^{\int k_2\mathrm{d}t}=e^{k_2t}
+$$
+
+which produces
+
+$$
+\begin{align*}
+\frac{\mathrm{d}B(t)}{\mathrm{d}t}e^{k_2t}+k_2B(t)e^{k_2t}&=A_0e^{-k_1t}e^{k_2t}\\
+\frac{\mathrm{d}}{\mathrm{d}t}(B(t)e^{k_2t})&=A_0e^{(k_2-k_1)t}\\
+B(t)e^{k_2t}&=\int A_0\,e^{(k_2-k_1)t}\mathrm{d}t+K'\\
+B(t)&=\frac{A_0}{k_2-k_1}\frac{e^{(k_2-k_1)t}}{e^{k_2t}}+\frac{K}{e^{k_2t}}\\
+&=\frac{A_0}{k_2-k_1}e^{-k_1t}+Ke^{-k_2t}
+\end{align*}
+$$
+
+Using the initial value $B(0)=B_0$ we obtain
+
+$$
+\begin{align*}
+B_0&=\frac{A_0}{k_2-k_1}e^{-k_1\cdot 0}+Ke^{-k_2\cdot 0}\\
+\implies K&=\frac{B_0}{A_0}(k_2-k_1)
+\end{align*}
+$$
+
+Hence, the final solution is
+
+$$
+\begin{align*}
+A(t)&=A_0e^{-k_1t}\\
+B(t)&=\frac{A_0}{k_2-k_1}e^{-k_1t}+\frac{B_0}{A_0}(k_2-k_1)e^{-k_2t}\\
+\end{align*}
+$$
+
+and $C(t)$ can be obtained by solving the separable ODE directly using quadrature:
+
+$$
+\begin{align*}
+\frac{\mathrm{d}C(t)}{\mathrm{d}t}=\frac{A_0k_2}{k_2-k_1}e^{-k_1t}+\frac{B_0k_2}{A_0}(k_2-k_1)e^{-k_2t}\\
+\end{align*}
+$$
