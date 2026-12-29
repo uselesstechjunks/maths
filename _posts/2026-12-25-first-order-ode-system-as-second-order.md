@@ -48,7 +48,7 @@ $$
 where
 
 $$
-\mathbf{x}(t)=\begin{pmatrix}
+\mathbf{x}_h(t)=\begin{pmatrix}
 x_h(t)\\
 y_h(t)
 \end{pmatrix},
@@ -100,7 +100,7 @@ $$
 Connecting it with the matrix form, what we have here is essentially
 
 $$
-\ddot{x}_h(t)-\text{tr}\;(\mathbf{A})\dot{x}_h+\det(\mathbf{A})x=0
+\ddot{x}_h(t)-\text{tr}\;(\mathbf{A})\dot{x}_h+\det(\mathbf{A})x_h=0
 $$
 
 Now, since
@@ -132,23 +132,43 @@ $$
 y_h=\frac{\dot{x}_h-ax_h}{b}
 $$
 
-### The Operator View
-The system of equation can be written in the operator form as
+### Inhomogeneous Case
+When $\mathbf{f}(t)\neq \mathbf{0}$, following the same procedure we obtain a second-order inhomogeneous ODE for $x$
 
 $$
-\nabla_t\mathbf{x}_h=\mathbf{A}\mathbf{x}_h
+\ddot{x}(t)-\text{tr}\;(\mathbf{A})\dot{x}+\det(\mathbf{A})x=bg-df+f'
 $$
 
-Let's assume the eigendecomposition of $\mathbf{A}$ is 
+### Second-Order Linear ODE as a System of First-Order ODE
+Consider second-order linear homogeneous ODEs with constant coefficients of the form
 
 $$
-\mathbf{A}=\boldsymbol{\Sigma}^{-1}\boldsymbol{\Lambda}\boldsymbol{\Sigma}
+y''(x)+py'(x)+qy(x)=0
 $$
 
-Therefore
+Let's introduce a function
 
 $$
-
+z(x)=y'(x)
 $$
 
-### Second-Order ODE as a System of First-Order ODE
+Therefore, the equation becomes
+
+$$
+z'(x)+pz(x)+qy(x)=0
+$$
+
+Combining these two, we obtain the triangular system
+
+$$
+\begin{pmatrix}
+y'(x)\\
+z'(x)
+\end{pmatrix}=\begin{pmatrix}
+0 & 1\\
+q & p
+\end{pmatrix}\begin{pmatrix}
+y(x)\\
+z(x)
+\end{pmatrix}
+$$
