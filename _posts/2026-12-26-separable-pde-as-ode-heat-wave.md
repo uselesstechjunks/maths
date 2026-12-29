@@ -7,14 +7,10 @@ tags:
   - ordinary differential equations
   - partial differential equations
 ---
-{% assign related_post = site.posts | where: "slug", "first-order-ode" | first %}
-
-This is the introduction to my article. It will appear in the homepage listing. Here is a sample [link]({{ related_post.url | relative_url }})
-
 Typically PDEs are harder to solve than ODEs. However, some PDEs are actually ODEs in disguise.
 
 ### Heat and Wave Equation
-These two equations concern a function $A(x,t)$ of two variables, $t$ being time and $x$ being 1D space.
+These two equations concern themselves with functions of form $A(x,t)$ of two variables, $t$ being time and $x$ being 1D space.
 
 The heat equation is first-order in time and second-order in space.
 
@@ -32,13 +28,16 @@ $$
 
 Typical problems involving these two equations involves boundary-value conditions for $x$ and initial-value conditions on $t$.
 
-For 3D spatial dimension, these are also written in the vector notation
+For 3D spatial dimension, these can be written in the vector notation, e.g.,
 
 $$
-A_{tt}=c^2\;\nabla_\mathbf{x}^2A
+\begin{align*}
+A_t&=\kappa\;\nabla_\mathbf{x}^2A\\
+A_{tt}&=c^2\;\nabla_\mathbf{x}^2A
+\end{align*}
 $$
 
-where $\nabla_\mathbf{x}^2$ is the Laplacian operator. In 3D (e.g., $(x,y,z)\in\mathbb{R}^3$) space, this equals
+where $\nabla_\mathbf{x}^2$ is the Laplacian. In 3D (e.g., $\mathbf{x}=(x,y,z)^T\in\mathbb{R}^3$), this represents
 
 $$
 \nabla_\mathbf{x}^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}
@@ -51,7 +50,7 @@ $$
 A(x,t)=f(x)g(t)
 $$
 
-(I am not yet convinced whether this reduces the function-classes that can be modeled via this approach).
+(I am not yet convinced whether this reduces the function-classes that can be modeled via this approach. Once I figure out, this would be a follow up post).
 
 Differentiating, we obtain
 
