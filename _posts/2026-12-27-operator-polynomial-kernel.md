@@ -75,5 +75,43 @@ p(\lambda)=a\lambda^2+b\lambda+c
 $$
 
 ### Finding the Kernel of an Operator Polynomial
+To remind of the theory here, let's consider the linear operator on finite dimensional Euclidean vector spaces onto itself (so that it is square)
+
+$$
+L:\mathbb{R}^n\to\mathbb{R}^n
+$$
+
+Since this is finite dimensional, there is a matrix for this operator such that
+
+$$
+L\mathbf{x}=\mathbf{A}\mathbf{x},\quad \mathbf{x}\in\mathbb{R}^n
+$$
+
+Let's assume that this matrix diagonalises as 
+
+$$
+\mathbf{A}=\boldsymbol{\Phi}\boldsymbol{\Lambda}\boldsymbol{\Phi}^{-1}
+$$
+
+Therefore, if we write the solution vector $\mathbf{x}$ of the equation
+
+$$
+\mathbf{A}\mathbf{x}=\mathbf{0}
+$$
+
+using eigenbasis as
+
+$$
+\mathbf{x}=\sum_{i=1}^n c_i\boldsymbol{\psi}_i
+$$
+
+we obtain
+
+$$
+\begin{align*}
+\mathbf{A}\sum_{i=1}^n c_i\boldsymbol{\psi}_i=\sum_{i=1}^n \mathbf{A}(c_i\boldsymbol{\psi}_i)=\sum_{i=1}^n c_i\mathbf{A}\boldsymbol{\psi}_i&=\mathbf{0}\\
+\implies \sum_{i=1}^n c_i\lambda_i\boldsymbol{\psi}_i&=\mathbf{0}\\
+\end{align*}
+$$
 
 ### Recipe for Solving Linear Polynomial ODEs
