@@ -166,7 +166,7 @@ y'(x)\\
 z'(x)
 \end{pmatrix}=\begin{pmatrix}
 0 & 1\\
-q & p
+-q & -p
 \end{pmatrix}\begin{pmatrix}
 y(x)\\
 z(x)
@@ -180,12 +180,14 @@ For computing eigenvalues from the matrix we consider
 $$
 \det\begin{pmatrix}
 -\lambda & 1\\
-q & p-\lambda
+-q & -p-\lambda
 \end{pmatrix}=0
 $$
 
 which produces
 
 $$
-\lambda^2-p\lambda-q=0
+\lambda^2+p\lambda+q=0
 $$
+
+This is identical with the characteristic equation we obtain from the second-order ODE using $y(x)=e^{\lambda x}$ as ansatz.
