@@ -19,22 +19,22 @@ The core thesis revolves around the following key takeaways:
 - Solving homogeneous operator polynomial equations involves identifying the kernel.
 - The kernel is found by finding the eigenfunctions corresponding to null eigenvalues.
 - Constant coefficient homogeneous linear polynomials give away those null-eigenvalues readily.
-- This insight provides a recipe for solving linear polynomial ODEs using diagonalisation.
+- This insight provides a recipe for creating linear polynomial ODEs solvable by quadrature.
 
 ### Operator Polynomial as Linear Operators
-Let $L$ be a linear operator
+Let $L$ be a linear operator which maps a function space onto itself 
 
 $$
-L(\alpha f+\beta g)=\alpha Lf+\beta Lg,\quad \alpha,\beta\in\mathbb{C}
+L(\alpha f+\beta g)=\alpha Lf+\beta Lg,\quad \alpha,\beta\in\mathbb{C},f,g\in\mathscr{F}, L:\mathscr{F}\to\mathscr{F}
 $$
 
-Consider a polynomial $T$ in $L$, e.g., 
+Consider a polynomial $T$ in $L$, e.g., a second-degree polynomial
 
 $$
-T=p(L)=aL^2+bL+c
+T=p(L)=aL^2+bL+c,\quad a\neq 0
 $$
 
-We note that $T=p(L)$ is a linear operator itself:
+We note that $T=p(L)$ is a linear operator itself, since
 
 $$
 \begin{align*}
@@ -49,13 +49,14 @@ T(\alpha f+\beta g)&=p(L)(\alpha f+\beta g)\\
 $$
 
 ### Eigenvalues of Operator Polynomial Equations
+#### Eigenfunctions of base operator are also eigenfunctions of the polynomial
 Consider the eigenvalue equation of the base operator
 
 $$
 L\psi=\lambda\psi
 $$
 
-We note that $\psi$ is also an eigenfunction of $T$. Using the second order example above, we obtain the following:
+We note that $\psi$ is also an eigenfunction of $T$. Using the second-degree polynomial example above, we obtain:
 
 $$
 \begin{align*}
@@ -68,7 +69,7 @@ T\psi&=p(L)\psi\\
 \end{align*}
 $$
 
-This indicates that the operator polynomial has the same eigenfunctions with eigenvalues
+This indicates that the operator polynomial has the same eigenfunctions $\psi$ with eigenvalues
 
 $$
 p(\lambda)=a\lambda^2+b\lambda+c
@@ -76,32 +77,59 @@ $$
 
 Therefore, the base operator and the polynomial share the eigenfunctions, not the eigenvalues.
 
-### Finding the Kernel of an Operator Polynomial
-To remind of the theory here, let's consider the linear operator on finite dimensional Euclidean vector spaces onto itself (so that it is square)
+#### The converse is not true: A counterexample
+It is not true that the eigenfunctions of the operator polynomial $T=p(L)$ is an eigenfunction of the base operator $L$.
+
+Consider the ODE
 
 $$
-L:\mathbb{R}^n\to\mathbb{R}^n
+y''=\lambda y
 $$
 
-Since this is finite dimensional, there is a matrix for this operator such that
+which is a polynomial in $D$
 
 $$
-L\mathbf{x}=\mathbf{A}\mathbf{x},\quad \mathbf{x}\in\mathbb{R}^n
+p(D)=(D^2-\lambda)
 $$
 
-Let's assume that this matrix diagonalises as 
+$\psi(x)=\sin x$ is an eigenfunction of $p(D)$
+
+$$
+(D^2-\lambda)\sin x=\frac{\mathrm{d}^2}{\mathrm{d}x^2}\sin x-\lambda \sin x=\frac{\mathrm{d}}{\mathrm{d}x}\cos x-\lambda\sin x=-(1+\lambda)\sin x
+$$
+
+However, $\sin x$ is not an eigenfunction of $D$
+
+$$
+D\sin x=\cos x
+$$
+
+### Looking for Zero Eigenvalues for the Kernel
+Let's consider the linear operator on finite dimensional Euclidean spaces onto itself
+
+$$
+L:\mathbb{R}^n\to\mathbb{R}^n,\quad L\in \left(\mathbb{R}^n\right)^{\mathbb{R}^n}
+$$
+
+Since this is finite dimensional and maps onto itself, there is a square matrix for this operator such that
+
+$$
+L\mathbf{x}=\mathbf{A}\mathbf{x},\quad \mathbf{x}\in\mathbb{R}^n,\mathbf{A}\in\mathbb{R}^{n\times n}
+$$
+
+Let's assume that $\mathbf{A}$ diagonalises as 
 
 $$
 \mathbf{A}=\boldsymbol{\Phi}\boldsymbol{\Lambda}\boldsymbol{\Phi}^{-1}
 $$
 
-Therefore, every eigenvector that correspond to $\lambda=0$ solves it
+This implies, every eigenvector that correspond to $\lambda=0$ solves it
 
 $$
 \mathbf{A}\boldsymbol{\psi}_0=0\cdot\boldsymbol{\psi}_0=\mathbf{0}
 $$
 
-Therefore, the kernel of the operator $L$ is spanned by the eigenvectors corresponding to zero-eigenvalues.
+Therefore, the kernel of the operator $L$ is spanned by the eigenvectors of $\mathbf{A}$ corresponding to zero-eigenvalues.
 
 $$
 \ker(L)=\{\boldsymbol{\psi}_0\,\mid\,\mathbf{A}\boldsymbol{\psi}_0=0\cdot\boldsymbol{\psi}_0\}
@@ -113,13 +141,15 @@ $$
 Ty=0
 $$
 
-the solution space is the kernel of the operator $T$ which consists of eigenfunctions corresponding to null eigenvalues. Therefore, we obtain the characteristic equation which is nothing but asking to make the eigenvalue of the operator zero
+the solution space is the kernel of the operator $T$ which consists of eigenfunctions corresponding to null eigenvalues. 
+
+We note that the characteristic equation we consider is asking us to make the eigenvalue of the $T$ zero
 
 $$
 p(\lambda)=a\lambda^2+b\lambda+c=0
 $$
 
-Therefore, every root $\lambda_i$ of this characteristic polynomial that makes $p(\lambda_i)=0$ correspond to an independent solution of the homogeneous equation.
+Therefore, every root $\lambda_i$ of this characteristic polynomial that makes $p(\lambda_i)=0$ correspond to a solution of the homogeneous equation.
 
 I want to highlight that 
 
@@ -127,12 +157,61 @@ I want to highlight that
 - $\lambda$ is the eigenvalue of the base operator equation $L\psi=\lambda\psi$.
 - As far as the operator equation $Ty=0$ is concerned, $\lambda$ acts just as a parameter.
 
-To emphasize that $\lambda$ is indeed a parameter, we can write $\psi$ as a function of $\lambda$ (every eigenfunction depends on its corresponding eigenvalue).
+To emphasize that $\lambda$ is indeed a parameter, we can write $\psi$ as a function of $\lambda$ (every eigenfunction depends on its corresponding eigenvalue). Once we find the acceptable values for this parameter, it helps pin down the necessary eigenfunctions for $T$ which spans the null-space.
 
-Once we find this parameter, it pins down the necessary eigenfunctions for $T$ which spans the null-space. Since these eigenfunctions are linearly independent, we apply the superposition principle find the general expression for the null-space of operator $T$
+### Finding the Kernel of an Operator Polynomial
+We note that for constant $a,b,c\in\mathbb{C}$ with roots $\lambda=\alpha,\beta$, the characteristic polynomial can be written as
 
 $$
-Ty=0\implies y=\sum_{i=1}^n c_i\psi(\lambda_i),\qquad p(\lambda_i)=0,c_i\in\mathbb{C}
+p(\lambda)=a(\lambda-\alpha)(\lambda-\beta)=0
 $$
 
-### Recipe for Solving Linear Polynomial ODEs
+where
+
+$$
+\alpha+\beta=-b/a,\quad \alpha\beta=c/a
+$$
+
+This links back to the operator polynomial of the form
+
+$$
+T=p(L)=aL^2+bL+c=a(L-\alpha)(L-\beta)=0
+$$
+
+Since we assumed $a\neq 0$, this indicates that we should look for the space
+
+$$
+\ker{T}=\ker{(L-\alpha)(L-\beta)}
+$$
+
+#### Kernel of a Product is Direct Sum of Individual Kernels
+This is a linear algebra result which I'll state here without proving. Let's assume two linear operators $L_1,L_2$ with kernels
+
+$$
+\ker{L_1}=\{\psi_1\,\mid\,L_1\psi_1=0\}\\
+\ker{L_2}=\{\psi_2\,\mid\,L_2\psi_2=0\}
+$$
+
+We have
+
+$$
+\ker{T_1T_2}\equiv \ker{T_1}\oplus \ker{T_2}
+$$
+
+where $\oplus$ is the direct-sum (contains all linear combinations of the two spaces).
+
+#### Individual Eigenfunctions
+To look for the kernel of the individual factors, we note that this correspond to looking for eigenfunctions of $L$ with $\alpha,\beta$ as their eigenvalues.
+
+$$
+(L-\alpha)\psi=0\implies L\psi=\alpha\psi
+$$
+
+Therefore, using the parameter values $\lambda=\alpha,\beta$ in $\psi(\lambda)$, we obtain the desired eigenfunctions $\psi(\alpha)$ and $\psi(\beta)$.
+
+This reveals an issue of repeated roots (e.g., $\alpha=\beta$). In this case, we cannot rely for an eigenfunction of $L$ anymore. We must use reduction of order (discussed in this post) to design separate eigenfunctions.
+
+### Recipe for Creating Linear Polynomial ODEs
+From the discussion above, the entire solution strategy for constant coefficient operator polynomials hinges on the fact that we should be able to easily retrieve the eigenfunctions of the operator $L$.
+
+In this section, I want to highlight that this actually extends well beyond constant coefficient ODEs, since we have some freedom to choose what $L$ is.
