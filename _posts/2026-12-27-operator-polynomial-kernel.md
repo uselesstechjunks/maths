@@ -313,6 +313,14 @@ $$
 gD\psi=\lambda \psi\implies \psi=Ae^{\lambda\int\frac{\mathrm{d}x}{g}}
 $$
 
+The form suggests that if we make a substitution 
+
+$$
+t=\int\frac{\mathrm{d}x}{g}
+$$
+
+we'd recover a simpler polynomial in just $D$.
+
 The polynomial we obtain here
 
 $$
