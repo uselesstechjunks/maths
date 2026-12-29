@@ -10,7 +10,15 @@ tags:
 Typically PDEs are harder to solve than ODEs. However, some PDEs are actually ODEs in disguise.
 
 ### Heat and Wave Equation
-These two equations concern themselves with functions of form $A(x,t)$ of two variables, $t$ being time and $x$ being 1D space.
+These two equations concern themselves with functions of form $A(x,t)$ of two variables, $t$ being time and $x$ being 1D space
+
+$$
+A:(x,t)\mapsto A(x,t), \qquad 
+\begin{cases}
+t\in [0,\infty),\\ 
+x\in [0,L]
+\end{cases}
+$$
 
 The heat equation is first-order in time and second-order in space.
 
@@ -26,7 +34,7 @@ $$
 \frac{\partial^2 A(x,t)}{\partial t^2}=c^2 \frac{\partial^2 A(x,t)}{\partial x^2}
 $$
 
-Typical problems involving these two equations involves boundary-value conditions for $x$ and initial-value conditions on $t$.
+Typical problems involves boundary-value conditions for $x$ and initial-value conditions on $t$.
 
 For 3D spatial dimension, these can be written in the vector notation, e.g.,
 
@@ -50,6 +58,15 @@ $$
 A(x,t)=f(x)g(t)
 $$
 
+where 
+
+$$
+\begin{align*}
+f:[0,L]\to\mathbb{R}\\
+g:[0,\infty)\to\mathbb{R}
+\end{align*}
+$$
+
 (I am not yet convinced whether this reduces the function-classes that can be modeled via this approach. Once I figure out, this would be a follow up post).
 
 Differentiating, we obtain
@@ -71,7 +88,7 @@ $$
 Similarly
 
 $$
-\frac{\partial A(x,t)}{\partial t}=\frac{\partial f(x)}{\partial t}g(t)+f(x)\frac{\partial g(t)}{\partial t}=f(x)\frac{\mathrm{d}g(x)}{\mathrm{d}t}
+\frac{\partial A(x,t)}{\partial t}=\frac{\partial f(x)}{\partial t}g(t)+f(x)\frac{\partial g(t)}{\partial t}=f(x)\frac{\mathrm{d}g(t)}{\mathrm{d}t}
 $$
 
 Considering the wave equation for the time being, we differentiate again
@@ -85,11 +102,11 @@ Therefore, we obtain
 $$
 \begin{align*}
 \frac{\partial^2 A(x,t)}{\partial t^2}&=c^2 \frac{\partial^2 A(x,t)}{\partial x^2}\\
-\implies f(x)\frac{\mathrm{d}^2g(t)}{\mathrm{d}t^2}&=c^2g(t)\frac{\mathrm{d}^2f(x)}{\mathrm{d}x^2}g(t)
+\implies f(x)\frac{\mathrm{d}^2g(t)}{\mathrm{d}t^2}&=c^2g(t)\frac{\mathrm{d}^2f(x)}{\mathrm{d}x^2}
 \end{align*}
 $$
 
-Rearranging
+If we assume that $f,g\neq 0$ in their domains, then we can rearrange this into the separable form:
 
 $$
 \begin{align*}
@@ -97,9 +114,9 @@ $$
 \end{align*}
 $$
 
-Since the left and right hand sides are functions of different independent variables, the only possible way they can be equal is if they are both equal to the same constant. Let's assume that this constant is $\lambda$. 
+Since the left and right hand sides are functions of different independent variables, they can only be equal is if they are both equal to some constant. 
 
-This produces two linear second-order ODEs with constant coefficients which can be solved using standard methods.
+Let's assume that this constant is $\lambda$. This produces two linear second-order ODEs with constant coefficients which can be solved using standard methods.
 
 $$
 \begin{align*}
