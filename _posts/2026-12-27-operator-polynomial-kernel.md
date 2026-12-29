@@ -237,9 +237,51 @@ This also reveals an issue in case of repeated roots (e.g., $\alpha=\beta$). In 
 We use reduction of order (discussed in this [post]({{ related_post.url | relative_url }}) in the context of first-order odes) to design separate eigenfunctions via composition. I still don't know why this is a reasonable choice. Once I figure it out, this would be a separate post.
 
 ### Recipe for Creating Linear Polynomial ODEs
-From the discussion above, the entire solution strategy for constant coefficient operator polynomials hinges on the fact that we should be able to easily retrieve the eigenfunctions of the operator $L$.
+From the discussion above, the entire solution strategy for constant coefficient operator polynomials hinges on the fact that we should be able to easily retrieve the eigenfunctions of the operator $L$ to be able to use those as ansatz.
 
-In this section, I want to highlight that this actually extends well beyond constant coefficient ODEs, since we have some freedom to choose what $L$ is.
+I want to highlight that this extends beyond constant coefficient ODEs, since we have some freedom to choose what $L$ is.
 
 #### Invertible First-Order Equations for Eigenfunctions
+In the context of ordinary differential equations, we know that we can solve any linear first-order ODE by quadrature. This provides us with the following choices of choosing our base operator $L$.
 
+(1) $L=D$: Here, the eigenfunctions are straightforward as it produces a separable ODE.
+
+$$
+D\psi=\lambda \psi\implies \psi=Ae^{\lambda x}
+$$
+
+The operator polynomial has the form
+
+$$
+T=p(D)=(D-\alpha)(D-\beta)=D^2-(\alpha+\beta)D+\alpha\beta
+$$
+
+(2) $L=(D+h)$: Using an integrating factor, we see that this reduces into a separable ODE similar to the first form
+
+$$
+\begin{align*}
+(D+h)\psi&=\lambda \psi\\
+e^{\int h}(D+h)\psi&=e^{\int h}\left(\lambda \psi\right)\\
+D(\psi\, e^{\int h})&=\lambda (\psi\, e^{\int h})\\
+\end{align*}
+$$
+
+which produces
+
+$$
+\psi\,e^{\int h}=Ae^{\lambda x}\implies \psi=Ae^{\lambda x}e^{-\int h}
+$$
+
+We note that this is equivalent to diagonalisation of the operator $D+h$. The following side-by-side comparison makes it apparent:
+
+$$
+\begin{align*}
+\mathbf{A}\mathbf{x}=\mathbf{b}&\quad&(D+h)y=f\\
+\boldsymbol{\Phi}\boldsymbol{\Lambda}\boldsymbol{\Phi}^{-1}\mathbf{x}=\mathbf{b}&\quad&e^{-\int h}D\,e^{\int h}y=f\\
+\mathbf{x}=\boldsymbol{\Phi}\boldsymbol{\Lambda}^{-1}\boldsymbol{\Phi}^{-1}\mathbf{b}&\quad& y=e^{\int h}D^{-1}e^{\int h}f
+\end{align*}
+$$
+
+(3) $L=gD$
+
+(4) $L=(gD+h)$
