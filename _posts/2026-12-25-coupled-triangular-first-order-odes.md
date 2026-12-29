@@ -46,6 +46,25 @@ $$
 \dot{\mathbf{x}}(t)=\mathbf{A}\mathbf{x}(t)+\mathbf{f}(t)
 $$
 
+where
+
+$$
+\mathbf{x}(t)=\begin{pmatrix}
+x(t)\\
+y(t)
+\end{pmatrix},
+\quad
+\mathbf{A}=\begin{pmatrix}
+a & b\\
+c & d
+\end{pmatrix},
+\quad
+\mathbf{f}(t)=\begin{pmatrix}
+f(t)\\
+g(t)
+\end{pmatrix},
+$$
+
 ### Triangular Systems
 In this post, I'll consider the triangular case (i.e., the matrix $\mathbf{A}$ is triangular). This typically happens in systems such as
 
