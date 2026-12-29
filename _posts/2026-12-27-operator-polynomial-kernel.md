@@ -282,6 +282,61 @@ $$
 \end{align*}
 $$
 
-(3) $L=gD$
+We note that diagonalisation means making the ODE separable.
 
-(4) $L=(gD+h)$
+The polynomials we obtain are of the form
+
+$$
+T=p(D+h)=(D+h-\alpha)(D+h-\beta)
+$$
+
+with terms involving $y$ having non constant coefficients. We must note that the operator is not commutative
+
+$$
+D(D+h)\neq (D+h)D
+$$
+
+and therefore, the expansion for the above must be done with care.
+
+Some examples:
+
+$$
+\begin{align*}
+y''-2xy'+(x^2-1)y&=0\\
+y''+(1-x^2)y&=0
+\end{align*}
+$$
+
+(3) $L=gD$: Assuming $g(x)\neq 0$ in the domain, this is already diagonalised, and the eigenfunction can be retrieved as
+
+$$
+gD\psi=\lambda \psi\implies \psi=Ae^{\lambda\int\frac{\mathrm{d}x}{g}}
+$$
+
+The polynomial we obtain here
+
+$$
+\begin{align*}
+T=p(gD)&=(gD-\alpha)(gD-\beta)\\
+&=gD(gD-\beta)-\alpha (gD-\beta)\\
+&=g(g'D+gD^2-\beta D)-\alpha gD+\alpha\beta\\
+&=gD^2-(\alpha+\beta-g')gD+\alpha\beta
+\end{align*}
+$$
+
+Euler equation is a prime example with $g=x$. Some other examples are, with appropriate domains
+
+$$
+\begin{align*}
+x^4y''+2x^3y'+y&=0\\
+(1+x^2)^2y''+(1+x^2)(2x+3)y'+2y&=0\\
+\sin^2\x\,y''+\sin x\cos x\,y'-y&=0\\
+(1-x^2)y''-xy'+n^2y&=0
+\end{align*}
+$$
+
+(4) $L=(gD+h)$: The process here is a combination of (2) and (3). An example of this type
+
+$$
+x^2y''+2x(x-1)y'+(x^2-2x+2)y=0
+$$
