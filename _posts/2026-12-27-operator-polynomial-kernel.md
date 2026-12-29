@@ -74,6 +74,8 @@ $$
 p(\lambda)=a\lambda^2+b\lambda+c
 $$
 
+Therefore, the base operator and the polynomial share the eigenfunctions, not the eigenvalues.
+
 ### Finding the Kernel of an Operator Polynomial
 To remind of the theory here, let's consider the linear operator on finite dimensional Euclidean vector spaces onto itself (so that it is square)
 
@@ -93,25 +95,44 @@ $$
 \mathbf{A}=\boldsymbol{\Phi}\boldsymbol{\Lambda}\boldsymbol{\Phi}^{-1}
 $$
 
-Therefore, if we write the solution vector $\mathbf{x}$ of the equation
+Therefore, every eigenvector that correspond to $\lambda=0$ solves it
 
 $$
-\mathbf{A}\mathbf{x}=\mathbf{0}
+\mathbf{A}\boldsymbol{\psi}_0=0\cdot\boldsymbol{\psi}_0=\mathbf{0}
 $$
 
-using eigenbasis as
+Therefore, the kernel of the operator $L$ is spanned by the eigenvectors corresponding to zero-eigenvalues.
 
 $$
-\mathbf{x}=\sum_{i=1}^n c_i\boldsymbol{\psi}_i
+\ker(L)=\{\boldsymbol{\psi}_0\,\mid\,\mathbf{A}\boldsymbol{\psi}_0=0\cdot\boldsymbol{\psi}_0\}
 $$
 
-we obtain
+Now, going back to the operator polynomial equation, this indicates that for the homogeneous operator polynomial equation of the form
 
 $$
-\begin{align*}
-\mathbf{A}\sum_{i=1}^n c_i\boldsymbol{\psi}_i=\sum_{i=1}^n \mathbf{A}(c_i\boldsymbol{\psi}_i)=\sum_{i=1}^n c_i\mathbf{A}\boldsymbol{\psi}_i&=\mathbf{0}\\
-\implies \sum_{i=1}^n c_i\lambda_i\boldsymbol{\psi}_i&=\mathbf{0}\\
-\end{align*}
+Ty=0
+$$
+
+the solution space is the kernel of the operator $T$ which consists of eigenfunctions corresponding to null eigenvalues. Therefore, we obtain the characteristic equation which is nothing but asking to make the eigenvalue of the operator zero
+
+$$
+p(\lambda)=a\lambda^2+b\lambda+c=0
+$$
+
+Therefore, every root $\lambda_i$ of this characteristic polynomial that makes $p(\lambda_i)=0$ correspond to an independent solution of the homogeneous equation.
+
+I want to highlight that 
+
+- $\lambda$ is not the eigenvalue for $T$, $p(\lambda)$ is.
+- $\lambda$ is the eigenvalue of the base operator equation $L\psi=\lambda\psi$.
+- As far as the operator equation $Ty=0$ is concerned, $\lambda$ acts just as a parameter.
+
+To emphasize that $\lambda$ is indeed a parameter, we can write $\psi$ as a function of $\lambda$ (every eigenfunction depends on its corresponding eigenvalue).
+
+Once we find this parameter, it pins down the necessary eigenfunctions for $T$ which spans the null-space. Since these eigenfunctions are linearly independent, we apply the superposition principle find the general expression for the null-space of operator $T$
+
+$$
+Ty=0\implies y=\sum_{i=1}^n c_i\psi(\lambda_i),\qquad p(\lambda_i)=0,c_i\in\mathbb{C}
 $$
 
 ### Recipe for Solving Linear Polynomial ODEs
