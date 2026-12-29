@@ -172,8 +172,8 @@ To emphasize that $\lambda$ is indeed a parameter, we write $\psi$ with a subscr
 
 $$
 \begin{align*}
-T\psi_\lambda&=\lambda\psi_\lambda\\
-T\psi_0&=0\cdot \lambda\psi_0
+T\psi_\lambda&=p(\lambda)\,\psi_\lambda\\
+T\psi_0&=0\,\psi_0
 \end{align*}
 $$
 
@@ -205,19 +205,32 @@ $$
 $$
 
 #### Kernel of a Product is Direct Sum of Individual Kernels
-This is a linear algebra result which I state here without proving. Let's assume two linear operators $L_1,L_2$ with kernels
+This is a linear algebra result which I state here without proving. Let's assume two linear operators $L-\alpha,L-\beta$ with kernels
 
 $$
 \begin{align*}
-\ker{L_1}&=\{\psi_1\,\mid\,L_1\psi_1=0\}\\
-\ker{L_2}&=\{\psi_2\,\mid\,L_2\psi_2=0\}
+\ker{L-\alpha}&=\{\psi_1\,\mid\,(L-\alpha)\psi_1=0\}\\
+\ker{L-\beta}&=\{\psi_2\,\mid\,(L-\beta)\psi_2=0\}
 \end{align*}
 $$
 
-We have
+where $\alpha\neq\beta$. In this case we have
 
 $$
-\ker{T_1T_2}\equiv \ker{T_1}\oplus \ker{T_2}
+\ker{(L-\alpha)(L-\beta)}\equiv \ker{L-\alpha}\oplus \ker{L-\beta}
+$$
+
+##### Proof outline (placeholder)
+Forward direction:
+
+$$
+y\in\ker{(L-\alpha)(L-\beta)}\implies y\in (\ker{L-\alpha}\oplus \ker{L-\beta})
+$$
+
+Reverse direction:
+
+$$
+y\in (\ker{L-\alpha}\oplus \ker{L-\beta})\implies y\in\ker{(L-\alpha)(L-\beta)}
 $$
 
 where $\oplus$ is the direct-sum (contains all linear combinations of the two spaces).
@@ -233,8 +246,12 @@ Therefore, using the parameter values $\lambda=\alpha,\beta$ in $\psi_\lambda$, 
 
 This also reveals an issue in case of repeated roots (e.g., $\alpha=\beta$). In this case, we can only recover one eigenfunction from the null-space using the eigenfunctions of $L$. 
 
+#### Reduction of Order
 {% assign related_post = site.posts | where: "slug", "comments-first-order-ode" | first %}
-We use reduction of order (discussed in this [post]({{ related_post.url | relative_url }}) in the context of first-order odes) to design separate eigenfunctions via composition. I still don't know why this is a reasonable choice. Once I figure it out, this would be a separate post.
+We use reduction of order (discussed in this [post]({{ related_post.url | relative_url }}) in the context of first-order odes) to design separate eigenfunctions via composition. 
+
+I still don't know why this is a reasonable choice. Once I figure it out, this would be a separate post.
+
 
 ### Recipe for Creating Linear Polynomial ODEs
 From the discussion above, the entire solution strategy for constant coefficient operator polynomials hinges on the fact that we should be able to easily retrieve the eigenfunctions of the operator $L$ to be able to use those as ansatz.
@@ -242,7 +259,7 @@ From the discussion above, the entire solution strategy for constant coefficient
 I want to highlight that this extends beyond constant coefficient ODEs, since we have some freedom to choose what $L$ is.
 
 #### Invertible First-Order Equations for Eigenfunctions
-In the context of ordinary differential equations, we know that we can solve any linear first-order ODE by quadrature. This provides us with the following choices of choosing our base operator $L$.
+Any linear first-order ODE is solvable by quadrature. This provides the following choices for the base operator $L$.
 
 (1) $L=D$: Here, the eigenfunctions are straightforward as it produces a separable ODE.
 
@@ -278,19 +295,19 @@ $$
 \begin{align*}
 \mathbf{A}\mathbf{x}=\mathbf{b}&\quad&(D+h)y=f\\
 \boldsymbol{\Phi}\boldsymbol{\Lambda}\boldsymbol{\Phi}^{-1}\mathbf{x}=\mathbf{b}&\quad&e^{-\int h}D\,e^{\int h}y=f\\
-\mathbf{x}=\boldsymbol{\Phi}\boldsymbol{\Lambda}^{-1}\boldsymbol{\Phi}^{-1}\mathbf{b}&\quad& y=e^{\int h}D^{-1}e^{\int h}f
+\mathbf{x}=\boldsymbol{\Phi}\boldsymbol{\Lambda}^{-1}\boldsymbol{\Phi}^{-1}\mathbf{b}&\quad& y=e^{-\int h}D^{-1}e^{\int h}f
 \end{align*}
 $$
 
-We note that diagonalisation means making the ODE separable.
+We note that diagonalisation in the context of ODEs means making it separable so that it's solvable by quadrature at once.
 
-The polynomials we obtain are of the form
+The polynomials we obtain in this case are of the form
 
 $$
 T=p(D+h)=(D+h-\alpha)(D+h-\beta)
 $$
 
-with terms involving $y$ having non constant coefficients. We must note that the operator is not commutative
+with terms involving $y$ having functions of $x$ as coefficients. We note that the operator is not commutative
 
 $$
 D(D+h)\neq (D+h)D
@@ -302,8 +319,7 @@ Some examples:
 
 $$
 \begin{align*}
-y''-2xy'+(x^2-1)y&=0\\
-y''+(1-x^2)y&=0
+y''-2xy'+(x^2-1)y&=0
 \end{align*}
 $$
 
@@ -328,11 +344,11 @@ $$
 T=p(gD)&=(gD-\alpha)(gD-\beta)\\
 &=gD(gD-\beta)-\alpha (gD-\beta)\\
 &=g(g'D+gD^2-\beta D)-\alpha gD+\alpha\beta\\
-&=gD^2-(\alpha+\beta-g')gD+\alpha\beta
+&=gD^2+g(g'-\alpha-\beta)D+\alpha\beta
 \end{align*}
 $$
 
-Euler equation is a prime example with $g=x$. Some other examples are, with appropriate domains
+Euler equation is an example with $g=x$. Some other examples, with appropriate domains, are
 
 $$
 \begin{align*}
