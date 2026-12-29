@@ -56,7 +56,7 @@ $$
 L\psi=\lambda\psi
 $$
 
-We note that $\psi$ is also an eigenfunction of $T$. Using the second-degree polynomial example above, we obtain:
+Using the second-degree polynomial example above, we note:
 
 $$
 \begin{align*}
