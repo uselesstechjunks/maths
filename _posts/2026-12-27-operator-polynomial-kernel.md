@@ -27,7 +27,7 @@ The core thesis revolves around the following key takeaways:
 For the most part, I'll keep the base linear operator $L$ abstract, except to motivate certain parts to connect it with the linear algebra view.
 
 ### Operator Polynomial as Linear Operators
-Let $L$ be a linear operator which maps a function space onto itself 
+Let $L$ be a linear operator which maps a function space into itself 
 
 $$
 L(\alpha f+\beta g)=\alpha Lf+\beta Lg,\quad \alpha,\beta\in\mathbb{C},f,g\in\mathscr{F}, L:\mathscr{F}\to\mathscr{F}
@@ -128,10 +128,10 @@ $$
 \mathbf{A}=\boldsymbol{\Phi}\boldsymbol{\Lambda}\boldsymbol{\Phi}^{-1}
 $$
 
-This implies, every eigenvector that correspond to $\lambda=0$ solves it
+This implies, every eigenvector that correspond to $\lambda$ solves it
 
 $$
-\mathbf{A}\boldsymbol{\varphi}_0=0\cdot\boldsymbol{\varphi}_0=\mathbf{0}
+\mathbf{A}\boldsymbol{\varphi}_0\cdot\boldsymbol{\varphi}_0=\mathbf{0}
 $$
 
 The kernel of the operator $L$ is spanned by the eigenvectors of $\mathbf{A}$ corresponding to zero-eigenvalues.
@@ -195,7 +195,7 @@ $$
 This links back to the operator polynomial of the form
 
 $$
-T=p(L)=aL^2+bL+c=a(L-\alpha)(L-\beta)=0
+T=p(L)=aL^2+bL+c=a(L-\alpha)(L-\beta)
 $$
 
 Since we assumed $a\neq 0$, this indicates that we should look for the space
@@ -236,22 +236,51 @@ $$
 where $\oplus$ is the direct-sum (contains all linear combinations of the two spaces).
 
 #### Individual Eigenfunctions
-To look for the kernel of the individual factors, we note that this correspond to looking for eigenfunctions of $L$ with $\alpha,\beta$ as their eigenvalues.
+To look for the kernel of the individual factors, we note that this is equivalent to looking for eigenfunctions of $L$ with $\alpha,\beta$ as eigenvalues
 
 $$
-(L-\alpha)\psi=0\implies L\psi=\alpha\psi
+(L-\alpha)\psi_\alpha=0\implies L\psi_\alpha=\alpha\psi_\alpha,\quad (L-\beta)\psi_\beta=0\implies L\psi_\beta=\beta\psi_\beta
 $$
 
-Therefore, using the parameter values $\lambda=\alpha,\beta$ in $\psi_\lambda$, we obtain the desired eigenfunctions $\psi_\alpha$ and $\psi_\beta$.
+which we obtain using the parameter values $\lambda=\alpha,\beta$ in $\psi_\lambda$.
 
-This also reveals an issue in case of repeated roots (e.g., $\alpha=\beta$). In this case, we can only recover one eigenfunction from the null-space using the eigenfunctions of $L$. 
+This reveals an issue in case of repeated roots (e.g., $\alpha=\beta$). In this case, we can only recover one eigenfunction from the null-space using the eigenfunctions of $L$.
 
 #### Reduction of Order
 {% assign related_post = site.posts | where: "slug", "comments-first-order-ode" | first %}
-We use reduction of order (discussed in this [post]({{ related_post.url | relative_url }}) in the context of first-order odes) to design separate eigenfunctions via composition. 
+We use reduction of order (discussed in this [post]({{ related_post.url | relative_url }}) in the context of first-order odes) to design separate eigenfunctions. Here I try to explain why the naming makes sense for what it actually is.
 
-I still don't know why this is a reasonable choice. Once I figure it out, this would be a separate post.
+Consider the repeated root case with desired null-space functions $\psi$ (not necessarily eigenfunctions of $T$ anymore)
 
+$$
+(L-\alpha)^2\psi=0
+$$
+
+To obtain two functions from this, we introduce an intermediate function
+
+$$
+\phi=(L-\alpha)\psi
+$$
+
+such that
+
+$$
+(L-\alpha)\phi=(L-\alpha)^2 \psi=0
+$$
+
+Therefore, solving this first, we obtain
+
+$$
+(L-\alpha)\phi=0\implies \phi=C\psi_\alpha
+$$
+
+To obtain the other function for the kernel, we use the equation from the definition
+
+$$
+(L-\alpha)\psi=C\psi_\alpha
+$$
+
+Since we reduced the second order equation for the kernel to obtain two first-order ones, the naming reduction of order fits.
 
 ### Recipe for Creating Linear Polynomial ODEs
 From the discussion above, the entire solution strategy for constant coefficient operator polynomials hinges on the fact that we should be able to easily retrieve the eigenfunctions of the operator $L$ to be able to use those as ansatz.
@@ -307,7 +336,7 @@ $$
 T=p(D+h)=(D+h-\alpha)(D+h-\beta)
 $$
 
-with terms involving $y$ having functions of $x$ as coefficients. We note that the operator is not commutative
+with terms involving $y$ and $y'$ having functions of $x$ as coefficients. We note that the operator is not commutative
 
 $$
 D(D+h)\neq (D+h)D
@@ -348,7 +377,7 @@ T=p(gD)&=(gD-\alpha)(gD-\beta)\\
 \end{align*}
 $$
 
-Euler equation is an example with $g=x$. Some other examples, with appropriate domains, are
+This form produces second-order linear equations with non-constant coefficients for $y'$ and $y''$. Euler equation is an example with $g=x$. Some other examples, with appropriate domains, are
 
 $$
 \begin{align*}
