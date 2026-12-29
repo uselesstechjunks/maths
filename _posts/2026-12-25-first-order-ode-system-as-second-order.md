@@ -56,7 +56,15 @@ $$
 y_h=\frac{\dot{x}_h-ax_h}{b}
 $$
 
-Second, assuming $x_h$ is twice differentiable, we differentiate the first equation to obtain
+Second, assuming $x_h$ is twice differentiable, (Correction: We don't need to assume that $x_h$ is twice differentiable, since $\dot{x}_h$ is a combination of differentiable functions
+
+$$
+\dot{x}_h=ax_h+by_h
+$$
+
+therefore $\dot{x}_h$ becomes automatically differentiable, therefore making $x_h$ twice differentiable).
+
+we differentiate the first equation to obtain
 
 $$
 \ddot{x}_h=a\dot{x}_h+b\dot{y}_h
