@@ -80,7 +80,7 @@ $$
 p(\lambda)=a\lambda^2+b\lambda+c
 $$
 
-Therefore, the base operator and the polynomial share the eigenfunctions, not the eigenvalues.
+The base operator and the polynomial share the eigenfunctions, not the eigenvalues.
 
 #### The converse is not true: A counterexample
 It is not true that the eigenfunctions of the operator polynomial $T=p(L)$ is an eigenfunction of the base operator $L$.
@@ -97,10 +97,10 @@ $$
 p(D)=(D^2-\lambda)
 $$
 
-$\psi(x)=\sin x$ is an eigenfunction of $p(D)$
+We note that $\psi(x)=\sin x$ is an eigenfunction of $p(D)$
 
 $$
-(D^2-\lambda)\sin x=\frac{\mathrm{d}^2}{\mathrm{d}x^2}\sin x-\lambda \sin x=\frac{\mathrm{d}}{\mathrm{d}x}\cos x-\lambda\sin x=-(1+\lambda)\sin x
+(D^2-\lambda)\,\sin x=\frac{\mathrm{d}^2}{\mathrm{d}x^2}\sin x-\lambda \sin x=\frac{\mathrm{d}}{\mathrm{d}x}\cos x-\lambda\sin x=-(1+\lambda)\sin x
 $$
 
 However, $\sin x$ is not an eigenfunction of $D$
@@ -110,7 +110,7 @@ D\sin x=\cos x
 $$
 
 ### Looking for Zero Eigenvalues for the Kernel
-Let's consider the linear operator on finite dimensional Euclidean spaces onto itself
+Let's consider the linear operator on finite dimensional Euclidean space
 
 $$
 L:\mathbb{R}^n\to\mathbb{R}^n,\quad L\in \left(\mathbb{R}^n\right)^{\mathbb{R}^n}
@@ -131,30 +131,36 @@ $$
 This implies, every eigenvector that correspond to $\lambda=0$ solves it
 
 $$
-\mathbf{A}\boldsymbol{\psi}_0=0\cdot\boldsymbol{\psi}_0=\mathbf{0}
+\mathbf{A}\boldsymbol{\varphi}_0=0\cdot\boldsymbol{\varphi}_0=\mathbf{0}
 $$
 
-Therefore, the kernel of the operator $L$ is spanned by the eigenvectors of $\mathbf{A}$ corresponding to zero-eigenvalues.
+The kernel of the operator $L$ is spanned by the eigenvectors of $\mathbf{A}$ corresponding to zero-eigenvalues.
 
 $$
-\ker(L)=\{\boldsymbol{\psi}_0\,\mid\,\mathbf{A}\boldsymbol{\psi}_0=0\cdot\boldsymbol{\psi}_0\}
+\ker(L)=\{\boldsymbol{\varphi}_0\,\mid\,\mathbf{A}\boldsymbol{\varphi}_0=0\cdot\boldsymbol{\varphi}_0\}
 $$
 
-Now, going back to the operator polynomial equation, this indicates that for the homogeneous operator polynomial equation of the form
+Now, going back to the operator polynomial equation, for the homogeneous operator polynomial equation
 
 $$
 Ty=0
 $$
 
-the solution space is the kernel of the operator $T$ which consists of eigenfunctions corresponding to null eigenvalues. 
+this indicates that the solution space is the kernel of the operator $T$ which consists of eigenfunctions $\psi_0$ corresponding to zero eigenvalues of $T$.
 
-We note that the characteristic equation we consider is asking us to make the eigenvalue of the $T$ zero
+Now, we already established that the eigenvalue expression for $T$ has the form
+
+$$
+a\lambda^2+b\lambda+c
+$$
+
+Making it 0 helps us recover to what we call the characteristic equation of the operator polynomial:
 
 $$
 p(\lambda)=a\lambda^2+b\lambda+c=0
 $$
 
-Therefore, every root $\lambda_i$ of this characteristic polynomial that makes $p(\lambda_i)=0$ correspond to a solution of the homogeneous equation.
+Therefore, every root $\lambda_i$ of this characteristic polynomial that makes $p(\lambda_i)=0$ correspond to an eigenfunction which spans the kernel of the operator $T$, and therefore, forms the solution space of the homogeneous equation.
 
 I want to highlight that 
 
@@ -162,10 +168,19 @@ I want to highlight that
 - $\lambda$ is the eigenvalue of the base operator equation $L\psi=\lambda\psi$.
 - As far as the operator equation $Ty=0$ is concerned, $\lambda$ acts just as a parameter.
 
-To emphasize that $\lambda$ is indeed a parameter, we can write $\psi$ as a function of $\lambda$ (every eigenfunction depends on its corresponding eigenvalue). Once we find the acceptable values for this parameter, it helps pin down the necessary eigenfunctions for $T$ which spans the null-space.
+To emphasize that $\lambda$ is indeed a parameter, we write $\psi$ with a subscript $\lambda$ (every eigenfunction depends on its corresponding eigenvalue).
+
+$$
+\begin{align*}
+T\psi_\lambda&=\lambda\psi_\lambda\\
+T\psi_0&=0\cdot \lambda\psi_0
+\end{align*}
+$$
+
+Once we find the acceptable values for this parameter, it helps pin down the necessary eigenfunctions for $T$ which spans the null-space.
 
 ### Finding the Kernel of an Operator Polynomial
-We note that for constant $a,b,c\in\mathbb{C}$ with roots $\lambda=\alpha,\beta$, the characteristic polynomial can be written as
+We note that for constant $a,b,c\in\mathbb{C}$ with roots $\alpha,\beta$, the characteristic polynomial can be written as
 
 $$
 p(\lambda)=a(\lambda-\alpha)(\lambda-\beta)=0
@@ -190,11 +205,13 @@ $$
 $$
 
 #### Kernel of a Product is Direct Sum of Individual Kernels
-This is a linear algebra result which I'll state here without proving. Let's assume two linear operators $L_1,L_2$ with kernels
+This is a linear algebra result which I state here without proving. Let's assume two linear operators $L_1,L_2$ with kernels
 
 $$
-\ker{L_1}=\{\psi_1\,\mid\,L_1\psi_1=0\}\\
-\ker{L_2}=\{\psi_2\,\mid\,L_2\psi_2=0\}
+\begin{align*}
+\ker{L_1}&=\{\psi_1\,\mid\,L_1\psi_1=0\}\\
+\ker{L_2}&=\{\psi_2\,\mid\,L_2\psi_2=0\}
+\end{align*}
 $$
 
 We have
@@ -212,11 +229,17 @@ $$
 (L-\alpha)\psi=0\implies L\psi=\alpha\psi
 $$
 
-Therefore, using the parameter values $\lambda=\alpha,\beta$ in $\psi(\lambda)$, we obtain the desired eigenfunctions $\psi(\alpha)$ and $\psi(\beta)$.
+Therefore, using the parameter values $\lambda=\alpha,\beta$ in $\psi_\lambda$, we obtain the desired eigenfunctions $\psi_\alpha$ and $\psi_\beta$.
 
-This reveals an issue of repeated roots (e.g., $\alpha=\beta$). In this case, we cannot rely for an eigenfunction of $L$ anymore. We must use reduction of order (discussed in this post) to design separate eigenfunctions.
+This also reveals an issue in case of repeated roots (e.g., $\alpha=\beta$). In this case, we can only recover one eigenfunction from the null-space using the eigenfunctions of $L$. 
+
+{% assign related_post = site.posts | where: "slug", "comments-first-order-ode" | first %}
+We use reduction of order (discussed in this [post]({{ related_post.url | relative_url }}) in the context of first-order odes) to design separate eigenfunctions via composition. I still don't know why this is a reasonable choice. Once I figure it out, this would be a separate post.
 
 ### Recipe for Creating Linear Polynomial ODEs
 From the discussion above, the entire solution strategy for constant coefficient operator polynomials hinges on the fact that we should be able to easily retrieve the eigenfunctions of the operator $L$.
 
 In this section, I want to highlight that this actually extends well beyond constant coefficient ODEs, since we have some freedom to choose what $L$ is.
+
+#### Invertible First-Order Equations for Eigenfunctions
+
