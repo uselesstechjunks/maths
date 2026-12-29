@@ -48,6 +48,11 @@ $$
 where
 
 $$
+\mathbf{x}(t)=\begin{pmatrix}
+x_h(t)\\
+y_h(t)
+\end{pmatrix},
+\qquad
 \mathbf{A}=\begin{pmatrix}
 a & b\\
 c & d
@@ -120,6 +125,12 @@ $$
 $$
 
 Therefore, the solutions are entirely determined by whether the matrix $\mathbf{A}$ has real-distinct, repeated, or complex eigenvalues.
+
+Once we obtain $x_h$, we can obtain $y_h$ using the formula
+
+$$
+y_h=\frac{\dot{x}_h-ax_h}{b}
+$$
 
 ### The Operator View
 The system of equation can be written in the operator form as
