@@ -152,13 +152,13 @@ $$
 z(x)=y'(x)
 $$
 
-Therefore, the equation becomes
+which converts the given second-order ODE into a first-order ODE
 
 $$
 z'(x)+pz(x)+qy(x)=0
 $$
 
-Combining these two, we obtain the triangular system
+Combining these two, we obtain the coupled system
 
 $$
 \begin{pmatrix}
@@ -171,4 +171,21 @@ q & p
 y(x)\\
 z(x)
 \end{pmatrix}
+$$
+
+To convince ourselves that tracing the methods outlined above would reproduce the original second-order ODE again, we can just check for the eigenvalues of the matrix here.
+
+For computing eigenvalues from the matrix we consider
+
+$$
+\det\begin{pmatrix}
+-\lambda & 1\\
+q & p-\lambda
+\end{pmatrix}=0
+$$
+
+which produces
+
+$$
+\lambda^2-p\lambda-q=0
 $$
