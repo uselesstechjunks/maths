@@ -318,7 +318,7 @@ $$
 \psi\,e^{\int h}=Ae^{\lambda x}\implies \psi=Ae^{\lambda x}e^{-\int h}
 $$
 
-We note that this is equivalent to diagonalisation of the operator $D+h$. The following side-by-side comparison makes it apparent:
+We note that this is similar to diagonalisation of the operator $D+h$. The following side-by-side comparison makes it apparent:
 
 $$
 \begin{align*}
@@ -328,7 +328,7 @@ $$
 \end{align*}
 $$
 
-We note that diagonalisation in the context of ODEs means making it separable so that it's solvable by quadrature at once.
+We note that diagonalisation in the context of ODEs means making it separable so that it's solvable by quadrature at once. It is technically not diagonalisation as the operator $D^{-1}$ produces a class of solutions, not a unique one. To obtain unique solutions for ODEs, we need to provide conditions in the form of IVP or BVP. On the other hand, for IVP, it does have a unique solution directly via the operator method once we convert this into an integral equation using Volterra operator. Volterra operator doesn't have any eigenfunctions corresponding to zero eigenvalues (and therefore, its kernel is empty). This makes it invertible. I'll expand on this connection in other posts about integral equations.
 
 The polynomials we obtain in this case are of the form
 
