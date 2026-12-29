@@ -330,7 +330,7 @@ $$
 \begin{align*}
 x^4y''+2x^3y'+y&=0\\
 (1+x^2)^2y''+(1+x^2)(2x+3)y'+2y&=0\\
-\sin^2\x\,y''+\sin x\cos x\,y'-y&=0\\
+\sin^2\,x\,y''+\sin x\cos x\,y'-y&=0\\
 (1-x^2)y''-xy'+n^2y&=0
 \end{align*}
 $$
