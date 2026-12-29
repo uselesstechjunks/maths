@@ -8,18 +8,23 @@ tags:
   - linear operators
 ---
 {% assign related_post = site.posts | where: "slug", "operators-first-order-ode" | first %}
-In a [previous post]({{ related_post.url | relative_url }}), I explored the operator view for first-order linear ODEs. 
+In a [previous post]({{ related_post.url | relative_url }}), I explored the operator view for first-order linear ODEs. In this post, I expand upon this operator view for general operator polynomials $p(L)$ with some base linear operator $L$. This should help me connect the dots with the linear algebra inspired view of operator polynomial equations, such as second-order ODEs. 
 
-In this post, I expand upon an insight to help me connect this with the linear algebra inspired view of the theory.
+{% assign related_post = site.posts | where: "slug", "euler-equations-ode" | first %}
+The primary motivation is to understand what makes constant coefficient second-order ODEs methods work, and what makes us to extend similar techniques to solve special forms of linear second-order equations beyond constant coefficient (e.g., a generalisation of [Euler equations]({{ related_post.url | relative_url }})).
+
+The secondary motivation is to clarify to myself once and for all the underlying principles in a framework which I hope would generalise to a broader family of operator equations.
 
 The core thesis revolves around the following key takeaways:
 
-- Operator polynomials themselves are linear operators, provided that the base operator is linear.
-- Operator polynomials share the eigenfunctions with the base operator, with the characteristic polynomial as the eigenvalues.
+- Operator polynomials are linear operators.
+- Eigenfunctions of base operator are eigenfunctions of the operator polynomial, with the characteristic polynomial as an expression for its eigenvalue.
 - Solving homogeneous operator polynomial equations involves identifying the kernel.
-- The kernel is found by finding the eigenfunctions corresponding to null eigenvalues.
-- Constant coefficient homogeneous linear polynomials give away those null-eigenvalues readily.
-- This insight provides a recipe for creating linear polynomial ODEs solvable by quadrature.
+- The kernel for linear operators is found by finding the eigenfunctions corresponding to zero eigenvalues.
+- Constant coefficient homogeneous linear operator polynomials give away the kernel via direct sum of eigenfunctions.
+- We can create a recipe for generating such linear polynomial ODEs solvable by quadrature.
+
+For the most part, I'll keep the base linear operator $L$ abstract, except to motivate certain parts to connect it with the linear algebra view.
 
 ### Operator Polynomial as Linear Operators
 Let $L$ be a linear operator which maps a function space onto itself 
