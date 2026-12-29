@@ -10,7 +10,7 @@ tags:
 
 I discussed the triangular system of coupled ODEs in a [previous post]({{ related_post.url | relative_url }}) which is solvable using standard first-order ODE techniques.
 
-Here I discuss the more general case where the system is not triangular. This results into a second-order linear ODE. The system under consideration is
+Here I discuss the more general case where the system is not triangular. This results in a second-order linear ODE. The system under consideration is
 
 $$
 \begin{align*}
@@ -21,68 +21,31 @@ $$
 
 where $a,b,c,d\in\mathbb{R}$ are constants and $f,g$ are given forcing functions.
 
-### Solving System via Elimination
-We convert this into a second-order ODE in just $x(t)$ by eliminating $y(t)$ terms.
-
-First, we obtain an expression for $y(t)$ from the first equation as
-
-$$
-y=\frac{\dot{x}-ax-f}{b}
-$$
-
-Second, assuming $f$ is a differentiable function, we differentiate the first equation to obtain
-
-$$
-\ddot{x}=a\dot{x}+b\dot{y}+\dot{f}
-$$
-
-where we can replace the $\dot{y}$ term from the second equation:
-
-$$
-\begin{align*}
-\ddot{x}&=a\dot{x}+b\dot{y}+\dot{f}\\
-&=a\dot{x}+b\left(cx+dy+g\right)+\dot{f}
-\end{align*}
-$$
-
-Now, we can get rid of the term containing $y$ using the first result to obtian
-
-$$
-\begin{align*}
-\ddot{x}&=a\dot{x}+bcx+bd\left(\frac{\dot{x}-ax-f}{b}\right)+bg+\dot{f}\\
-&=a\dot{x}+bcx+d\dot{x}-adx-df+bg+\dot{f}
-\end{align*}
-$$
-
-which produces, rearranging
-
-$$
-\ddot{x}-(a+d)\dot{x}+(ad-bc)x=bg-df+\dot{f}
-$$
-
-Now, let's consider the matrix form of the system
+### Solving Homogeneous System via Elimination
+We consider the reduced homogeneous system where $f=g=0$. This can be written in the matrix form as
 
 $$
 \begin{pmatrix}
-\dot{x} \\
-\dot{y}
+\dot{x}_h \\
+\dot{y}_h
 \end{pmatrix}=
 \begin{pmatrix}
 a & b\\
 c & d
 \end{pmatrix}
 \begin{pmatrix}
-x\\
-y
-\end{pmatrix}
-+
-\begin{pmatrix}
-f\\
-g
+x_h\\
+y_h
 \end{pmatrix}
 $$
 
-We denote
+or equivalently
+
+$$
+\dot{\mathbf{x}}_h(t)=\mathbf{A}\mathbf{x}_h(t)
+$$
+
+where
 
 $$
 \mathbf{A}=\begin{pmatrix}
@@ -91,16 +54,90 @@ c & d
 \end{pmatrix}
 $$
 
-So, what we have here is an inhomogeneous equation of the form
+We convert this into a second-order homogeneous ODE in just $x_h(t)$ by eliminating $y_h(t)$ terms.
+
+First, we obtain an expression for $y_h(t)$ from the first equation as
 
 $$
-\ddot{x}(t)-\text{tr}\;(\mathbf{A})\dot{x}+\det(\mathbf{A})x=r
+y_h=\frac{\dot{x}_h-ax_h}{b}
 $$
 
-where 
+Second, assuming $x_h$ is twice differentiable, we differentiate the first equation to obtain
 
 $$
-r(t)=bg(t)-df(t)+\dot{f}(t)
+\ddot{x}_h=a\dot{x}_h+b\dot{y}_h
+$$
+
+where we can replace the $\dot{y}_h$ term from the second equation:
+
+$$
+\begin{align*}
+\ddot{x}_h&=a\dot{x}_h+b\dot{y}_h\\
+&=a\dot{x}_h+b\left(cx_h+dy_h\right)
+\end{align*}
+$$
+
+Now, we can get rid of the term containing $y_h$ using the first result to obtain
+
+$$
+\begin{align*}
+\ddot{x}_h&=a\dot{x}_h+bcx_h+bd\left(\frac{\dot{x}_h-ax_h}{b}\right)\\
+&=a\dot{x}_h+bcx_h+d\dot{x}_h-adx_h
+\end{align*}
+$$
+
+which produces, rearranging
+
+$$
+\ddot{x}_h-(a+d)\dot{x}_h+(ad-bc)x_h=0
+$$
+
+Connecting it with the matrix form, what we have here is essentially
+
+$$
+\ddot{x}_h(t)-\text{tr}\;(\mathbf{A})\dot{x}_h+\det(\mathbf{A})x=0
+$$
+
+Now, since
+
+$$
+\begin{align*}
+\text{tr}\;(\mathbf{A})&=\lambda_1+\lambda_2\\
+\det(\mathbf{A})&=\lambda_1\lambda_2
+\end{align*}
+$$
+
+therefore, for ansatz $x_h=e^{\lambda t}$, the characteristic polynomial 
+
+$$
+\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2=0
+$$
+
+produces the exact same eigenvalues
+
+$$
+\lambda=\lambda_1,\lambda_2
+$$
+
+Therefore, the solutions are entirely determined by whether the matrix $\mathbf{A}$ has real-distinct, repeated, or complex eigenvalues.
+
+### The Operator View
+The system of equation can be written in the operator form as
+
+$$
+\nabla_t\mathbf{x}_h=\mathbf{A}\mathbf{x}_h
+$$
+
+Let's assume the eigendecomposition of $\mathbf{A}$ is 
+
+$$
+\mathbf{A}=\boldsymbol{\Sigma}^{-1}\boldsymbol{\Lambda}\boldsymbol{\Sigma}
+$$
+
+Therefore
+
+$$
+
 $$
 
 ### Second-Order ODE as a System of First-Order ODE
