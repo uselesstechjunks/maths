@@ -8,21 +8,10 @@ tags:
 ---
 {% assign related_post = site.posts | where: "slug", "coupled-triangular-first-order-odes" | first %}
 
-I discussed the triangular system of coupled ODEs in a [previous post]({{ related_post.url | relative_url }}) which is solvable using standard first-order ODE techniques.
-
-Here I discuss the more general case where the system is not triangular. This results in a second-order linear ODE. The system under consideration is
-
-$$
-\begin{align*}
-\dot{x}(t)&=ax(t)+by(t)+f(t)\\
-\dot{y}(t)&=cx(t)+dy(t)+g(t)\\
-\end{align*}
-$$
-
-where $a,b,c,d\in\mathbb{R}$ are constants and $f,g$ are given forcing functions.
+I discussed the triangular system of coupled ODEs in a [previous post]({{ related_post.url | relative_url }}) which is solvable using standard first-order ODE techniques. Here I discuss the more general case where the system is not triangular.
 
 ### Solving Homogeneous System via Elimination
-We consider the reduced homogeneous system where $f=g=0$. This can be written in the matrix form as
+We consider the reduced homogeneous system where $\mathbf{f}=0$ (see notations [here]({{ related_post.url | relative_url }})). In the matrix form
 
 $$
 \begin{pmatrix}
@@ -45,7 +34,7 @@ $$
 \dot{\mathbf{x}}_h(t)=\mathbf{A}\mathbf{x}_h(t)
 $$
 
-where
+with
 
 $$
 \mathbf{x}_h(t)=\begin{pmatrix}
@@ -133,10 +122,16 @@ y_h=\frac{\dot{x}_h-ax_h}{b}
 $$
 
 ### Inhomogeneous Case
-When $\mathbf{f}(t)\neq \mathbf{0}$, following the same procedure we obtain a second-order inhomogeneous ODE for $x$
+When $\mathbf{f}(t)\neq \mathbf{0}$, following the same procedure we obtain 
 
 $$
-\ddot{x}(t)-\text{tr}\;(\mathbf{A})\dot{x}+\det(\mathbf{A})x=bg-df+f'
+y=\frac{\dot{x}-ax-f}{b}
+$$
+
+and after elimination, a second-order inhomogeneous ODE for $x$
+
+$$
+\ddot{x}(t)-\text{tr}\;(\mathbf{A})\dot{x}+\det(\mathbf{A})x=bg-df+\dot{f}
 $$
 
 ### Second-Order Linear ODE as a System of First-Order ODE
