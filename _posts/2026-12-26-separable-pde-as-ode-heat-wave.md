@@ -125,6 +125,15 @@ $$
 \end{align*}
 $$
 
+The equivalent ODEs can be formed for the heat equation using an identical procedure to obtain
+
+$$
+\begin{align*}
+\frac{\mathrm{d}^2f(x)}{\mathrm{d}x^2}&=\lambda\, f(x)\\
+\frac{\mathrm{d}g(t)}{\mathrm{d}t}&=\lambda \kappa\, g(t)
+\end{align*}
+$$
+
 In a follow-up post, I'll cover the following:
 - prove that the equations are in self-adjoint form
 - take boundary-value conditions at $(0,L)$ and initial value conditions on $t=0$ to calculate eigenfunctions in $\sin$ and $\cos$
