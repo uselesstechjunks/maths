@@ -11,9 +11,9 @@ tags:
 In a [previous post]({{ related_post.url | relative_url }}), I explored the operator view for first-order linear ODEs. In this post, I expand upon that for general operator polynomials $p(L)$ with some base linear operator $L$.
 
 {% assign related_post = site.posts | where: "slug", "euler-equations-ode" | first %}
-The primary motivation is to create a framework that extends so special forms of variable coefficient linear ODEs (e.g., a generalisation of [Euler equations]({{ related_post.url | relative_url }})). In order to do that, I take the kernel view of the problem to pin down the principles of the standard methods used for constant coefficient cases.
+The primary motivation is to create a framework that extends the standard methods for constant coefficient homogeneous linesr ODEs to solve (and create) special forms of variable coefficient cases solvable by quadrature (e.g., a generalisation of [Euler equations]({{ related_post.url | relative_url }})).
 
-The secondary motivation is to connect the dots with other linear algebra aspects such as diagonalisation and invertibility. I just touch upon these here and I plan to expand along these lines in another post.
+The secondary motivation is to connect the dots with the linear algebra aspects such as kernels,  diagonalisation and invertibility. I just touch upon these here and I plan to expand along these lines in another post with a hope to gather insights into a more general linear operator theory.
 
 The core thesis revolves around the following:
 
