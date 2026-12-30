@@ -8,23 +8,23 @@ tags:
   - linear operators
 ---
 {% assign related_post = site.posts | where: "slug", "operators-first-order-ode" | first %}
-In a [previous post]({{ related_post.url | relative_url }}), I explored the operator view for first-order linear ODEs. In this post, I expand upon this operator view for general operator polynomials $p(L)$ with some base linear operator $L$. This should help me connect the dots with the linear algebra inspired view of operator polynomial equations, such as second-order ODEs. 
+In a [previous post]({{ related_post.url | relative_url }}), I explored the operator view for first-order linear ODEs. In this post, I expand upon that for general operator polynomials $p(L)$ with some base linear operator $L$.
 
 {% assign related_post = site.posts | where: "slug", "euler-equations-ode" | first %}
-The primary motivation is to understand what makes constant coefficient second-order ODEs methods work, and what makes us to extend similar techniques to solve special forms of linear second-order equations beyond constant coefficient (e.g., a generalisation of [Euler equations]({{ related_post.url | relative_url }})).
+The primary motivation is to create a framework that extends so special forms of variable coefficient linear ODEs (e.g., a generalisation of [Euler equations]({{ related_post.url | relative_url }})). In order to do that, I take the kernel view of the problem to pin down the principles of the standard methods used for constant coefficient cases.
 
-The secondary motivation is to clarify to myself once and for all the underlying principles in a framework which I hope would generalise to a broader family of operator equations.
+The secondary motivation is to connect the dots with other linear algebra aspects such as diagonalisation and invertibility. I just touch upon these here and I plan to expand along these lines in another post.
 
-The core thesis revolves around the following key takeaways:
+The core thesis revolves around the following:
 
 - Operator polynomials are linear operators.
 - Eigenfunctions of base operator are eigenfunctions of the operator polynomial, with the characteristic polynomial as an expression for its eigenvalue.
-- Solving homogeneous operator polynomial equations involves identifying the kernel.
-- The kernel for linear operators is found by finding the eigenfunctions corresponding to zero eigenvalues.
+- Solving homogeneous operator polynomial equations is equivalent to specifying an expression for the kernel.
+- The kernel for linear operators can be found by finding the eigenfunctions with zero eigenvalues.
 - Constant coefficient homogeneous linear operator polynomials give away the kernel via direct sum of eigenfunctions.
-- We can create a recipe for generating such linear polynomial ODEs solvable by quadrature.
+- We can create a recipe for generating linear polynomial ODEs solvable by quadrature even with variable coefficients.
 
-For the most part, I'll keep the base linear operator $L$ abstract, except to motivate certain parts to connect it with the linear algebra view.
+For the most part, I'll keep the base linear operator $L$ abstract, except to connect it with the linear algebra view for motivation.
 
 ### Operator Polynomial as Linear Operators
 Let $L$ be a linear operator which maps a function space into itself 
